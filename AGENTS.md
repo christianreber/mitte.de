@@ -1,0 +1,24 @@
+# Hinweise für die Arbeit an MITTE.DE
+
+Diese Regeln gelten für das gesamte Repository.
+
+## Sprache
+
+- Schreibe alle eigenen Inhalte auf Deutsch. Das gilt auch für Dateinamen, Kommentare, Bedienoberflächen, Commit-Nachrichten, Issues und Pull Requests.
+- Behalte Eigennamen, Originaltitel in Quellenangaben und technisch vorgegebene Bezeichner bei. Erläutere fremdsprachige Quellen auf Deutsch.
+- Schreibe verständlich und erkläre Fachbegriffe beim ersten Gebrauch.
+
+## Forschung
+
+- Beginne mit einer konkreten Entscheidung. Beschreibe, wer betroffen ist, wer mitwirken kann und wer die Verantwortung trägt.
+- Trenne belegte Tatsachen, Annahmen, Werturteile und Spekulationen. Verlinke überprüfbare Quellen direkt bei der jeweiligen Aussage. Bevorzuge Originalquellen und nenne den Stand zeitabhängiger Daten.
+- Stelle die stärkste Gegenposition fair dar. Suche nach Gegenbeispielen und benenne, welche Beobachtung eine Hypothese widerlegen würde.
+- Berücksichtige das Grundgesetz, europäisches Recht und historische Erfahrungen. Erkläre bei internationalen Vergleichen, welche Voraussetzungen sich auf Deutschland übertragen lassen.
+- Prüfe, wer von einem Vorschlag profitiert, wer ausgeschlossen werden könnte und wie sich Machtmissbrauch verhindern lässt. Untersuche auch den Fall, dass technische Fortschritte ausbleiben.
+- Lege vor einem Versuch das Vergleichsverfahren, messbare Erfolgskriterien und Abbruchbedingungen fest.
+
+## Änderungen
+
+- Arbeite in kleinen, nachvollziehbaren Schritten. Halte in Forschungsbeiträgen fest, was entschieden wurde, welche Gründe dafür sprechen und welche Fragen offenbleiben.
+- Kennzeichne Beispiele und Vorschläge als solche. Stelle sie erst nach einer ausdrücklichen Entscheidung als Projektbeschluss dar.
+- Prüfe vor jedem Commit die Änderungen auf verständliches Deutsch, funktionierende Verweise und unbeabsichtigt enthaltene private Informationen. Veröffentliche keine vertraulichen Arbeitsnotizen oder Zugangsdaten.
