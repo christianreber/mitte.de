@@ -166,6 +166,8 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 .bereich { width: min(1380px,100% - var(--rand) * 2); margin: auto; padding: clamp(68px,7vw,136px) 0 }
 .bereich + .bereich { border-top: 1px solid var(--linie) }
 .einstieg { padding-top: clamp(44px,4.1vw,105px) }
+/* Die helle Fläche beginnt schon an der Goldkante des Bandes. */
+.wortwand + .bereich { padding-top: clamp(28px,4.2vw,85px) }
 .rubrik {
   display: flex; align-items: center; gap: 12px;
   font-size: 13px; font-weight: 670; text-transform: uppercase;
