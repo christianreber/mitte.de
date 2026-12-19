@@ -4,18 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MITTE – Demokratie neu denken im KI-Zeitalter</title>
-  <meta name="description" content="MITTE ist ein offenes Forschungsprojekt. Wie können wir in Deutschland gemeinsam bessere Entscheidungen treffen und welche Rolle kann KI dabei spielen?">
+  <meta name="description" content="MITTE ist ein offenes Forschungsprojekt. Wie verändern KI, Robotik und ein längeres Leben unsere Arbeit, unseren Wohlstand und unsere Demokratie?">
   <link rel="icon" href="medien/zeichen.webp">
   <link rel="preload" href="medien/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="canonical" href="https://mitte.de/">
   <meta property="og:url" content="https://mitte.de/">
   <meta property="og:locale" content="de_DE">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MITTE">
   <meta property="og:title" content="MITTE – Demokratie neu denken im KI-Zeitalter">
-  <meta property="og:description" content="Viele Stimmen. Eine Mitte. Ein offenes Forschungsprojekt über die Zukunft gemeinsamer Entscheidungen in Deutschland.">
-  <meta property="og:image" content="https://mitte.de/medien/viele-stimmen.jpg">
-  <meta property="og:image:alt" content="Viele einzelne Punkte in Schwarz, Rot und Gold bilden das Wort MITTE.">
+  <meta property="og:description" content="Neun Zukunftsfragen für Deutschland. Ein offenes Forschungsprojekt über Arbeit, Wohlstand, Frieden und politische Mitbestimmung.">
+  <meta property="og:image" content="https://mitte.de/medien/mitte.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MITTE aus Punkten in Schwarz, Rot und Gold. Demokratie neu denken im KI-Zeitalter.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MITTE – Demokratie neu denken im KI-Zeitalter">
+  <meta name="twitter:description" content="Neun Zukunftsfragen für Deutschland. Ein offenes Forschungsprojekt über Arbeit, Wohlstand, Frieden und politische Mitbestimmung.">
+  <meta name="twitter:image" content="https://mitte.de/medien/mitte.png">
+  <meta name="twitter:image:alt" content="MITTE aus Punkten in Schwarz, Rot und Gold. Demokratie neu denken im KI-Zeitalter.">
   <link rel="stylesheet" href="gestaltung.css">
   <script defer src="seite.js"></script>
   <script defer src="punkte.js"></script>
@@ -41,7 +49,7 @@
       </nav>
       <div class="aktionen">
         <a class="quelltext" href="https://github.com/christianreber/mitte.de" aria-label="MITTE auf GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
-        <a class="knopf" href="#mitmachen">Mitmachen <svg class="schraeg" aria-hidden="true"><use href="#pfeil"/></svg></a>
+        <a class="knopf" href="https://github.com/christianreber/mitte.de/issues/new" data-beitrag="mitmachen" aria-label="Mitmachen – Beitrag auf GitHub vorbereiten">Mitmachen <svg class="extern" aria-hidden="true"><use href="#pfeil"/></svg></a>
         <button class="mobil" aria-expanded="false" aria-label="Menü öffnen" aria-controls="navigation"><span></span><span></span></button>
       </div>
     </div>
@@ -59,8 +67,8 @@
       <div class="spalten">
         <h1>Demokratie neu denken <span>im KI-Zeitalter.</span></h1>
         <div class="text">
-          <p><strong>MITTE ist ein offenes Forschungsprojekt.</strong> Wie können mehr als 80 Millionen Menschen in Deutschland ihr Wissen und ihre Erfahrungen in gemeinsame Entscheidungen einbringen?</p>
-          <p>Wir wollen gemeinsam neue Formen der Beteiligung entwerfen, Prototypen bauen und sie im Alltag erproben. Kann KI uns dabei helfen, fair zu streiten und bessere Entscheidungen zu treffen?</p>
+          <p><strong>MITTE ist ein offenes Forschungsprojekt.</strong> Wie verändern künstliche Intelligenz, Robotik und ein längeres Leben die Art, wie wir in Deutschland arbeiten und zusammenleben?</p>
+          <p>Wer diese Zukunft mitgestaltet, entscheidet auch darüber, wem der Fortschritt zugutekommt. Wir wollen neue Formen der demokratischen Beteiligung entwerfen, Prototypen bauen und sie gemeinsam erproben.</p>
           <a class="verweis" href="#forschung">Unsere Forschungsfragen <svg class="unten" aria-hidden="true"><use href="#pfeil"/></svg></a>
         </div>
       </div>
@@ -71,28 +79,53 @@
       <div class="spalten">
         <div>
           <h2>Wie würden wir Deutschland heute organisieren?</h2>
-          <p class="hinweis">Für Design und Technik beginnt die Herausforderung bei den Menschen, deren Wissen heute fehlt. Woran würden sie merken, dass ein neues Verfahren besser funktioniert?</p>
+          <p class="hinweis">Je mehr Aufgaben wir Maschinen überlassen können, desto wichtiger wird die Frage, was wir selbst entscheiden wollen. Wer bestimmt, welche Ziele wir verfolgen? Wie lässt sich eine Entscheidung anfechten und korrigieren?</p>
         </div>
         <div class="themen">
           <details open>
-            <summary>Wie erreichen wir alle?</summary>
-            <p>Wer Angehörige pflegt, hat oft wenig Zeit für einen Bürgerabend zur Pflegepolitik. Wie könnte ein kurzer Anruf genauso viel Gewicht bekommen wie ein ausführlicher schriftlicher Beitrag?</p>
-            <p>Ein erster Entwurf könnte zeigen, wie sich Beiträge aus Gesprächen und Texten zusammenführen lassen. Die Beteiligten müssten selbst prüfen können, ob ihre Erfahrungen richtig wiedergegeben sind.</p>
+            <summary>Wie arbeiten Menschen und Maschinen effektiv zusammen?</summary>
+            <p>Eine Ingenieurin entwirft eine Brücke. Sie kann eine KI bitten, ihren Plan auf Schwachstellen zu prüfen. Oder sie lässt die KI den ersten Entwurf machen und prüft ihn selbst. Wie verändert die Reihenfolge, welche Fehler beide übersehen?</p>
+            <p>Wir wollen vergleichen, welche Lösungen Menschen allein, eine KI allein und beide gemeinsam finden. Uns interessiert auch, wie sich das Urteilsvermögen der Ingenieurin entwickelt. Erkennt sie nach einem Jahr mit KI mehr Fehler oder verlässt sie sich zunehmend auf deren Urteil?</p>
           </details>
           <details>
-            <summary>Was übersieht eine KI?</summary>
-            <p>Eine KI fasst tausend Beiträge zusammen. In einem davon steckt ein Einwand, der den ganzen Vorschlag infrage stellt. Wie lässt er sich in der Zusammenfassung wiederfinden?</p>
-            <p>Wir könnten dieselben Beiträge mit und ohne KI auswerten lassen und vergleichen, wie viele eigenständige Einwände verloren gehen und wie schnell sich Fehler korrigieren lassen.</p>
+            <summary>Wie entwickelt sich unsere Gesellschaft, wenn Arbeit optional wird?</summary>
+            <p>Was würden wir mit unserer Zeit anfangen, wenn niemand mehr seinen Lebensunterhalt verdienen müsste? Wer würde ein Unternehmen gründen, Angehörige pflegen oder sich jahrelang einer Forschungsfrage widmen? Und wer übernimmt die Aufgaben, die kaum jemand freiwillig erledigen möchte?</p>
+            <p>Schon der Weg dorthin könnte die Gesellschaft spalten. Für manche bedeutet Automatisierung mehr freie Zeit, für andere den Verlust ihres Einkommens. Welche Rolle spielen Eigentum, Bildung und soziale Absicherung dabei, wer zuerst frei wählen kann?</p>
           </details>
           <details>
-            <summary>Wer darf entscheiden?</summary>
-            <p>Bei einer Reform des Unterrichts bringen Schülerinnen und Schüler Erfahrungen mit, die ein Parlament allein kaum abbilden kann. Welche Rolle könnten ausgeloste Bürgerräte spielen?</p>
-            <p>Uns interessiert der gesamte Weg von der ersten Idee bis zur Umsetzung. Wer prüft Alternativen, wer begründet die Entscheidung und wer kann sie anfechten?</p>
+            <summary>Wie entstehen Wohlstand und Frieden im Zeitalter der Intelligenz?</summary>
+            <p>Stellen wir uns vor, Roboter könnten fast überall bezahlbare Häuser bauen. Bauland in begehrten Städten bliebe knapp. Wann sorgt die neue Produktivität für niedrigere Mieten, wann vor allem für höhere Grundstückspreise?</p>
+            <p>Auch zwischen Staaten stellt sich die Frage, wer vom Fortschritt profitiert. Unter welchen Bedingungen sichern gemeinsame Investitionen in Energie und Rechenleistung den Frieden? Wann schaffen sie Abhängigkeiten, die ein Land gegen ein anderes einsetzen kann?</p>
           </details>
           <details>
-            <summary>Wem gehört der Fortschritt?</summary>
-            <p>Ein Betrieb könnte dank Robotik mit halb so vielen Arbeitsstunden genauso viel herstellen wie zuvor. Wer gewinnt Zeit, wer erhält mehr Einkommen und wer trägt das Risiko?</p>
-            <p>Mit offenen Rechenmodellen könnten wir unterschiedliche Formen der Beteiligung vergleichen. Jede Person könnte die Annahmen verändern und selbst untersuchen, für wen sich das Ergebnis verschiebt.</p>
+            <summary>Wie kann KI 83 Millionen Menschen dabei unterstützen, Deutschland zukunftsfähig zu gestalten?</summary>
+            <p>Eine Pflegekraft weiß, warum eine Reform im Alltag scheitern könnte. Ein persönlicher KI-Assistent könnte ihr helfen, die entscheidende Passage im Gesetzentwurf zu finden und eine Alternative zu formulieren. Wie gelangt ihr Vorschlag bis ins Parlament?</p>
+            <p>Wir wollen den Weg eines Einwands von der ersten Eingabe bis zum Beschluss verfolgen. Wer entscheidet, welche Beiträge in einer Zusammenfassung erscheinen? Wie erfährt die Pflegekraft, was ihr Einwand verändert hat, und wie kann sie eine falsche Darstellung korrigieren?</p>
+          </details>
+          <details>
+            <summary>Wie erneuern wir unsere Gesellschaft, wenn wir langsamer altern?</summary>
+            <p>Stellen wir uns vor, Menschen bleiben hundert Jahre gesund. Dann könnten wir mit siebzig einen neuen Beruf erlernen. Zugleich könnten dieselben Menschen über Jahrzehnte Unternehmen, Vermögen und politische Ämter in ihren Händen halten.</p>
+            <p>Wie kommen nachfolgende Generationen zu Eigentum und Einfluss? Wir wollen vergleichen, was ein Startkapital ab Geburt oder begrenzte Amtszeiten verändern würden. Was passiert, wenn sich zunächst nur wenige ein längeres gesundes Leben leisten können?</p>
+          </details>
+          <details>
+            <summary>Wie verteilen wir Ressourcen und Verantwortung, wenn Maschinen unseren Alltag organisieren?</summary>
+            <p>Ein System plant die Besuche eines Pflegedienstes. Kurze Wege erlauben mehr Termine. Vertraute Pflegekräfte brauchen mitunter länger für die Anfahrt, kennen aber die Menschen und bemerken kleine Veränderungen. Wer darf festlegen, was Vorrang hat?</p>
+            <p>Wir wollen unterschiedliche Verteilungsregeln am selben Fall erproben. Wer bekommt mehr Zeit, wer muss warten und wer kann eine Ausnahme veranlassen? Wenn jemand zu wenig Hilfe erhält, wer ist dann verpflichtet, die Entscheidung zu prüfen und zu korrigieren?</p>
+          </details>
+          <details>
+            <summary>Wie verhindern wir, dass sich wirtschaftliche und politische Macht bei den Eigentümern intelligenter Maschinen konzentriert?</summary>
+            <p>Angenommen, Millionen Menschen lassen sich von derselben KI erklären, was eine Rentenreform für sie bedeutet. Wer das System betreibt, könnte mitbestimmen, welche Alternativen sie überhaupt kennenlernen.</p>
+            <p>Was würde es ändern, wenn die Nutzerinnen und Nutzer Anteile am Anbieter hielten? Wir wollen untersuchen, wann aus einer Beteiligung am Gewinn auch Mitsprache wird. Wer kann die Auswahl der Quellen prüfen, Änderungen durchsetzen oder den Anbieter wechseln?</p>
+          </details>
+          <details>
+            <summary>Was gibt Menschen Orientierung, Anerkennung und gesellschaftlichen Zusammenhalt, wenn Erwerbsarbeit ihre zentrale Rolle verliert?</summary>
+            <p>Mit dem Beruf können auch ein vertrauter Tagesablauf, ein Freundeskreis und das Gefühl verbunden sein, gebraucht zu werden. Wer freiwillig weniger arbeitet, erlebt den Gewinn an Zeit womöglich anders als jemand, dessen Beruf verschwindet.</p>
+            <p>Wir möchten Menschen in beiden Situationen über längere Zeit begleiten. Wo finden sie neue Aufgaben und Gemeinschaft? Welche Rolle spielen dabei die Pflege von Angehörigen, ein Verein, ein eigenes Projekt oder die Mitarbeit in der Gemeinde?</p>
+          </details>
+          <details>
+            <summary>Was müssen wir selbst noch lernen, wenn künstliche Intelligenz nahezu jede Frage beantworten kann?</summary>
+            <p>Eine Schülerin bekommt von einer KI zwei überzeugende Erklärungen für dasselbe historische Ereignis. Sie widersprechen einander. Was muss sie über die Geschichte, die Quellen und die Interessen der Beteiligten wissen, um sich ein eigenes Urteil zu bilden?</p>
+            <p>Wir könnten vergleichen, wie sich das Lernen verändert, wenn die KI sofort antwortet oder zuerst nach der eigenen Vermutung fragt. Können die Lernenden Wochen später auch bei einem neuen Thema einen gut begründeten Einwand von einem bloß überzeugend formulierten unterscheiden?</p>
           </details>
         </div>
       </div>
@@ -116,7 +149,7 @@
       <div class="spalten">
         <h2>Was könnten wir gemeinsam erschaffen?</h2>
         <div class="text">
-          <p>Christian Reber hat MITTE mit einer Frage ins Leben gerufen. Was würden Menschen mit ihrer Zeit anfangen, wenn niemand mehr seinen Lebensunterhalt verdienen müsste?</p>
+          <p><a href="https://christianreber.com/">Christian Reber</a> hat MITTE mit einer Frage ins Leben gerufen. Was würden Menschen mit ihrer Zeit anfangen, wenn niemand mehr seinen Lebensunterhalt verdienen müsste?</p>
           <p>Wie wir die Chancen von KI, Robotik und medizinischem Fortschritt verteilen, hängt auch davon ab, wer darüber mitentscheidet. Deshalb beginnt unsere Forschung bei der Demokratie.</p>
           <p>MITTE steht am Anfang. Wir dokumentieren Annahmen, Quellen und Gegenargumente öffentlich. So können andere unsere Arbeit prüfen und weiterentwickeln.</p>
           <a class="verweis" href="https://github.com/christianreber/mitte.de#readme">Projekt auf GitHub lesen <svg class="extern" aria-hidden="true"><use href="#pfeil"/></svg></a>
@@ -127,13 +160,56 @@
     <section id="mitmachen">
       <div class="bereich">
         <div class="rubrik">Mitmachen</div>
-        <h2>Wo hat deine Stimme gefehlt?</h2>
-        <p>Erzähl uns von einer Entscheidung, bei der dein Wissen geholfen hätte. Auch Studien, Gegenargumente, Skizzen und Prototypen sind willkommen.</p>
+        <h2>Wie wollen wir mit KI zusammenleben?</h2>
+        <p>Was wünschst du dir für eine Gesellschaft mit KI? Welche Entwicklung macht dir Sorgen? Teile deine Idee, eine Erfahrung oder eine Frage, die wir gemeinsam untersuchen sollten.</p>
         <div class="beitraege">
-          <a class="knopf" href="https://github.com/christianreber/mitte.de/issues/new">Beitrag auf GitHub erstellen <svg class="extern" aria-hidden="true"><use href="#pfeil"/></svg></a>
+          <a class="knopf" href="https://github.com/christianreber/mitte.de/issues/new" data-beitrag="mitmachen">Auf GitHub mitmachen <svg class="extern" aria-hidden="true"><use href="#pfeil"/></svg></a>
           <a class="verweis" href="https://github.com/christianreber/mitte.de/issues">Beiträge ansehen <svg class="extern" aria-hidden="true"><use href="#pfeil"/></svg></a>
         </div>
-        <small>Alle Beiträge sind öffentlich. Bitte lass persönliche Daten weg.</small>
+        <small>Nach der Anmeldung auf GitHub kannst du die Fragen im Entwurf beantworten. Dein Beitrag wird erst beim Absenden öffentlich. Bitte lass persönliche Daten weg.</small>
+      </div>
+    </section>
+
+    <section id="changelog" class="bereich spalten" aria-labelledby="chronik">
+      <div>
+        <div class="rubrik">Projektchronik</div>
+        <h2 id="chronik">Wo wir stehen</h2>
+        <article class="eintrag">
+          <time datetime="2026-12-19">19. Dezember 2026</time>
+          <h3>Projektstart</h3>
+          <p>Wir haben das <a href="https://github.com/christianreber/mitte.de">öffentliche Repository auf GitHub</a> eingerichtet und mitte.de veröffentlicht.</p>
+        </article>
+      </div>
+      <div class="ausblick">
+        <div class="rubrik">Ausblick</div>
+        <h2>Die nächsten Schritte</h2>
+        <ol>
+          <li>
+            <h3>Das Gründungsteam zusammenbringen</h3>
+            <p>Wir suchen Co-Initiatorinnen und Co-Initiatoren, die Verantwortung für MITTE übernehmen. Auch für einzelne Aufgaben brauchen wir Menschen aus Design, Wissenschaft und Forschung, Softwareentwicklung, Marketing und Politik.</p>
+            <a class="verweis" href="https://github.com/christianreber/mitte.de/issues/new" data-beitrag="mitarbeit">Mitarbeit auf GitHub anbieten <svg class="extern" aria-hidden="true"><use href="#pfeil"/></svg></a>
+          </li>
+          <li>
+            <h3>Ein gemeinsames Ziel festlegen</h3>
+            <p>Auf einer Seite wollen wir festhalten, für wen wir arbeiten, was wir im ersten Jahr erreichen wollen und woran wir den Erfolg messen.</p>
+          </li>
+          <li>
+            <h3>Die Zusammenarbeit organisieren</h3>
+            <p>Am ersten Vorschlag klären wir, wo wir diskutieren, wer die Quellen prüft und wer entscheidet. Den Ablauf und die Gründe für die Entscheidung machen wir öffentlich.</p>
+          </li>
+          <li>
+            <h3>Einen konkreten Fall auswählen</h3>
+            <p>Gemeinsam mit Betroffenen wollen wir eine Entscheidung aus ihrer Gemeinde nachvollziehen. Wessen Wissen hat gefehlt und wann hätte es etwas verändert?</p>
+          </li>
+          <li>
+            <h3>Bestehende Verfahren vergleichen</h3>
+            <p>Für diesen Fall vergleichen wir zwei Möglichkeiten der Beteiligung. Wen würde ein ausgeloster Bürgerrat erreichen, wen eine digitale Beratung nach dem Vorbild von vTaiwan?</p>
+          </li>
+          <li>
+            <h3>Einen ersten Prototyp testen</h3>
+            <p>Ein möglicher Test wäre, dieselben Beiträge mit und ohne KI zusammenzufassen. Die Beteiligten prüfen, welche ihrer Einwände in beiden Fassungen erhalten bleiben.</p>
+          </li>
+        </ol>
       </div>
     </section>
   </main>
@@ -141,7 +217,10 @@
   <footer class="motiv morgen">
     <div class="landschaft" aria-hidden="true"><div class="himmel"><div class="titel">MI<span>T</span><span>T</span>E.</div></div></div>
     <div class="abschluss">
-      <a href="https://github.com/christianreber/mitte.de">GitHub <svg class="extern" aria-hidden="true"><use href="#pfeil"/></svg></a>
+      <div class="fusslinks">
+        <a href="https://github.com/christianreber/mitte.de">GitHub <svg class="extern" aria-hidden="true"><use href="#pfeil"/></svg></a>
+        <a href="impressum/">Impressum</a>
+      </div>
       <div class="motto">Mitdenken. Mitreden. Mitgestalten.</div>
       <a href="#anfang">Nach oben <svg class="oben" aria-hidden="true"><use href="#pfeil"/></svg></a>
     </div>

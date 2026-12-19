@@ -30,7 +30,6 @@ a { color: inherit; text-decoration: none }
 button { font: inherit; cursor: pointer; border: 0; color: inherit; background: none }
 svg { width: 1.24em; height: 1.24em; flex: none }
 .symbole { position: absolute; width: 0; height: 0 }
-.schraeg { transform: rotate(45deg) }
 .extern { transform: rotate(-45deg) }
 .unten { transform: rotate(90deg) }
 .oben { transform: rotate(-90deg) }
@@ -159,7 +158,11 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
 }
 .abschluss a { display: flex; width: fit-content; gap: .35em; align-items: center; padding-block: 10px; text-shadow: 0 1px 5px #000 }
 .abschluss a:hover { text-decoration: underline; text-underline-offset: .26em }
-.abschluss a:last-child { justify-self: end }
+.abschluss > a:last-child { justify-self: end }
+.fusslinks { display: flex; gap: clamp(14px,2vw,36px) }
+.impressum address { font-style: normal }
+.impressum h1 { margin-bottom: .6em }
+.impressum .verweis { margin-top: 40px }
 .motto { z-index: 1; text-shadow: 0 2px 12px #291602a8; font-weight: 610 }
 
 /* Forschungsprojekt */
@@ -184,6 +187,8 @@ h2 { font-size: clamp(42px,4.3vw,75px); line-height: 1.04 }
 p { font-size: clamp(18px,1.52vw,25px); line-height: 1.48; letter-spacing: -.023em; color: #484746; text-wrap: pretty; hyphens: manual; overflow-wrap: anywhere }
 p strong { font-weight: 620; color: var(--tinte) }
 p + p { margin-top: 1em }
+p a { text-decoration: underline; text-underline-offset: .17em; text-decoration-color: #b7aba0 }
+p a:hover { color: #af301c; text-decoration-color: currentColor }
 .verweis {
   gap: 9px; width: fit-content; padding: 4px 0;
   font-size: 17px; letter-spacing: -.018em; font-weight: 600; border-bottom: 1px solid;
@@ -194,7 +199,7 @@ p + p { margin-top: 1em }
 details { border-bottom: 1px solid #c9c6bf }
 summary {
   cursor: pointer; display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; font-size: clamp(20px,1.8vw,32px); font-weight: 580;
+  gap: 12px; text-wrap: balance; font-size: clamp(20px,1.8vw,32px); font-weight: 580;
   line-height: 1.18; list-style: none; padding-block: 1em; letter-spacing: -.038em;
 }
 summary::-webkit-details-marker { display:none }
@@ -211,7 +216,31 @@ details p:last-child { padding-bottom: 1.6em }
 .beitraege { gap: 30px; margin-block: 40px 22px; flex-wrap: wrap }
 .beitraege .knopf { text-shadow: none; background: linear-gradient(110deg,#dd9c35,#ffda7e 67%,#eca938); padding: 16px 25px; color: var(--tinte) }
 .beitraege .verweis:hover { color: #ffcd8b }
-small { color: #bbb5ae; display: block }
+#mitmachen small { color: #c6c0b9; display: block; max-width: 76ch; font-size: 15px; text-wrap: pretty }
+
+/* Projektchronik und Ausblick */
+#changelog { row-gap: 48px }
+#changelog h2 { font-size: clamp(36px,3.8vw,64px) }
+#changelog h3 { margin: 0 0 .35em; font-weight: 605; font-size: clamp(20px,1.52vw,26px); line-height: 1.24; letter-spacing: -.035em }
+#changelog p { font-size: clamp(17px,1.22vw,21px) }
+.eintrag, .ausblick ol { margin: clamp(26px,3vw,54px) 0 0 }
+.eintrag { max-width: 42ch; border-left: 1px solid var(--linie); padding-left: 24px }
+.eintrag time { display: block; position: relative; font-weight: 560; font-size: 15px; color: #ac321b; margin-bottom: 10px }
+.eintrag time::before {
+  content: ""; position: absolute; left: -30px; top: calc(50% - 5.5px);
+  width: 11px; height: 11px; border-radius: 50%; background: var(--rot); box-shadow: 0 0 0 6px var(--papier);
+}
+.ausblick ol { padding: 0; list-style: none; counter-reset: schritt }
+.ausblick .verweis { margin-top: 12px; font-size: 16px }
+.ausblick li { position: relative; padding-left: 2.6em; counter-increment: schritt }
+.ausblick li::before {
+  content: counter(schritt, decimal-leading-zero); position: absolute; left: 0;
+  color: #ac321b; font-size: 15px; line-height: 1.7; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.ausblick li + li { margin-top: 21px; padding-top: 21px; border-top: 1px solid var(--linie) }
+@media (min-width: 761px) and (min-height: 580px) {
+  #changelog > div:first-child, .fragen .spalten > div:first-child { position: sticky; top: calc(var(--kopf) + 48px) }
+}
 
 @media (max-width: 960px) {
   :root { --kopf: 70px }
@@ -245,7 +274,7 @@ small { color: #bbb5ae; display: block }
   .landschaft { width: 100%; aspect-ratio: 1280 / 2276; top: 48%; transform: translate(-50%, -48%); background-image: url("medien/morgen-hochformat.webp") }
   .himmel { clip-path: polygon(0 0,100% 0,100% 47.1%,93% 48%,79% 45.4%,69% 45.6%,55% 44.6%,44% 45.5%,34% 44.7%,22% 44.9%,11% 43.5%,0 44%) }
   .titel { bottom: 52%; font-size: min(28vw, 34cqh) }
-  .abschluss { bottom: 3%; grid-template-columns: 1fr 1fr; row-gap: 6px; font-size: 14px }
+  .abschluss { bottom: 3%; grid-template-columns: auto auto; row-gap: 6px; font-size: 14px }
   .motto { grid-area: 1 / 1 / 2 / 3; font-size: clamp(16px,4.7vw,21px) }
   .morgen::after { inset: 50% 0 0; background: linear-gradient(transparent,#160b00e8) }
   .spalten { grid-template-columns: 1fr; gap: 26px }

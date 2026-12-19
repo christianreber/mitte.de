@@ -27,3 +27,7 @@ python3 -m http.server 4317 --directory website --bind 127.0.0.1
 ## Betrieb
 
 Der Cloudflare Worker `mitte-de` bedient die Routen `mitte.de/*` und `www.mitte.de/*`. Der Einstiegspunkt [worker.mjs](../website/worker.mjs) leitet HTTP und www auf die Hauptadresse unter HTTPS um. Die übrigen Anfragen beantwortet er über die Bindung `ASSETS` mit den statischen Dateien aus `website`. Dazu läuft das Skript vor der Dateiauslieferung (`run_worker_first`). Der Ordner `design` gehört ausschließlich ins Repository.
+
+## Linkvorschau
+
+Die [Vorlage der Social Card](vorschaubild.html) nutzt die Schrift und das Punktbild der Website. Für den Export die Vorlage bei 1200 × 630 CSS-Pixeln mit einem Skalierungsfaktor von 1 im Browser öffnen. Die gerenderte Fläche als [mitte.png](../website/medien/mitte.png) speichern. Open Graph und X verwenden dieselbe Datei.

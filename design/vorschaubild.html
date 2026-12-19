@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>MITTE – Linkvorschau</title>
+  <link rel="stylesheet" href="../website/gestaltung.css">
+  <style>
+    main {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      justify-items: center;
+      background: radial-gradient(ellipse at center, #fffefa, #f8f4eb);
+    }
+    canvas {
+      width: 106%;
+      left: -3%;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse 52% 39% at 50% 46%, black 57%, transparent 113%),
+                  linear-gradient(90deg, black, transparent 33% 67%, black);
+    }
+    .marke { position: absolute; top: 41px; font-size: 34px; gap: 12px }
+    h1 { position: absolute; bottom: 80px; font-size: 51px; letter-spacing: -.052em; font-weight: 580 }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="ersatz">MITTE.</div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="marke"><img src="../website/medien/zeichen.webp" width="54" height="36" alt="">mitte.de</div>
+    <h1>Demokratie neu denken im KI-Zeitalter.</h1>
+  </main>
+  <script>const bewegungReduziert = matchMedia('(prefers-reduced-motion: reduce)')</script>
+  <script src="../website/punkte.js"></script>
+</body>
+</html>

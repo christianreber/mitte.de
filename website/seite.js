@@ -2,6 +2,36 @@ const menue = document.querySelector('nav')
 const schalter = document.querySelector('button.mobil')
 const bewegungReduziert = matchMedia('(prefers-reduced-motion: reduce)')
 
+// GitHub übernimmt die Anmeldung. Der Link enthält nur die Fragen, niemals Antworten.
+const entwürfe = {
+  mitmachen: `<!-- Dein Beitrag wird beim Absenden öffentlich. Lass persönliche Daten weg. Ein Gedanke genügt. Du kannst unpassende Fragen löschen. -->
+
+### Welche Idee, Hoffnung oder Sorge hast du, wenn du an unsere Gesellschaft mit KI denkst?
+
+
+### Wo erlebst du das schon heute oder wen könnte es betreffen?
+
+
+### Wie möchtest du dich bei MITTE einbringen? (freiwillig)
+<!-- Zum Beispiel einen Gedanken teilen, an einer Forschungsfrage arbeiten oder einen Prototyp testen. -->`,
+
+  mitarbeit: `<!-- Dein Beitrag wird beim Absenden öffentlich. Bitte gib keine privaten Kontaktdaten an. -->
+
+### Welche Zukunftsfrage von MITTE interessiert dich besonders?
+
+
+### Welche Erfahrungen oder Fähigkeiten möchtest du einbringen?
+
+
+### Wie möchtest du mitarbeiten?
+<!-- Zum Beispiel einmalig Feedback geben, ein konkretes Projekt übernehmen oder MITTE mit aufbauen. -->`
+}
+for (const link of document.querySelectorAll('[data-beitrag]')) {
+  const ziel = new URL(link.href)
+  ziel.searchParams.set('body', entwürfe[link.dataset.beitrag])
+  link.href = ziel.href
+}
+
 function umschalten(offen) {
   menue.classList.toggle('offen', offen)
   schalter.setAttribute('aria-expanded', offen)
