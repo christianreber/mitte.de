@@ -1,0 +1,268 @@
+@font-face {
+  font-family: Geist;
+  src: url("medien/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --papier: #fcfaf5;
+  --tinte: #19191b;
+  --nacht: #101012;
+  --linie: #dbd8d1;
+  --kopf: 80px;
+  --rand: clamp(22px, 5.6vw, 130px);
+  --rot: linear-gradient(103deg,#9f271b,#c93a26 38%,#e2502d 66%,#f78149 86%,#c2412a);
+  --licht: linear-gradient(98deg,#fff1e0 0%,#ffda8b 24%,#f99554 43%,#eb5835 62%,#ffc9a3 100%);
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--kopf);
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--tinte);
+  font: 450 16px/1.5 Geist, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,p { margin: 0 }
+a { color: inherit; text-decoration: none }
+button { font: inherit; cursor: pointer; border: 0; color: inherit; background: none }
+svg { width: 1.24em; height: 1.24em; flex: none }
+.symbole { position: absolute; width: 0; height: 0 }
+.schraeg { transform: rotate(45deg) }
+.extern { transform: rotate(-45deg) }
+.unten { transform: rotate(90deg) }
+.oben { transform: rotate(-90deg) }
+:focus-visible { outline: 3px solid #e66c34; outline-offset: 5px }
+::selection { color: #141414; background: #ffce91 }
+.sprung { position: fixed; top: -100px; background: white; z-index: 20; padding: 14px }
+.sprung:focus { top: 0 }
+
+/* Navigation */
+header { position: sticky; top: 0; z-index: 5; background: rgb(252 250 245 / .94); backdrop-filter: blur(20px) }
+header::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 3px;
+  background: linear-gradient(90deg,#232322,#615c56 12%,#232322 23%,#514d49 33.333%,#9f271b 33.333%,#ed6332 42%,#b83322 53%,#f7773c 66.666%,#d69734 66.666%,#f8cb6b 82%,#e9aa40);
+}
+.leiste {
+  width: min(1540px,100% - var(--rand) * 2);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--kopf);
+}
+.marke { display: flex; align-items: center; gap: 10px; font-size: 30px; letter-spacing: -.052em; font-weight: 680 }
+.marke img { width: 1.74em; height: auto }
+nav { display: flex; align-items: center; gap: clamp(22px, 2.6vw, 62px); position: absolute; left: 50%; transform: translateX(-50%) }
+nav a, footer a { position: relative; font-weight: 545; letter-spacing: -.022em }
+nav a::after {
+  content: ""; position: absolute; inset: auto 0 -7px; height: 3px;
+  background: linear-gradient(90deg,#333 0 33%,#da4026 33% 66%,#efb041 66%);
+  border-radius: 2px; transform: scaleX(0); transition: transform 180ms
+}
+nav a:is(:hover,[aria-current])::after { transform: scaleX(1) }
+.aktionen, .knopf, .verweis, .beitraege { display: flex; align-items: center }
+.aktionen { gap: 26px }
+.quelltext { display: flex; font-size: 20px }
+.knopf {
+  width: fit-content; gap: 10px; font-weight: 610; color: white; padding: 12px 21px;
+  background: var(--rot); border-radius: 100px; letter-spacing: -.02em; text-shadow: 0 1px 3px #66170066;
+  box-shadow: inset 0 1px 1px #ffffff57, inset 0 -1px 1px #7f1e1685, 0 4px 13px #b4362a26;
+  transition: filter .18s, transform .18s, box-shadow .18s;
+}
+.knopf:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 6px 15px #b4362a44 }
+.mobil { display: none }
+
+/* Wortmarke im Seitenverlauf */
+.motiv {
+  position: relative; isolation: isolate; overflow: hidden;
+  height: clamp(460px, min(44vw, 65svh), 960px);
+  user-select: none;
+}
+.wortwand {
+  display: block; container-type: size;
+  background: radial-gradient(ellipse at 50% 48%, #2d1815 0%,#171214 30%, #101012 64%,#0d0d10);
+}
+.zeilen {
+  position: absolute; inset: 0 0 8%;
+  display: flex; flex-direction: column; justify-content: center;
+  font-weight: 835; text-transform: uppercase; letter-spacing: -.042em;
+  font-size: min(9.9cqh, 6.7cqw); line-height: .99;
+  color: #97897e; word-spacing: -.03em;
+  mask-image: radial-gradient(ellipse 75% 53% at center, black 44%, #0008 79%, #0001);
+}
+.zeilen > div { white-space: nowrap; flex: none; align-self: center; opacity: .63 }
+.zeilen > :nth-child(1), .zeilen > :nth-child(7) { opacity: .24; margin-left: -13% }
+.zeilen > :nth-child(2), .zeilen > :nth-child(6) { opacity: .41; margin-left: 22% }
+.zeilen > :nth-child(3) { margin-left: -6% }
+.zeilen > :nth-child(5) { margin-left: 10% }
+.zeilen .mitte {
+  display: flex; gap: .34em; font-size: min(25cqh,13cqw); margin-block: .135em;
+  opacity: 1; letter-spacing: -.047em; line-height: .94;
+}
+.mitte b {
+  display: block; font-weight: 835; padding-right: .055em;
+  background: var(--licht); color: transparent; background-clip: text;
+  opacity: .68;
+}
+.mitte span:first-child, .titel span:first-child { margin-left: .01em; margin-right: .045em }
+.mitte b:nth-child(2) { opacity: 1; filter: drop-shadow(0 0 .18em #eb582d47) }
+.band {
+  position: absolute; bottom: -1px; width: 100%; height: 29%;
+  filter: drop-shadow(0 6px 17px #e68e362e);
+}
+.punkte {
+  display: block;
+  background: radial-gradient(ellipse at 45% 45%,#fffdf9 12%,#f2eee5);
+}
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+.ersatz {
+  position: absolute; top: 45.6%; left: 50%; transform: translate(-50%, -50%);
+  font-size: min(23vw, 36svh); line-height: 1; letter-spacing: -.05em; font-weight: 850;
+  background: linear-gradient(105deg, #19191b 30%, #c7381e 54%, #efa12d 79%);
+  background-clip: text; color: transparent;
+}
+.legende { position: absolute; width: 100%; bottom: 10%; pointer-events: none }
+.legende, .motto {
+  text-align: center;
+  font-size: clamp(20px,2.1vw,43px); letter-spacing: -.043em; font-weight: 470;
+}
+.legende strong { font-weight: 680 }
+.morgen {
+  display: block; container-type: size; color: #fffaf0;
+}
+.landschaft {
+  position: absolute; width: max(100%, 177.78cqh); aspect-ratio: 16 / 9;
+  top: 23%; left: 50%; transform: translate(-50%, -23%);
+  background: url("medien/morgen.webp") center / cover;
+}
+.himmel {
+  position: absolute; inset: 0;
+  clip-path: polygon(0 0,100% 0,100% 40%,89% 41%,84% 42.7%,80% 42.5%,75% 42%,71% 41.3%,67% 39.7%,63% 38.8%,60% 39.2%,55% 38.4%,51% 37.7%,46% 38.6%,43% 38%,41% 37.7%,38% 38%,35% 37%,33% 37.4%,30% 36.6%,26% 35.1%,24% 35.3%,19% 36.6%,14% 33.3%,10% 32.6%,5% 33.7%,0 35.4%);
+  mix-blend-mode: multiply;
+}
+.titel {
+  position: absolute; width: 100%; text-align: center; bottom: 53.1%;
+  font-size: min(22cqw,39cqh); line-height: 1; font-weight: 825;
+  letter-spacing: -.047em; padding-right: .054em;
+  background: linear-gradient(132deg,#161821 21%,#342e2b 40%,#ae3519 60%,#ef8937 75%,#ffd777);
+  background-clip: text; color: transparent;
+  mask-image: linear-gradient(180deg,black 55%,#0007 92%);
+}
+.morgen::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent,#160b00ce) }
+.abschluss {
+  width: min(1540px,100% - var(--rand) * 2); position: absolute; z-index: 1;
+  bottom: 9%; left: 50%; transform: translateX(-50%);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+}
+.abschluss a { display: flex; width: fit-content; gap: .35em; align-items: center; padding-block: 10px; text-shadow: 0 1px 5px #000 }
+.abschluss a:hover { text-decoration: underline; text-underline-offset: .26em }
+.abschluss a:last-child { justify-self: end }
+.motto { z-index: 1; text-shadow: 0 2px 12px #291602a8; font-weight: 610 }
+
+/* Forschungsprojekt */
+.bereich { width: min(1380px,100% - var(--rand) * 2); margin: auto; padding: clamp(68px,7vw,136px) 0 }
+.bereich + .bereich { border-top: 1px solid var(--linie) }
+.einstieg { padding-top: clamp(44px,4.1vw,105px) }
+.rubrik {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 13px; font-weight: 670; text-transform: uppercase;
+  letter-spacing: .12em; margin-bottom: clamp(20px,2vw,40px);
+}
+.rubrik::before {
+  content: ""; width: 34px; height: 4px; border-radius: 4px;
+  background: linear-gradient(90deg,#302f2e 33%,#db4629 33% 66%,#efad3f 66%);
+}
+.spalten { display: grid; grid-template-columns: 1.08fr 1fr; gap: 6vw; align-items: start }
+h1,h2 { font-size: clamp(54px,5.55vw,96px); line-height: 1; letter-spacing: -.063em; font-weight: 620; text-wrap: balance }
+h1 span { color: #bd3b21; background: linear-gradient(98deg,#a3291c,#da4020 37%,#ee7a33 69%,#dc972e); background-clip: text; -webkit-text-fill-color: transparent }
+h2 { font-size: clamp(42px,4.3vw,75px); line-height: 1.04 }
+p { font-size: clamp(18px,1.52vw,25px); line-height: 1.48; letter-spacing: -.023em; color: #484746; text-wrap: pretty; hyphens: manual; overflow-wrap: anywhere }
+p strong { font-weight: 620; color: var(--tinte) }
+p + p { margin-top: 1em }
+.verweis {
+  gap: 9px; width: fit-content; padding: 4px 0;
+  font-size: 17px; letter-spacing: -.018em; font-weight: 600; border-bottom: 1px solid;
+}
+.text .verweis { margin-top: 28px }
+.verweis:hover, .quelltext:hover { color: #c53720 }
+.hinweis { margin-top: 1.5em; max-width: 43ch }
+details { border-bottom: 1px solid #c9c6bf }
+summary {
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; font-size: clamp(20px,1.8vw,32px); font-weight: 580;
+  line-height: 1.18; list-style: none; padding-block: 1em; letter-spacing: -.038em;
+}
+summary::-webkit-details-marker { display:none }
+details:first-child summary { padding-top: .13em }
+summary::after { content: "+"; font-size: 1.2em; font-weight: 420; line-height: 1 }
+details[open] summary::after { content: "−" }
+details[open] summary, summary:hover { color: #b3341e }
+details p { font-size: clamp(17px,1.22vw,21px) }
+details p:last-child { padding-bottom: 1.6em }
+
+#mitmachen { background: radial-gradient(ellipse at 85% 150%, #652c19, transparent 56%),var(--nacht); color: var(--papier) }
+#mitmachen .rubrik::before { background: var(--licht) }
+#mitmachen p { color: #dbd7d1; max-width: 55ch; margin-top: 24px }
+.beitraege { gap: 30px; margin-block: 40px 22px; flex-wrap: wrap }
+.beitraege .knopf { text-shadow: none; background: linear-gradient(110deg,#dd9c35,#ffda7e 67%,#eca938); padding: 16px 25px; color: var(--tinte) }
+.beitraege .verweis:hover { color: #ffcd8b }
+small { color: #bbb5ae; display: block }
+
+@media (max-width: 960px) {
+  :root { --kopf: 70px }
+  .marke { font-size: 25px }
+  .aktionen { gap: 15px }
+  .knopf { padding: 11px 16px; font-size: 15px; gap: 6px }
+  .quelltext { display: none }
+  nav { font-size: 15px }
+  .spalten { gap: 4vw }
+  .zeilen { font-size: 9.9cqh }
+  .zeilen .mitte { font-size: min(25cqh,18cqw) }
+}
+@media (max-width: 760px) {
+  :root { --kopf: 66px }
+  .mobil { display: block }
+  button.mobil { width: 40px; height: 42px; margin-right: -8px; padding: 8px }
+  button span { display: block; background: var(--tinte); height: 2px; margin: 5px auto; border-radius: 2px }
+  button[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg) }
+  button[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg) }
+  nav { display: none; position: absolute; top: 100%; left: 0; right: 0; transform: none; background: var(--papier); padding: 10px var(--rand) 24px; box-shadow: 0 24px 32px #0001 }
+  nav.offen { display: block }
+  nav a { display: block; font-size: 22px; padding-block: 14px }
+  nav a + a { border-top: 1px solid var(--linie) }
+  nav a::after { display: none }
+  .motiv { height: clamp(370px, 108vw, 530px) }
+  .zeilen .mitte { font-size: min(26vw,28cqh); margin-block: .18em; gap: .55em }
+  .zeilen { font-size: min(10vw,10cqh) }
+  .zeilen > :nth-child(1),.zeilen > :nth-child(2),.zeilen > :nth-child(3),.zeilen > :nth-child(5),.zeilen > :nth-child(6),.zeilen > :nth-child(7) { margin-left: 0 }
+  .band { height: 24%; width: 140%; left: -20% }
+  .legende { bottom: 13% }
+  .landschaft { width: 100%; aspect-ratio: 1280 / 2276; top: 48%; transform: translate(-50%, -48%); background-image: url("medien/morgen-hochformat.webp") }
+  .himmel { clip-path: polygon(0 0,100% 0,100% 47.1%,93% 48%,79% 45.4%,69% 45.6%,55% 44.6%,44% 45.5%,34% 44.7%,22% 44.9%,11% 43.5%,0 44%) }
+  .titel { bottom: 52%; font-size: min(28vw, 34cqh) }
+  .abschluss { bottom: 3%; grid-template-columns: 1fr 1fr; row-gap: 6px; font-size: 14px }
+  .motto { grid-area: 1 / 1 / 2 / 3; font-size: clamp(16px,4.7vw,21px) }
+  .morgen::after { inset: 50% 0 0; background: linear-gradient(transparent,#160b00e8) }
+  .spalten { grid-template-columns: 1fr; gap: 26px }
+  .bereich { padding-block: 52px }
+  .einstieg { padding-top: 36px }
+  .rubrik { font-size: 11px; margin-bottom: 17px }
+  h1 { font-size: clamp(42px,11vw,64px) }
+  h2 { font-size: clamp(36px,9vw,54px) }
+  .hinweis { margin-top: 20px }
+  .themen { margin-top: 10px }
+  .beitraege { gap: 22px; margin-block: 26px 20px }
+}
+@media (max-width: 390px) {
+  .marke { font-size: 21px; gap: 6px }
+  .aktionen { gap: 6px }
+  .knopf { font-size: 14px; padding: 10px 13px }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  * { transition: none !important }
+}
+@media (prefers-reduced-motion: no-preference) { .zeilen > div:not(.mitte) { transition: transform 1.5s cubic-bezier(.15,.7,.25,1) } }
