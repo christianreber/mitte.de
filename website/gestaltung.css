@@ -62,7 +62,7 @@ nav a::after {
   border-radius: 2px; transform: scaleX(0); transition: transform 180ms
 }
 nav a:is(:hover,[aria-current])::after { transform: scaleX(1) }
-.aktionen, .knopf, .verweis, .beitraege { display: flex; align-items: center }
+.aktionen, .knopf, .verweis { display: flex; align-items: center }
 .aktionen { gap: 26px }
 .quelltext { display: flex; font-size: 20px }
 .knopf {
@@ -129,6 +129,19 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
   font-size: clamp(20px,2.1vw,43px); letter-spacing: -.043em; font-weight: 470;
 }
 .legende strong { font-weight: 680 }
+.punkte:has(.mit-frage) canvas {
+  mask-image: linear-gradient(black 68%, #0002 80%, #0001);
+}
+.legende.mit-frage {
+  bottom: 7%; padding-inline: var(--rand); text-wrap: balance;
+  font-size: clamp(22px, min(2.45vw, 4.8svh), 46px);
+  font-weight: 650; line-height: 1.12; letter-spacing: -.05em;
+}
+.legende.mit-frage strong {
+  display: block; margin-top: .5em; color: #46433e;
+  font-size: clamp(16px, min(1.48vw, 3svh), 28px);
+  font-weight: 480; line-height: 1.32; letter-spacing: -.025em;
+}
 .morgen {
   display: block; container-type: size; color: #fffaf0;
 }
@@ -210,13 +223,19 @@ details[open] summary, summary:hover { color: #b3341e }
 details p { font-size: clamp(17px,1.22vw,21px) }
 details p:last-child { padding-bottom: 1.6em }
 
+#grundsaetze h2 span { color: #b3341e }
+.werte { list-style: none; padding: 0; margin: 0 }
+.werte li + li { border-top: 1px solid var(--linie); margin-top: 20px; padding-top: 20px }
+.werte p { font-size: clamp(17px,1.35vw,22px) }
+
 #mitmachen { background: radial-gradient(ellipse at 85% 150%, #652c19, transparent 56%),var(--nacht); color: var(--papier) }
 #mitmachen .rubrik::before { background: var(--licht) }
-#mitmachen p { color: #dbd7d1; max-width: 55ch; margin-top: 24px }
-.beitraege { gap: 30px; margin-block: 40px 22px; flex-wrap: wrap }
-.beitraege .knopf { text-shadow: none; background: linear-gradient(110deg,#dd9c35,#ffda7e 67%,#eca938); padding: 16px 25px; color: var(--tinte) }
+#mitmachen p { color: #dbd7d1; max-width: 58ch }
+#mitmachen h2 + p { margin-top: 24px }
+#mitmachen small { display: block; max-width: 70ch; margin-top: 24px; color: #c6c0b9; font-size: 15px; text-wrap: pretty }
+.beitraege { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 30px; margin-top: 32px }
+.beitraege .knopf { text-shadow: none; background: linear-gradient(110deg,#dd9c35,#ffda7e 67%,#eca938); padding: 15px 23px; color: var(--tinte) }
 .beitraege .verweis:hover { color: #ffcd8b }
-#mitmachen small { color: #c6c0b9; display: block; max-width: 76ch; font-size: 15px; text-wrap: pretty }
 
 /* Projektchronik und Ausblick */
 #changelog { row-gap: 48px }
@@ -271,6 +290,8 @@ details p:last-child { padding-bottom: 1.6em }
   .zeilen > :nth-child(1),.zeilen > :nth-child(2),.zeilen > :nth-child(3),.zeilen > :nth-child(5),.zeilen > :nth-child(6),.zeilen > :nth-child(7) { margin-left: 0 }
   .band { height: 24%; width: 140%; left: -20% }
   .legende { bottom: 13% }
+  .punkte:has(.mit-frage) canvas { mask-image: linear-gradient(black 60%, #0002 70%, #0001) }
+  .legende.mit-frage { bottom: 7%; font-size: clamp(21px, 5.8vw, 26px) }
   .landschaft { width: 100%; aspect-ratio: 1280 / 2276; top: 48%; transform: translate(-50%, -48%); background-image: url("medien/morgen-hochformat.webp") }
   .himmel { clip-path: polygon(0 0,100% 0,100% 47.1%,93% 48%,79% 45.4%,69% 45.6%,55% 44.6%,44% 45.5%,34% 44.7%,22% 44.9%,11% 43.5%,0 44%) }
   .titel { bottom: 52%; font-size: min(28vw, 34cqh) }
@@ -285,7 +306,6 @@ details p:last-child { padding-bottom: 1.6em }
   h2 { font-size: clamp(36px,9vw,54px) }
   .hinweis { margin-top: 20px }
   .themen { margin-top: 10px }
-  .beitraege { gap: 22px; margin-block: 26px 20px }
 }
 @media (max-width: 390px) {
   .marke { font-size: 21px; gap: 6px }

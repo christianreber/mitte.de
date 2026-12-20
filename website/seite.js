@@ -6,14 +6,10 @@ const bewegungReduziert = matchMedia('(prefers-reduced-motion: reduce)')
 const entwürfe = {
   mitmachen: `<!-- Dein Beitrag wird beim Absenden öffentlich. Lass persönliche Daten weg. Ein Gedanke genügt. Du kannst unpassende Fragen löschen. -->
 
-### Welche Idee, Hoffnung oder Sorge hast du, wenn du an unsere Gesellschaft mit KI denkst?
+### Welche Idee, Erfahrung oder Sorge möchtest du mit uns teilen?
 
 
-### Wo erlebst du das schon heute oder wen könnte es betreffen?
-
-
-### Wie möchtest du dich bei MITTE einbringen? (freiwillig)
-<!-- Zum Beispiel einen Gedanken teilen, an einer Forschungsfrage arbeiten oder einen Prototyp testen. -->`,
+### Was sollten wir bei unserer Untersuchung unbedingt berücksichtigen?`,
 
   mitarbeit: `<!-- Dein Beitrag wird beim Absenden öffentlich. Bitte gib keine privaten Kontaktdaten an. -->
 
