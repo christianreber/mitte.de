@@ -10,8 +10,13 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 
 HIER = Path(__file__).resolve().parent
 WEBSITE = HIER.parent / "website"
-THEMEN = ("arbeit", "selbstbestimmung", "einkommen", "wohlstand", "demokratie",
-          "generationen", "stadt", "macht", "sinn", "bildung")
+THEMEN = {
+    "arbeit": "Arbeit und Verantwortung", "selbstbestimmung": "Selbstbestimmung",
+    "einkommen": "Einkommen", "wohlstand": "Wohlstand und Frieden",
+    "demokratie": "Mitbestimmung", "generationen": "Generationen",
+    "stadt": "Stadtentwicklung", "macht": "Macht und Eigentum",
+    "sinn": "Sinn und Zugehörigkeit", "bildung": "Bildung",
+}
 SPRACHEN = {"de": "Deutsch", "en": "Englisch"}
 MONATE = ("Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez.")
 EXTERN = '<svg aria-hidden="true" class="extern"><use href="#pfeil"/></svg>'
@@ -41,7 +46,7 @@ def sekunden(zeit):
     return wert
 
 
-def eintrag(q, nummer):
+def eintrag(q, nummer, thema=None):
     titel, quelle, text = (escape(q[k]) for k in ("titel", "quelle", "einordnung"))
     ziel = escape(q.get("youtube") or q["url"])
     sprache = q["sprache"]
@@ -56,6 +61,9 @@ def eintrag(q, nummer):
     if urlsplit(ziel).path.endswith(".pdf"):
         art += " · PDF"
     dauer = ""
+    frage = ""
+    if thema:
+        frage = f' · <a href="/#frage-{thema}">Forschungsfrage zu {THEMEN[thema]}</a>'
     if q.get("youtube"):
         art += " auf YouTube"
         dauer = f'\n            <span class="dauer"><svg aria-hidden="true"><use href="#start"/></svg>{escape(q["dauer"])}</span>'
@@ -77,7 +85,7 @@ def eintrag(q, nummer):
           <h2 lang="{sprache}">{titel}&nbsp;{EXTERN}</h2>
         </a>
         <p>{text}</p>
-        <div class="herausgeber">{quelle}</div>
+        <div class="herausgeber">{quelle}{frage}</div>
       </article>'''
 
 
@@ -124,9 +132,12 @@ def pruefen(quellen, start):
             if sekunden(q.get("einstieg", "0:00")) >= sekunden(q["dauer"]):
                 raise ValueError(f"Der Einstieg liegt außerhalb des Videos {kennung}")
         bilder.add((datei, feld))
-    ziele = re.findall(r'href="bibliothek/#([a-z0-9-]+)"', start)
-    if len(ziele) != len(THEMEN) or any(t not in kennungen.get(z, ()) for t, z in zip(THEMEN, ziele)):
+    paare = re.findall(r'<details id="frage-([a-z-]+)"[^>]*>.*?href="bibliothek/#([a-z0-9-]+)"', start, re.S)
+    fragen = {ziel: thema for thema, ziel in paare}
+    if (len(fragen) != len(THEMEN) or [t for t, _ in paare] != list(THEMEN)
+            or any(t not in kennungen.get(z, ()) for t, z in paare)):
         raise ValueError("Bitte die Lesetipps auf der Startseite prüfen.")
+    return fragen
 
 
 def erstellen():
@@ -138,12 +149,12 @@ def erstellen():
             .replace('href="bibliothek/"', 'href="/bibliothek/" aria-current="page"'))
     fuss = start[start.index("<footer"):start.index("</footer>") + 9].replace('href="impressum/"', 'href="../impressum/"')
     quellen = json.loads((HIER / "quellen.json").read_text(encoding="utf-8"))
-    pruefen(quellen, start)
+    fragen = pruefen(quellen, start)
     quellen.sort(key=lambda q: q["datum"] or "", reverse=True)
     vorlage = Template((HIER / "vorlage.html").read_text(encoding="utf-8"))
     html = vorlage.substitute(
         symbole=symbole, kopf=kopf, fuss=fuss, extern=EXTERN, vorbelegt=escape(TICKET),
-        eintraege="\n".join(eintrag(q, i) for i, q in enumerate(quellen)),
+        eintraege="\n".join(eintrag(q, i, fragen.get(q["kennung"])) for i, q in enumerate(quellen)),
     )
     (WEBSITE / "bibliothek" / "index.html").write_text(html, encoding="utf-8")
     print(f"{len(quellen)} Quellen in der Bibliothek.")

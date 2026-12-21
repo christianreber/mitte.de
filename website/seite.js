@@ -1,5 +1,13 @@
 const bewegungReduziert = matchMedia('(prefers-reduced-motion: reduce)')
 
+// Direkt verlinkte Fragen auch beim Wechsel innerhalb der Seite aufklappen.
+function verlinkteFrageOeffnen() {
+  const frage = document.getElementById(location.hash.slice(1))
+  if (frage?.matches('.themen details')) frage.open = true
+}
+verlinkteFrageOeffnen()
+addEventListener('hashchange', verlinkteFrageOeffnen)
+
 // GitHub übernimmt die Anmeldung. Der Link enthält nur die Fragen, niemals Antworten.
 const entwürfe = {
   mitmachen: `<!-- Dein Beitrag wird beim Absenden öffentlich. Lass persönliche Daten weg. Ein Gedanke genügt. Du kannst unpassende Fragen löschen. -->

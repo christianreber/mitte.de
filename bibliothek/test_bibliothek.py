@@ -33,6 +33,8 @@ class Bibliothekstest(unittest.TestCase):
             self.assertNotIn('<select', html)
             self.assertNotIn("Vorschaubilder stammen", html)
             self.assertEqual(html.count('>Nach oben '), 1)
+            for thema in erstellen.THEMEN:
+                self.assertEqual(html.count(f'href="/#frage-{thema}"'), 1)
             reihenfolge = sorted(quellen, key=lambda q: q["datum"] or "", reverse=True)
             self.assertEqual(re.findall(r'<article id="([^"]+)"', html), [q["kennung"] for q in reihenfolge])
             for q in quellen:
