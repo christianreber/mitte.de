@@ -22,6 +22,8 @@ function wortmarke(zeilen) {
     let links = breiteM + abstand
     reihe.fill(1, links, links + stamm)
     links += stamm + abstand
+    // Nur im Querbalken die Lücke zwischen den beiden T schließen.
+    if (y < balken) reihe.fill(1, links + breiteT, links + breiteT + abstand)
     for (let t = 0; t < 2; t++) {
       const einzug = y < balken ? 0 : (breiteT - stamm) / 2
       reihe.fill(1, links + einzug, links + breiteT - einzug)
