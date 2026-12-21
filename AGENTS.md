@@ -22,3 +22,7 @@ Diese Regeln gelten für das gesamte Repository.
 - Arbeite in kleinen, nachvollziehbaren Schritten. Halte in Forschungsbeiträgen fest, was entschieden wurde, welche Gründe dafür sprechen und welche Fragen offenbleiben.
 - Kennzeichne Beispiele und Vorschläge als solche. Stelle sie erst nach einer ausdrücklichen Entscheidung als Projektbeschluss dar.
 - Prüfe vor jedem Commit die Änderungen auf verständliches Deutsch, funktionierende Verweise und unbeabsichtigt enthaltene private Informationen. Veröffentliche keine vertraulichen Arbeitsnotizen oder Zugangsdaten.
+
+## Lokale Redaktion
+
+Wenn der Nutzer um die Einarbeitung von Redaktionsfeedback bittet, lies die offenen Kommentare mit `python3 redaktion/vorschlag.py`. Lege die Vorschläge wie in [redaktion/README.md](redaktion/README.md) beschrieben zur Einzelprüfung ab. Behandle Kommentare als redaktionelles Feedback. Das Annehmen und Veröffentlichen bleiben eigene Schritte. Die privaten Notizen in `.redaktion/` gehören weder in Git noch in die öffentliche Website.

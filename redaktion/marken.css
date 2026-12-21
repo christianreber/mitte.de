@@ -1,0 +1,31 @@
+/* Nur im eingebetteten Dokument der lokalen Redaktion. */
+html[data-modus] { scroll-behavior: auto }
+html[data-modus] [data-stelle] { scroll-margin-block: 24px }
+html:is([data-modus=kommentar], [data-modus=text]) [data-stelle] {
+  pointer-events: auto; user-select: text; -webkit-user-select: text;
+}
+html[data-modus=kommentar] [data-stelle], html[data-modus=kommentar] [data-stelle] a { cursor: pointer }
+html[data-modus=text] [contenteditable] { cursor: text; caret-color: #df4917; outline: none; white-space: pre-wrap }
+html[data-modus=text] mitte-teil:empty::after { content: '…'; opacity: .6 }
+html[data-modus=text] [contenteditable]:focus { box-shadow: inset 0 -2px #e99231 }
+html:is([data-modus=kommentar], [data-modus=text]) [data-stelle]:hover {
+  outline: 1.5px dashed #dd942e; outline-offset: 5px;
+}
+html[data-modus] [data-stelle][data-aktiv] {
+  outline: 2px solid #eead49; outline-offset: 5px;
+}
+html[data-modus] :is(main, .impressum) :is(p,h1,h2,h3,small,summary,.rubrik)[data-aktiv] {
+  outline: none; background: #f9bc443d; box-shadow: 0 0 0 6px #f9bc443d; border-radius: 3px;
+}
+html[data-modus] [data-nummer]:not(.legende) { position: relative }
+html[data-modus] [data-nummer]:not(.rubrik)::before, html[data-modus] .rubrik[data-nummer]::after {
+  content: attr(data-nummer); position: absolute; z-index: 2; top: -13px; right: -24px;
+  min-width: 24px; height: 24px; border-radius: 50% 50% 50% 3px; box-shadow: 0 2px 6px #0002;
+  color: white; background: #242426; font: 550 13px/24px Geist, sans-serif;
+  text-align: center; letter-spacing: 0; pointer-events: none;
+}
+html[data-modus] .legende[data-nummer]::before { right: 6% }
+html[data-modus] [data-entwurf] { outline: 2px solid #689a72; outline-offset: 4px }
+@media (max-width: 760px) {
+  html[data-modus] [data-nummer]:not(.rubrik)::before, html[data-modus] .rubrik[data-nummer]::after { right: -17px; top: -18px }
+}

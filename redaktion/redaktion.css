@@ -1,0 +1,138 @@
+@font-face {
+  font-family: Geist;
+  src: url(/medien/geist.woff2) format('woff2');
+  font-weight: 100 900;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column;
+  font: 450 15px/1.5 Geist, sans-serif; letter-spacing: -.018em;
+  color: #202023; background: #eae9e6; -webkit-font-smoothing: antialiased;
+}
+button, textarea, select { font: inherit; letter-spacing: inherit; color: inherit }
+button, select { cursor: pointer; border: 0; background: transparent; font-weight: 570; border-radius: 8px; padding: 7px 12px }
+button:hover, select:hover { background: #0000000a }
+button:focus-visible, select:focus-visible { outline: 2px solid #ee7535; outline-offset: 2px }
+button:disabled { opacity: .46; cursor: default }
+header, .aktionen, nav, .marke, .reihe, .werkzeuge, .geraete, .titel { display: flex; align-items: center }
+header, .werkzeuge, .titel { justify-content: space-between }
+header {
+  background: #1b1b1c; color: white; padding: 0 24px; min-height: 64px; gap: 12px;
+  font-size: 14px; position: relative; z-index: 1;
+}
+.marke { gap: 13px; font-size: 16px; font-weight: 620 }
+.marke img { width: 36px }
+.marke span, .lokal { font-weight: 450; color: #b7b6b5 }
+nav, .geraete { gap: 3px; padding: 4px; background: #303030; border-radius: 11px; position: absolute; left: 50%; transform: translateX(-50%) }
+nav button { padding: 5px 16px; color: #ddd }
+header button:hover { background: #ffffff19 }
+nav button[aria-pressed=true], #vergleich[aria-pressed=true], .geraete button[aria-pressed=true] {
+  background: white; color: #161616; box-shadow: 0 1px 3px #0001;
+}
+.aktionen { gap: 15px }
+#vergleich { border: 1px solid #5b5b5b }
+#vergleich b { margin-left: 7px; color: #271a0a; background: #ffd38a; padding: 1px 6px; border-radius: 6px; font-size: 12px }
+main { display: flex; flex: 1; min-height: 0 }
+#arbeitsplatz { display: flex; flex-direction: column; min-width: 0; align-items: center; flex: 1; padding: 0 20px 20px }
+.werkzeuge { width: 100%; height: 56px; position: relative; font-size: 13px; flex-shrink: 0 }
+#ziel { margin-left: -6px; padding: 5px; max-width: 35% }
+.geraete { background: #dbdad7; padding: 3px; border-radius: 9px }
+.geraete button { padding: 5px 11px; border-radius: 6px }
+svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round }
+#status { color: #595858; text-align: right; max-width: 36%; line-height: 1.15 }
+#status::before { content: ''; display: inline-block; vertical-align: 2px; margin-right: 7px; width: 6px; height: 6px; background: #518162; border-radius: 50% }
+#status.wartet::before { background: #df8932 }
+iframe { flex: 1; min-height: 0; width: 100%; border: 0; border-radius: 12px; box-shadow: 0 2px 6px #0001; background: #fcfaf5 }
+iframe.mobil { max-width: 390px }
+aside {
+  background: white; width: clamp(345px, 28vw, 430px); padding: 24px 26px 52px;
+  box-shadow: -1px 0 #0001; overflow-y: auto; overflow-wrap: anywhere;
+}
+.titel { margin-bottom: 7px }
+h1, h2, p, blockquote { margin: 0 }
+h1 { font-size: 21px; line-height: 1.35; letter-spacing: -.038em; font-weight: 640 }
+h2, label { display: block; font-size: 15px; font-weight: 630 }
+h2 { margin-bottom: 12px }
+.klein, .pfad, .hilfe { font-size: 14px; color: #6a6967 }
+.hilfe { margin: 8px 0 20px }
+.pfad { margin-bottom: 21px }
+.schliessen { font-size: 24px; font-weight: 410; line-height: 1; padding: 3px 8px; margin-right: -6px }
+blockquote { border-left: 3px solid #eead49; font-size: 16px; padding-left: 15px; margin-bottom: 24px; line-height: 1.55; max-height: 24vh; overflow-y: auto }
+textarea {
+  background: white; display: block; width: 100%; padding: 12px 14px; resize: vertical;
+  border: 1px solid #c9c8c6; border-radius: 12px; font-size: 16px; font-weight: 440;
+  margin: 9px 0; caret-color: #bf381c; min-height: 72px;
+}
+textarea:focus { outline: none; border-color: #303030; box-shadow: 0 0 0 3px #0001 }
+.primaer { background: #1b1b1b; color: white; width: 100%; padding: 11px; margin-top: 12px; border-radius: 9px }
+.primaer:hover { background: #363637 }
+.reihe { gap: 7px; flex-wrap: wrap; margin-top: 10px }
+.reihe button, .sekundaer { font-size: 14px; border: 1px solid #dcdad6 }
+.reihe .primaer { flex: 1; width: auto; margin: 0; padding: 8px; border: none }
+hr { border: 0; border-top: 1px solid #e6e5e3; margin: 26px 0 21px }
+.eintrag { padding: 16px 0; border-top: 1px solid #ebeae7 }
+h2 + .eintrag { padding-top: 0; border-top: none }
+.sprung { width: 100%; text-align: left; padding: 0; font-size: 14px; font-weight: 600 }
+.sprung:hover { color: #ae331c; background: none }
+.eintrag p { margin-top: 9px; color: #474645; white-space: pre-wrap }
+.plakette { display: inline-block; padding: 3px 8px; border-radius: 8px; margin-right: 8px; background: #ffedc8; color: #83460c; font-size: 12px; font-weight: 600 }
+.fertig { background: #e3f0e5; color: #30604a }
+details { margin-top: 20px }
+summary { cursor: pointer; margin-bottom: 12px; font-weight: 580 }
+.warnung { color: #9e2916; margin: 10px 0 }
+.vorher, .nachher { padding: 12px 14px; margin-top: 8px; border-radius: 9px; background: #f7f5f2 }
+.nachher { background: #eef6ee }
+.vorher b, .nachher b { display: block; font-size: 13px; margin-bottom: 4px }
+del { background: #ffdad1; color: #9c371e }
+ins { background: #cde9d1; text-decoration: none; color: #174e34 }
+#fehler { background: #ffe3d7; color: #932a14; padding: 7px 20px }
+#fehler button { text-decoration: underline }
+@media (max-width: 1090px) {
+  .lokal, .marke span, #vergleich span { display: none }
+  header { padding-inline: 16px }
+  aside { width: 330px; padding: 20px }
+  #arbeitsplatz { padding: 0 12px 12px }
+}
+@media (max-width: 800px) {
+  header { flex-wrap: wrap; gap: 8px; padding: 8px 12px; font-size: 13px }
+  nav { position: static; transform: none; width: 100%; order: 1 }
+  nav button { flex: 1 1 auto; padding: 5px 3px }
+  .marke { gap: 8px; font-size: 14px }
+  .marke img { width: 30px }
+  #vergleich { padding: 5px 9px }
+  main { flex-direction: column }
+  #arbeitsplatz { min-height: 0; padding: 0 6px 6px }
+  .werkzeuge { height: 42px; font-size: 12px }
+  aside { width: 100%; height: 40%; padding: 14px 18px 28px }
+  h1 { font-size: 18px }
+  blockquote { font-size: 14px; max-height: 70px; margin-bottom: 14px }
+  .pfad { margin-bottom: 12px }
+  textarea { max-height: 110px }
+}
+
+#auswertung { display: flex; align-items: center; gap: 7px; padding: 7px; font-size: 14px }
+#auswertung svg { width: 16px; height: 16px; stroke-width: 2.4 }
+#statistik { width: min(94vw, 610px); max-width: none; padding: clamp(16px,4vw,32px); border: none; border-radius: 15px; color: inherit; box-shadow: 0 18px 90px #0002 }
+#statistik::backdrop { background: #10101277; backdrop-filter: blur(3px) }
+#statistik strong { display: block; font-size: 50px; font-weight: 650; letter-spacing: -.05em; margin-top: 20px; line-height: 1.15 }
+#statistik .klein { margin-top: 5px }
+#statistik table { font-size: 14px; width: 100%; margin: 20px 0; border-collapse: collapse; font-variant-numeric: tabular-nums }
+#statistik th, #statistik td { text-align: right; padding: 10px 0 10px 10px; border-bottom: 1px solid #eceae6; white-space: nowrap }
+#statistik th:first-child { padding-left: 0; text-align: left }
+#statistik :is(th,td):nth-child(2) { width: 40% }
+#statistik th, #statistik td:last-child { font-weight: 620 }
+#statistik .balken { border-radius: 5px; height: 10px; background: linear-gradient(98deg,#ad321f,#e85529,#f6bd59) }
+#statistik a { font-weight: 570; color: #a3341c; text-underline-offset: 3px }
+@media (max-width: 1090px) {
+  .aktionen { gap: 6px }
+}
+@media (max-width: 540px) {
+  #auswertung { font-size: 13px }
+  #auswertung svg, #statistik :is(th,td):nth-child(2) { display: none }
+  #statistik table { font-size: 12px }
+  #statistik th, #statistik td { padding-left: 4px }
+}
+@media (max-width: 365px) {
+  .marke { font-size: 0; gap: 0 }
+}
