@@ -12,7 +12,7 @@
   --linie: #dbd8d1;
   --kopf: 80px;
   --rand: clamp(22px, 5.6vw, 130px);
-  --rot: linear-gradient(103deg,#9f271b,#c93a26 38%,#e2502d 66%,#f78149 86%,#c2412a);
+  --rot: linear-gradient(103deg,#9f271b,#bd3421 38%,#c33b20 68%,#be381f 86%,#e86635);
   --licht: linear-gradient(98deg,#fff1e0 0%,#ffda8b 24%,#f99554 43%,#eb5835 62%,#ffc9a3 100%);
   scroll-behavior: smooth;
   scroll-padding-top: var(--kopf);
@@ -221,7 +221,7 @@ summary::after { content: "+"; font-size: 1.2em; font-weight: 420; line-height: 
 details[open] summary::after { content: "−" }
 details[open] summary, summary:hover { color: #b3341e }
 details p { font-size: clamp(17px,1.22vw,21px) }
-details p:last-child { padding-bottom: 1.6em }
+.lesetipp { margin: 20px 0 28px; font-size: 16px }
 
 #grundsaetze h2 span { color: #b3341e }
 .werte { list-style: none; padding: 0; margin: 0 }
@@ -261,6 +261,9 @@ details p:last-child { padding-bottom: 1.6em }
   #changelog > div:first-child, .fragen .spalten > div:first-child { position: sticky; top: calc(var(--kopf) + 48px) }
 }
 
+@media (min-width: 761px) and (max-width: 1120px) {
+  nav { position: static; transform: none; gap: 1.8vw }
+}
 @media (max-width: 1100px) {
   .abschluss { grid-template-columns: auto auto; row-gap: 8px }
   .motto { grid-area: 1 / 1 / 2 / 3 }
@@ -284,7 +287,7 @@ details p:last-child { padding-bottom: 1.6em }
   button[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg) }
   button[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg) }
   nav { display: none; position: absolute; top: 100%; left: 0; right: 0; transform: none; background: var(--papier); padding: 10px var(--rand) 24px; box-shadow: 0 24px 32px #0001 }
-  nav.offen { display: block }
+  nav.offen { display: block; max-height: calc(100dvh - var(--kopf)); overflow-y: auto }
   nav a { display: block; font-size: 22px; padding-block: 14px }
   nav a + a { border-top: 1px solid var(--linie) }
   nav a::after { display: none }
@@ -310,6 +313,12 @@ details p:last-child { padding-bottom: 1.6em }
   h2 { font-size: clamp(36px,9vw,54px) }
   .hinweis { margin-top: 20px }
   .themen { margin-top: 10px }
+}
+@media (max-width: 760px) and (scripting: none) {
+  header { position: static }
+  .leiste { height: auto; flex-wrap: wrap; padding-top: 12px }
+  button.mobil { display: none }
+  nav { display: block; order: 1; position: static; width: 100%; padding-inline: 0; box-shadow: none }
 }
 @media (max-width: 480px) {
   .abschluss { grid-template-columns: 1fr auto; column-gap: 6px }

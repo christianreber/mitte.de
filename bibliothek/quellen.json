@@ -1,0 +1,964 @@
+[
+  {
+    "titel": "Singularity Index",
+    "quelle": "Will DePue",
+    "sprache": "en",
+    "format": "Daten",
+    "themen": ["arbeit", "wohlstand", "bildung", "ki"],
+    "einordnung": "Wie verändert sich der Berufseinstieg in den USA? Der Index zeigt unter anderem, wie sich die Beschäftigung der 22- bis 25-Jährigen in der Softwareentwicklung und im Kundendienst entwickelt. Welchen Anteil KI daran hat, bleibt offen.",
+    "kennung": "singularitaetsindex",
+    "datum": "2026-12-20",
+    "url": "https://singularity-index.org/",
+    "fundstelle": "https://x.com/Polymarket/status/2134794947140202543",
+    "zweitlink": "https://github.com/macrogrants/singularity-index",
+    "zweitlinktext": "Daten und Methode",
+    "bild": {
+      "datei": "singularitaetsindex.png",
+      "art": "grafik",
+      "herkunft": "https://singularity-index.org/og.png?v=1e14f38dbdc1"
+    }
+  },
+  {
+    "titel": "AI 10X in 2027",
+    "quelle": "Elad Gil",
+    "sprache": "en",
+    "format": "Essay",
+    "themen": ["arbeit", "macht", "ki"],
+    "einordnung": "Investor Elad Gil erwartet, dass kleine Teams 2027 viele KI-Agenten gleichzeitig einsetzen. Diese Programme erledigen Aufgaben selbstständig. Wer behält den Überblick und trägt die Verantwortung, wenn etwas schiefgeht?",
+    "kennung": "ki-teams",
+    "datum": "2026-12-17",
+    "url": "https://blog.eladgil.com/p/ai-10x-in-2027",
+    "fundstelle": "https://x.com/eladgil/status/2133665154470683001",
+    "bild": {
+      "datei": "produktion.webp",
+      "feld": 2
+    }
+  },
+  {
+    "titel": "Are we still Earth's most intelligent beings?",
+    "quelle": "BBC News",
+    "sprache": "en",
+    "format": "Bericht",
+    "themen": ["selbstbestimmung", "macht", "bildung", "ki"],
+    "einordnung": "Woran würden wir erkennen, dass KI uns Menschen geistig überholt hat? Die BBC fragt, warum manche KI-Unternehmer diesen Wendepunkt, die „Singularität“, schon erreicht sehen und wer von dieser Behauptung profitiert.",
+    "kennung": "singularitaet",
+    "datum": "2026-12-16",
+    "youtube": "https://www.youtube.com/watch?v=XffqnCQMxnk",
+    "dauer": "12:25",
+    "einstieg": "08:23",
+    "bild": {
+      "datei": "XffqnCQMxnk.jpg",
+      "herkunft": "https://i.ytimg.com/vi/XffqnCQMxnk/maxresdefault.jpg"
+    }
+  },
+  {
+    "titel": "Re: Mein Roboter und ich",
+    "quelle": "ARTE",
+    "sprache": "de",
+    "format": "Film",
+    "themen": ["sinn", "selbstbestimmung", "generationen", "robotik"],
+    "einordnung": "Was bedeutet Nähe, wenn ein Roboterhund auf Berührungen reagiert? Die Reportage begleitet Menschen, die mit sozialen Robotern leben.",
+    "url": "https://www.arte.tv/de/videos/130406-001-A/re-mein-roboter-und-ich/",
+    "kennung": "mein-roboter",
+    "datum": "2026-12-14",
+    "youtube": "https://www.youtube.com/watch?v=HWpMq8gQ4GI",
+    "dauer": "30:29",
+    "bild": {
+      "datei": "HWpMq8gQ4GI.jpg",
+      "herkunft": "https://i.ytimg.com/vi/HWpMq8gQ4GI/maxresdefault.jpg"
+    }
+  },
+  {
+    "titel": "KI – Die letzte Erfindung der Menschheit?",
+    "quelle": "ARTE",
+    "sprache": "de",
+    "format": "Film",
+    "themen": ["selbstbestimmung", "macht", "ki"],
+    "einordnung": "Wie viel Kontrolle behalten wir über KI? Der Film stellt die unterschiedlichen Einschätzungen der KI-Pioniere Geoffrey Hinton, Yoshua Bengio und Yann LeCun gegenüber.",
+    "url": "https://www.arte.tv/de/videos/128061-000-A/ki-die-letzte-erfindung-der-menschheit/",
+    "youtube": "https://www.youtube.com/watch?v=v5h4Jp_IzbQ",
+    "kennung": "letzte-erfindung",
+    "datum": "2026-12-11",
+    "dauer": "1:29:08",
+    "bild": {
+      "datei": "v5h4Jp_IzbQ.jpg",
+      "herkunft": "https://i.ytimg.com/vi/v5h4Jp_IzbQ/maxresdefault.jpg"
+    }
+  },
+  {
+    "titel": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+    "quelle": "Google DeepMind",
+    "sprache": "en",
+    "format": "Forschungsbericht",
+    "themen": ["bildung", "generationen", "wohlstand", "ki"],
+    "einordnung": "Wie verarbeiten Zellen Signale? Google DeepMind stellt dazu KI-Vorhersagen für die nichtkommerzielle Forschung kostenlos bereit. Welche Fragen können kleinere Teams jetzt untersuchen? Wo bleiben teure Labore unverzichtbar?",
+    "kennung": "zellforschung",
+    "datum": "2026-12-10",
+    "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+    "fundstelle": "https://x.com/GoogleDeepMind/status/2131026645905551768",
+    "bild": {
+      "datei": "zellforschung.webp",
+      "herkunft": "https://lh3.googleusercontent.com/LRLxiEEuPLUDi2M9RN3Q4FlHLiiT5Fkopb62MESMICuaWPtGDEUdUjohML21wO36hzHdNdfTA8vxArYGFdCyhapMLVnrc-hiOB4Eu9Xzs0WsHeIdOaE=w1200-h630-n-nu-rw"
+    }
+  },
+  {
+    "titel": "The Singularity Is Here. EVERYTHING Changes Now.",
+    "quelle": "TheAIGRID",
+    "sprache": "en",
+    "format": "Kommentar",
+    "themen": ["bildung", "selbstbestimmung", "ki"],
+    "einordnung": "Der Kanal TheAIGRID vertritt die These, dass sich KI bald schneller entwickelt, als wir die Folgen abschätzen können. Im verlinkten Abschnitt geht es um die Gegenargumente.",
+    "kennung": "tempo-des-wandels",
+    "datum": "2026-12-08",
+    "ueberschrift": "Was spricht gegen die These der Singularität?",
+    "youtube": "https://www.youtube.com/watch?v=GfDAqrf31mg",
+    "dauer": "27:41",
+    "einstieg": "23:24",
+    "bild": {
+      "datei": "GfDAqrf31mg.jpg",
+      "herkunft": "https://i.ytimg.com/vi/GfDAqrf31mg/maxresdefault.jpg"
+    }
+  },
+  {
+    "titel": "\"In 6 Months, EVERYTHING CHANGES\" The Singularity HAS BEGUN",
+    "quelle": "Tim Pool · Timcast",
+    "sprache": "en",
+    "format": "Kommentar",
+    "themen": ["sinn", "einkommen", "arbeit", "ki"],
+    "einordnung": "Tim Pool fürchtet, dass mit der Arbeit auch ein Teil der gesellschaftlichen Anerkennung verloren geht. Wo könnten Menschen das Gefühl finden, gebraucht zu werden, wenn ihr Einkommen bereits gesichert wäre?",
+    "kennung": "anerkennung",
+    "datum": "2026-12-08",
+    "ueberschrift": "Wer sind wir ohne unseren Beruf?",
+    "youtube": "https://www.youtube.com/watch?v=YOQFefTAuZ8",
+    "dauer": "24:28",
+    "einstieg": "12:04",
+    "bild": {
+      "datei": "YOQFefTAuZ8.jpg",
+      "herkunft": "https://i.ytimg.com/vi/YOQFefTAuZ8/sddefault.jpg"
+    }
+  },
+  {
+    "titel": "The Singularity is Here with Elon Musk",
+    "quelle": "Elon Musk · Tim Pool Show",
+    "sprache": "en",
+    "format": "Interview",
+    "themen": ["wohlstand", "einkommen", "arbeit", "robotik"],
+    "einordnung": "Elon Musk erwartet, dass Roboter so viel produzieren werden, dass alle Menschen im Überfluss leben können. Wie käme der Ertrag bei denen an, die weder einen Roboter noch Anteile an einer Fabrik besitzen?",
+    "kennung": "roboter-und-einkommen",
+    "datum": "2026-12-06",
+    "youtube": "https://www.youtube.com/watch?v=JtqP8AufO64",
+    "dauer": "1:34:02",
+    "einstieg": "40:00",
+    "bild": {
+      "datei": "JtqP8AufO64.jpg",
+      "herkunft": "https://i.ytimg.com/vi/JtqP8AufO64/maxresdefault.jpg"
+    }
+  },
+  {
+    "titel": "OpenAI CEO on Where AI Takes Us Next",
+    "quelle": "Sam Altman · a16z",
+    "sprache": "en",
+    "format": "Interview",
+    "themen": ["arbeit", "demokratie", "bildung", "ki"],
+    "einordnung": "Sam Altman sieht eine wachsende Lücke zwischen dem Tempo der KI-Entwicklung und der Zeit, die Menschen für Veränderungen brauchen. Wie planen Schulen und Betriebe die Ausbildung für Berufe, die sich gerade erst entwickeln?",
+    "kennung": "tempo-der-gesellschaft",
+    "datum": "2026-12-06",
+    "youtube": "https://www.youtube.com/watch?v=oXqDllZfe5g",
+    "dauer": "46:30",
+    "einstieg": "30:20",
+    "bild": {
+      "datei": "oXqDllZfe5g.jpg",
+      "herkunft": "https://i.ytimg.com/vi/oXqDllZfe5g/maxresdefault.jpg"
+    }
+  },
+  {
+    "titel": "Get Ready for Humanoid Robots",
+    "quelle": "He Xiaopeng · Zusammenfassung von XPENG",
+    "sprache": "en",
+    "format": "Herstellerposition",
+    "themen": ["arbeit", "selbstbestimmung", "robotik"],
+    "einordnung": "XPENG will ab 2027 menschenähnliche Roboter für den Verkauf im Autohaus trainieren. Welche Aufgaben würden Kunden einem Roboter anvertrauen? Wann möchten sie mit einem Menschen sprechen?",
+    "kennung": "roboter-im-verkauf",
+    "datum": "2026-11-26",
+    "url": "https://www.xpeng.com/gb/news/01a2309234b9a1e838d68a02a21103ed",
+    "fundstelle": "https://x.com/xiaopenghexpeng/status/2126120410605580332",
+    "bild": {
+      "datei": "roboter-im-verkauf.jpg",
+      "herkunft": "https://s-cdn.xpeng.com/commoncms/prod/2026-12-01/c5894e3e62f443748d95e104f57cd817.JPEG?name=economist+1+news"
+    }
+  },
+  {
+    "titel": "Wenn KI zum Vertrauten wird",
+    "quelle": "JIM-Studie 2026 · Medienpädagogischer Forschungsverbund Südwest",
+    "sprache": "de",
+    "format": "Daten",
+    "themen": ["selbstbestimmung", "generationen", "sinn", "ki"],
+    "einordnung": "15 Prozent der Jugendlichen, die KI nutzen, besprechen mit ihr auch persönliche Sorgen. Wann hilft so ein Gespräch, sich Freunden oder der Familie anzuvertrauen? Wann ersetzt es den Austausch mit ihnen?",
+    "url": "https://mpfs.de/app/uploads/2026/11/JIM-2026_PDF_barrierearm.pdf#page=64",
+    "kennung": "jugendmedien",
+    "datum": "2026-11-13",
+    "bild": {
+      "datei": "jugendmedien.webp",
+      "art": "umschlag",
+      "herkunft": "https://mpfs.de/app/uploads/2026/11/JIM_2026_Cover_RGB_261105-scaled.png"
+    }
+  },
+  {
+    "titel": "Kumpel, Coach und Partnerin – Wie KI unsere Beziehungen verändert",
+    "quelle": "Ralf Krauter · Deutschlandfunk",
+    "sprache": "de",
+    "format": "Audio",
+    "themen": ["sinn", "selbstbestimmung", "ki"],
+    "einordnung": "Ein Chatbot hört zu, wann immer wir ihn brauchen. Was erwarten wir von Freunden und Partnern, wenn wir uns daran gewöhnen, dass ein Gegenüber immer Zeit hat?",
+    "url": "https://www.deutschlandfunk.de/ki-chatbot-freund-beziehung-therapeut-100.html",
+    "kennung": "beziehungen",
+    "datum": "2026-10-01",
+    "bild": {
+      "datei": "lernen.webp",
+      "feld": 3
+    }
+  },
+  {
+    "titel": "AI Register",
+    "quelle": "Stadt Helsinki",
+    "sprache": "en",
+    "format": "Praxis",
+    "themen": ["stadt", "selbstbestimmung", "demokratie", "ki"],
+    "einordnung": "Helsinki macht Anwendungen künstlicher Intelligenz in der Stadtverwaltung öffentlich auffindbar. Was müsste ein solches Register enthalten, damit Betroffene eine Entscheidung hinterfragen können?",
+    "url": "https://www.hel.fi/en/decision-making/information-on-helsinki/design-and-digitalisation/digital-helsinki/ai-in-the-city-of-helsinkis-services/ai-register",
+    "kennung": "helsinki",
+    "datum": "2026-09-29",
+    "bild": {
+      "datei": "produktion.webp",
+      "feld": 5
+    }
+  },
+  {
+    "titel": "Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence",
+    "quelle": "Stanford Digital Economy Lab",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["arbeit", "einkommen", "generationen", "ki"],
+    "einordnung": "US-Lohndaten zeigen, wo jungen Menschen der Berufseinstieg schwerer fällt. Welchen Anteil daran hat KI? Der Vergleich allein kann diese Frage nicht klären.",
+    "url": "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/",
+    "kennung": "berufseinstieg",
+    "datum": "2026-08-12",
+    "bild": {
+      "datei": "berufseinstieg.webp",
+      "herkunft": "https://digitaleconomy.stanford.edu/app/uploads/2025/10/CanarySquare.jpg"
+    }
+  },
+  {
+    "titel": "The 2026 AI Index Report · Public Opinion",
+    "quelle": "Stanford HAI · Kapitel 9",
+    "sprache": "en",
+    "format": "Bericht",
+    "themen": ["arbeit", "selbstbestimmung", "macht", "ki"],
+    "einordnung": "2025 sahen 59 Prozent der Befragten weltweit mehr Vorteile als Nachteile im Einsatz von KI. Zugleich gaben 52 Prozent an, dass KI sie nervös macht. Wie passen Zuversicht und Sorge zusammen?",
+    "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/public-opinion",
+    "kennung": "ki-index",
+    "datum": "2026-04-13",
+    "bild": {
+      "datei": "ki-index.webp",
+      "herkunft": "https://hai.stanford.edu/assets/images/aiindex2026_2-x-3_1.jpg?v=1775845129"
+    }
+  },
+  {
+    "titel": "International AI Safety Report 2026",
+    "quelle": "International AI Safety Report",
+    "sprache": "en",
+    "format": "Bericht",
+    "themen": ["selbstbestimmung", "macht", "wohlstand", "ki"],
+    "einordnung": "Welche Schäden sind dokumentiert, welche Risiken werden noch diskutiert? Der Forschungsüberblick ordnet auch die Grenzen technischer Schutzmaßnahmen ein.",
+    "url": "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026",
+    "kennung": "sicherheit",
+    "datum": "2026-02-03",
+    "bild": {
+      "datei": "sicherheit.webp",
+      "art": "umschlag",
+      "herkunft": "https://internationalaisafetyreport.org/sites/default/files/styles/og_image/public/2026-02/ai-safety-report-2026-cover.jpg?itok=iIPGt8Rz"
+    }
+  },
+  {
+    "titel": "Guidance on AI and children",
+    "quelle": "UNICEF",
+    "sprache": "en",
+    "format": "Position",
+    "themen": ["selbstbestimmung", "bildung", "sinn", "ki"],
+    "einordnung": "Welche Verantwortung tragen Anbieter, wenn Kinder einen Chatbot als Freund erleben? Die dritte Fassung des Leitfadens behandelt Sicherheit, Mitsprache und Kinderrechte.",
+    "url": "https://www.unicef.org/innocenti/reports/policy-guidance-ai-children",
+    "kennung": "kinderrechte",
+    "datum": "2025-12-04",
+    "bild": {
+      "datei": "kinderrechte.webp",
+      "herkunft": "https://www.unicef.org/innocenti/sites/unicef.org.innocenti/files/styles/open_graph_image/public/UNICEF-Innocenti-AI-Policy-Guidance-3.0-%20guidance%20page.webp.jpeg?itok=0k2iwcJw"
+    }
+  },
+  {
+    "titel": "Persuading voters using human–artificial intelligence dialogues",
+    "quelle": "Nature",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["demokratie", "selbstbestimmung", "macht", "ki"],
+    "einordnung": "In Experimenten in drei Ländern warb eine KI für politische Kandidaten. Gemessen wurde die Veränderung geäußerter Präferenzen. Wie Menschen am Wahltag tatsächlich abstimmten, ist eine andere Frage.",
+    "url": "https://www.nature.com/articles/s41586-025-09771-9",
+    "kennung": "wahlkampf",
+    "datum": "2025-12-04",
+    "bild": {
+      "datei": "lernen.webp",
+      "feld": 7
+    }
+  },
+  {
+    "titel": "Künstliche Intelligenz: Potenzielle Effekte für den deutschen Arbeitsmarkt",
+    "quelle": "IAB, BIBB und GWS",
+    "sprache": "de",
+    "format": "Bericht",
+    "themen": ["arbeit", "einkommen", "wohlstand", "ki"],
+    "einordnung": "Zwei mögliche Entwicklungen für Deutschland im Vergleich. Welche Berufe wachsen, welche schrumpfen und welche Investitionen setzt das KI-Szenario voraus?",
+    "url": "https://doku.iab.de/forschungsbericht/2025/fb2325.pdf",
+    "kennung": "arbeitsmarkt",
+    "datum": "2025-11-19",
+    "bild": {
+      "datei": "arbeitswelt.webp",
+      "feld": 4
+    }
+  },
+  {
+    "titel": "Wenn die KI übernimmt",
+    "quelle": "Deutschlandfunk Kultur",
+    "sprache": "de",
+    "format": "Audio",
+    "themen": ["arbeit", "einkommen", "sinn", "ki"],
+    "einordnung": "Wie fühlt sich die Aussicht an, dass Software die eigene Arbeit übernimmt? Ein Hörbeitrag zur persönlichen Seite des technologischen Wandels.",
+    "url": "https://www.deutschlandfunkkultur.de/jobverlust-wenn-die-ki-uebernimmt-100.html",
+    "kennung": "jobverlust",
+    "datum": "2025-09-01",
+    "bild": {
+      "datei": "jobverlust.webp",
+      "herkunft": "https://bilder.deutschlandfunk.de/82/83/39/70/82833970-e554-4686-97dd-73102d0fd351/dlf-kultur-zeitfragen-100-1920x1080.jpg"
+    }
+  },
+  {
+    "titel": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+    "quelle": "METR",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["arbeit", "bildung", "ki"],
+    "einordnung": "Erfahrene Entwickler brauchten in diesem Versuch mit KI länger für Aufgaben in ihren eigenen Projekten. Die Stichprobe war klein und die untersuchten Werkzeuge stammen aus dem Frühjahr 2025.",
+    "url": "https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf",
+    "kennung": "programmieren",
+    "datum": "2025-07-10",
+    "bild": {
+      "datei": "arbeitswelt.webp",
+      "feld": 8
+    },
+    "zweitlink": "https://metr.org/blog/2026-02-24-uplift-update/",
+    "zweitlinktext": "Nachtrag zur Methode"
+  },
+  {
+    "titel": "Generative AI without guardrails can harm learning: Evidence from high school mathematics",
+    "quelle": "Bastani u. a. · PNAS",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["bildung", "selbstbestimmung", "ki"],
+    "einordnung": "Schüler lösten mit KI mehr Übungsaufgaben. Beim späteren Test ohne Hilfe kam es darauf an, ob das System Lösungen geliefert oder gezielt beim Denken geholfen hatte.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40560616/",
+    "kennung": "mathematik",
+    "datum": "2025-06-25",
+    "bild": {
+      "datei": "lernen.webp",
+      "feld": 5
+    }
+  },
+  {
+    "titel": "AI tutoring outperforms in-class active learning",
+    "quelle": "Kestin u. a. · Scientific Reports",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["bildung", "selbstbestimmung", "ki"],
+    "einordnung": "Ein speziell entwickelter KI-Tutor half Studierenden in einem Physikkurs. Wie weit lassen sich die Ergebnisse einzelner Unterrichtseinheiten auf andere Fächer und Altersgruppen übertragen?",
+    "url": "https://www.nature.com/articles/s41598-025-97652-6",
+    "kennung": "physik",
+    "datum": "2025-06-03",
+    "bild": {
+      "datei": "lernen.webp",
+      "feld": 6
+    }
+  },
+  {
+    "titel": "Generative AI and Jobs: A Refined Global Index of Occupational Exposure",
+    "quelle": "Internationale Arbeitsorganisation",
+    "sprache": "en",
+    "format": "Bericht",
+    "themen": ["arbeit", "einkommen", "macht", "ki"],
+    "einordnung": "Welche Tätigkeiten könnte generative KI weltweit verändern? Der Index zeigt Unterschiede zwischen Ländern und Geschlechtern. Ob ein Betrieb deshalb Stellen abbaut, lässt sich daraus allein nicht ableiten.",
+    "url": "https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure",
+    "kennung": "berufe",
+    "datum": "2025-05-20",
+    "bild": {
+      "datei": "berufe.webp",
+      "art": "umschlag",
+      "herkunft": "https://www.ilo.org/sites/default/files/2025-05/WP140_cover.png"
+    }
+  },
+  {
+    "titel": "Age, Inequality, and Political Representation",
+    "quelle": "Ganesh Sitaraman · Cambridge University Press",
+    "sprache": "en",
+    "format": "Buchkapitel",
+    "themen": ["generationen", "demokratie", "macht"],
+    "einordnung": "Wenn vor allem Wohlhabende länger leben, könnten sie auch länger politischen Einfluss ausüben. Würden begrenzte Amtszeiten oder feste Sitze für Jüngere das ändern? Der Autor diskutiert die Vor- und Nachteile am Beispiel der USA.",
+    "url": "https://www.cambridge.org/core/books/law-and-the-100year-life/age-inequality-and-political-representation/0E2AEA13499B7B117AA35728FCF0B09B",
+    "kennung": "generationen",
+    "datum": "2025-05-13",
+    "bild": {
+      "datei": "arbeitswelt.webp",
+      "feld": 1
+    }
+  },
+  {
+    "titel": "Still Waters, Rapid Currents: Early Labor Market Transformation under Generative AI",
+    "quelle": "Humlum und Vestergaard · NBER",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["arbeit", "einkommen", "ki"],
+    "einordnung": "In Dänemark veränderten sich Aufgaben bereits, während die Autoren in den ersten zwei Jahren kaum Veränderungen bei Löhnen und erfassten Arbeitsstunden nachweisen konnten.",
+    "url": "https://www.nber.org/papers/w33777",
+    "kennung": "daenemark",
+    "datum": "2025-05-12",
+    "bild": {
+      "datei": "arbeitswelt.webp",
+      "feld": 6
+    }
+  },
+  {
+    "titel": "Energy and AI",
+    "quelle": "Internationale Energieagentur",
+    "sprache": "en",
+    "format": "Bericht",
+    "themen": ["wohlstand", "stadt", "macht", "ki"],
+    "einordnung": "Woher soll der Strom für Rechenzentren kommen? Die Szenarien verbinden den Energiebedarf von KI mit möglichen Einsparungen beim Betrieb von Stromnetzen und in der Industrie.",
+    "url": "https://www.iea.org/reports/energy-and-ai",
+    "kennung": "energie",
+    "datum": "2025-04-10",
+    "bild": {
+      "datei": "lernen.webp",
+      "feld": 8
+    }
+  },
+  {
+    "titel": "Pilotprojekt Grundeinkommen",
+    "quelle": "DIW Berlin und Mein Grundeinkommen",
+    "sprache": "de",
+    "format": "Studie",
+    "themen": ["einkommen", "sinn"],
+    "einordnung": "Wer drei Jahre lang monatlich 1.200 Euro zusätzlich bekam, arbeitete ähnlich viel wie die Vergleichsgruppe und fühlte sich wohler. Wie würden Menschen ihre Zeit nutzen, wenn ihr Einkommen dauerhaft gesichert wäre?",
+    "url": "https://www.pilotprojekt-grundeinkommen.de/",
+    "kennung": "grundeinkommen",
+    "datum": "2025-04-09",
+    "bild": {
+      "datei": "lernen.webp",
+      "feld": 1
+    }
+  },
+  {
+    "titel": "Early methods for studying affective use and emotional well-being on ChatGPT",
+    "quelle": "OpenAI und MIT Media Lab",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["sinn", "selbstbestimmung", "ki"],
+    "einordnung": "Wie hängen Gespräche mit Chatbots und Einsamkeit zusammen? Der Anbieter und das MIT verbinden Nutzungsdaten mit einer vierwöchigen Studie. Langzeitfolgen bleiben offen.",
+    "url": "https://openai.com/index/affective-use-study/",
+    "kennung": "chatbot",
+    "datum": "2025-03-21",
+    "bild": {
+      "datei": "chatbot.webp",
+      "herkunft": "https://downloads.ctfassets.net/kftzwdyauwt9/4RNiq6LSdkrzeESGCSFkil/0350a02a60eb1f716caa5609b1cae02c/OAI_Affective_Use_16.9.jpg?w=1600&h=900&fit=fill"
+    }
+  },
+  {
+    "titel": "Nutzung generativer KI",
+    "quelle": "Bayerisches Forschungsinstitut für Digitale Transformation",
+    "sprache": "de",
+    "format": "Daten",
+    "themen": ["selbstbestimmung", "generationen", "bildung", "ki"],
+    "einordnung": "Deutsche Umfragedaten zeigen, wie sich die Nutzung nach Alter und Bildung unterscheidet. Wen würde ein öffentlicher Dienst erreichen, der auf Erfahrung mit KI setzt?",
+    "url": "https://www.bidt.digital/zahlenmonitor/nutzung-generativer-ki/",
+    "kennung": "nutzung",
+    "datum": "2024-12-04",
+    "bild": {
+      "datei": "technik.webp",
+      "feld": 5
+    }
+  },
+  {
+    "titel": "Robots and Labor in Nursing Homes",
+    "quelle": "Lee, Iizuka und Eggleston · NBER",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["generationen", "arbeit", "selbstbestimmung", "robotik"],
+    "einordnung": "In japanischen Pflegeheimen ging die Einführung von Robotern mit mehr Beschäftigung und einer höheren Personalbindung einher. Wie vergleichbar sind Arbeitsbedingungen und Finanzierung mit Deutschland?",
+    "url": "https://www.nber.org/papers/w33116",
+    "kennung": "pflegeheime",
+    "datum": "2024-11-04",
+    "bild": {
+      "datei": "teilhabe.webp",
+      "feld": 7
+    }
+  },
+  {
+    "titel": "AI can help humans find common ground in democratic deliberation",
+    "quelle": "Google DeepMind · Science",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["demokratie", "macht", "ki"],
+    "einordnung": "In britischen Versuchen formulierte eine KI gemeinsame Positionen aus Einzelmeinungen. Welche Einwände gehen verloren, selbst wenn viele dem Text zustimmen?",
+    "url": "https://deepmind.google/research/publications/65220/",
+    "kennung": "verstaendigung",
+    "datum": "2024-10-18",
+    "bild": {
+      "datei": "teilhabe.webp",
+      "feld": 1
+    }
+  },
+  {
+    "titel": "The Employment Effects of a Guaranteed Income: Experimental Evidence from Two U.S. States",
+    "quelle": "Vivalt u. a. · OpenResearch",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["einkommen", "sinn"],
+    "einordnung": "In zwei US-Bundesstaaten erhielten Menschen mit geringem Einkommen drei Jahre lang monatlich 1.000 oder 50 Dollar. Die erste Gruppe arbeitete im Schnitt gut eine Stunde pro Woche weniger. Welche Rolle spielt beim Vergleich mit Deutschland die soziale Absicherung?",
+    "url": "https://www.openresearchlab.org/findings/nber-working-paper-employment",
+    "kennung": "geldzahlungen",
+    "datum": "2024-07-22",
+    "bild": {
+      "datei": "teilhabe.webp",
+      "feld": 2
+    }
+  },
+  {
+    "titel": "Verordnung (EU) 2024/1689 über künstliche Intelligenz",
+    "quelle": "Europäisches Parlament und Rat",
+    "sprache": "de",
+    "format": "Recht",
+    "themen": ["macht", "arbeit", "selbstbestimmung", "ki"],
+    "einordnung": "Der amtliche Text der EU-Verordnung in der ursprünglichen Fassung. Ein Einstieg in die Unterscheidung zwischen verbotenen Praktiken und Anforderungen an besonders riskante Anwendungen.",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/deu",
+    "kennung": "ki-verordnung",
+    "datum": "2024-07-12",
+    "bild": {
+      "datei": "gesellschaft.webp",
+      "feld": 4
+    }
+  },
+  {
+    "titel": "Robots, meaning, and self-determination",
+    "quelle": "Research Policy",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["sinn", "arbeit", "selbstbestimmung", "robotik"],
+    "einordnung": "Europäische Beschäftigte berichten, wie sinnvoll und selbstbestimmt sie ihre Arbeit erleben. Die Studie verknüpft diese Einschätzungen mit der Verbreitung von Industrierobotern.",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0048733324000362",
+    "kennung": "sinn",
+    "datum": "2024-06",
+    "bild": {
+      "datei": "teilhabe.webp",
+      "feld": 3
+    }
+  },
+  {
+    "titel": "The Simple Macroeconomics of AI",
+    "quelle": "Daron Acemoglu · NBER",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["wohlstand", "macht", "einkommen", "ki"],
+    "einordnung": "Was bleibt von der Zeitersparnis bei einzelnen Aufgaben übrig, wenn man die gesamte Wirtschaft betrachtet? Ein Modell zeigt, wie stark das Ergebnis von den Annahmen abhängt.",
+    "url": "https://www.nber.org/papers/w32487",
+    "kennung": "wachstum",
+    "datum": "2024-05-27",
+    "bild": {
+      "datei": "teilhabe.webp",
+      "feld": 6
+    }
+  },
+  {
+    "titel": "AI Foundation Models: Update paper",
+    "quelle": "Britische Wettbewerbsbehörde CMA",
+    "sprache": "en",
+    "format": "Bericht",
+    "themen": ["macht", "wohlstand", "ki"],
+    "einordnung": "Die Behörde untersucht, wie Beteiligungen und Partnerschaften den Zugang zu Rechenleistung und KI-Modellen beeinflussen. Welche Abhängigkeiten entstehen für kleinere Anbieter?",
+    "url": "https://www.gov.uk/government/publications/ai-foundation-models-update-paper",
+    "kennung": "wettbewerb",
+    "datum": "2024-04-11",
+    "bild": {
+      "datei": "gesellschaft.webp",
+      "feld": 3
+    }
+  },
+  {
+    "titel": "Applying AI to Rebuild Middle Class Jobs",
+    "quelle": "David Autor · NBER",
+    "sprache": "en",
+    "format": "Position",
+    "themen": ["arbeit", "einkommen", "bildung", "ki"],
+    "einordnung": "David Autor entwirft ein Gegenmodell zum Stellenabbau. Könnte KI mehr Menschen befähigen, anspruchsvolle Aufgaben zu übernehmen, die heute Spezialisten vorbehalten sind?",
+    "url": "https://www.nber.org/papers/w32140",
+    "kennung": "mittelstand",
+    "datum": "2024-02-12",
+    "bild": {
+      "datei": "teilhabe.webp",
+      "feld": 5
+    }
+  },
+  {
+    "titel": "KI und algorithmische Systeme verstehen, bewerten und begrenzen",
+    "quelle": "Hans-Böckler-Stiftung",
+    "sprache": "de",
+    "format": "Praxis",
+    "themen": ["arbeit", "demokratie", "macht", "ki"],
+    "einordnung": "Wie können Betriebs- und Personalräte mitreden, wenn ein Arbeitgeber lernende Systeme einführt? Beispiele aus Betrieben zeigen, welche Fragen sich vor dem Einsatz klären lassen.",
+    "url": "https://www.boeckler.de/fpdf/HBS-008807/p_mbf_praxis_2024_59.pdf",
+    "kennung": "mitbestimmung",
+    "datum": "2024-02",
+    "bild": {
+      "datei": "teilhabe.webp",
+      "feld": 4
+    }
+  },
+  {
+    "titel": "Large Language Models und ihre Potenziale im Bildungssystem",
+    "quelle": "Ständige Wissenschaftliche Kommission der Kultusministerkonferenz",
+    "sprache": "de",
+    "format": "Position",
+    "themen": ["bildung", "selbstbestimmung", "ki"],
+    "einordnung": "Die Kommission unterscheidet nach Lernalter und Vorkenntnissen. Wann brauchen Kinder Raum zum selbstständigen Üben und wann können Sprachmodelle sinnvolles Feedback geben?",
+    "url": "https://swk-bildung.org/content/uploads/2024/02/SWK-2024-Impulspapier_LargeLanguageModels.pdf",
+    "kennung": "schule",
+    "datum": "2024-01-17",
+    "bild": {
+      "datei": "teilhabe.webp",
+      "feld": 8
+    }
+  },
+  {
+    "titel": "Imagine A World: What if AI-enabled life extension allowed some people to live forever?",
+    "quelle": "Future of Life Institute",
+    "sprache": "en",
+    "format": "Podcast",
+    "themen": ["generationen", "wohlstand", "demokratie", "ki"],
+    "einordnung": "In Mako Yass’ Utopie für 2045 erhält jeder Mensch einen Anteil an den Ressourcen der Welt. Ein von KI entwickeltes Medikament verlängert das Leben und ist für alle kostenlos. Was müssten wir heute dafür entscheiden?",
+    "url": "https://futureoflife.org/podcast/imagine-a-world-what-if-some-people-could-live-forever/",
+    "kennung": "zukunftsentwurf",
+    "datum": "2023-09-26",
+    "youtube": "https://www.youtube.com/watch?v=7H71iuRNlsE",
+    "dauer": "58:54",
+    "bild": {
+      "datei": "7H71iuRNlsE.jpg",
+      "herkunft": "https://i.ytimg.com/vi/7H71iuRNlsE/maxresdefault.jpg"
+    }
+  },
+  {
+    "titel": "Generative AI at Work",
+    "quelle": "Brynjolfsson, Li und Raymond · NBER",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["arbeit", "bildung", "ki"],
+    "einordnung": "Bei der Einführung eines KI-Assistenten im Kundendienst profitierten weniger erfahrene Beschäftigte besonders. Lässt sich praktisches Erfahrungswissen so auch in anderen Berufen weitergeben?",
+    "url": "https://www.nber.org/papers/w31161",
+    "kennung": "kundendienst",
+    "datum": "2023-04-24",
+    "bild": {
+      "datei": "gesellschaft.webp",
+      "feld": 5
+    }
+  },
+  {
+    "titel": "Artificial intelligence, superefficiency and the end of work: a humanistic perspective on meaning in life",
+    "quelle": "Sebastian Knell und Markus Rüther · AI and Ethics",
+    "sprache": "en",
+    "format": "Essay",
+    "themen": ["sinn", "arbeit", "einkommen", "ki"],
+    "einordnung": "Was bliebe uns, wenn KI fast jede Aufgabe besser erledigen könnte? Zwei Philosophen fragen, wie wir Sinn darin finden können, etwas selbst zu tun oder die Leistungen anderer zu erleben.",
+    "url": "https://link.springer.com/article/10.1007/s43681-023-00273-w",
+    "kennung": "leben-ohne-erwerbsarbeit",
+    "datum": "2023-04-17",
+    "bild": {
+      "datei": "arbeitswelt.webp",
+      "feld": 7
+    }
+  },
+  {
+    "titel": "Mensch und Maschine – Herausforderungen durch Künstliche Intelligenz",
+    "quelle": "Deutscher Ethikrat",
+    "sprache": "de",
+    "format": "Position",
+    "themen": ["selbstbestimmung", "arbeit", "bildung", "ki"],
+    "einordnung": "Medizin, Schule, öffentliche Kommunikation und Verwaltung im Vergleich. Wo erweitert KI den Handlungsspielraum eines Menschen und wo schränkt sie ihn ein?",
+    "url": "https://www.ethikrat.org/publikationen/stellungnahmen/mensch-und-maschine/",
+    "kennung": "ethik",
+    "datum": "2023-03-20",
+    "bild": {
+      "datei": "ethik.webp",
+      "herkunft": "https://www.ethikrat.org/fileadmin/_processed_/b/b/csm_shutterstock_1503008489_web_1f69cd1bac.jpg"
+    }
+  },
+  {
+    "titel": "Ageism in artificial intelligence for health",
+    "quelle": "Weltgesundheitsorganisation",
+    "sprache": "en",
+    "format": "Bericht",
+    "themen": ["generationen", "selbstbestimmung", "ki"],
+    "einordnung": "Wenn ältere Menschen in Gesundheitsdaten fehlen, kann eine KI gerade für sie schlechter funktionieren. Die WHO beschreibt, wie sie an der Entwicklung mitwirken können.",
+    "url": "https://www.who.int/publications/i/item/9789240040793",
+    "kennung": "altersdiskriminierung",
+    "datum": "2022-02-09",
+    "bild": {
+      "datei": "gesellschaft.webp",
+      "feld": 8
+    }
+  },
+  {
+    "titel": "ICRC position on autonomous weapon systems",
+    "quelle": "Internationales Komitee vom Roten Kreuz",
+    "sprache": "en",
+    "format": "Position",
+    "themen": ["wohlstand", "arbeit", "macht", "robotik", "ki"],
+    "einordnung": "Welche Entscheidungen über den Einsatz von Gewalt müssen Menschen vorbehalten bleiben? Das Rote Kreuz begründet seine Forderungen nach Verboten und verbindlichen Grenzen.",
+    "url": "https://www.icrc.org/en/document/icrc-position-autonomous-weapon-systems",
+    "kennung": "waffensysteme",
+    "datum": "2021-05-12",
+    "bild": {
+      "datei": "waffensysteme.webp",
+      "herkunft": "https://www.icrc.org/sites/default/files/styles/meta_image/public/document_new/image/autonomous_weapons_icrc_position.jpg?h=f2fcf546&itok=iKF1Y3Bo"
+    }
+  },
+  {
+    "titel": "Leben ist mehr als das Lösen von Problemen",
+    "quelle": "Richard David Precht im Gespräch mit Stephanie Rohde · Deutschlandfunk Kultur",
+    "sprache": "de",
+    "format": "Interview",
+    "themen": ["sinn", "selbstbestimmung", "bildung", "ki"],
+    "einordnung": "Wenn eine Maschine besser denkt als wir, was macht uns dann noch aus? Richard David Precht erklärt, warum für ihn auch Verletzlichkeit und Beziehungen zum Menschsein gehören.",
+    "url": "https://www.deutschlandfunkkultur.de/richard-david-precht-ueber-kuenstliche-intelligenz-leben-100.html",
+    "kennung": "menschsein",
+    "datum": "2020-06-21",
+    "bild": {
+      "datei": "gesellschaft.webp",
+      "feld": 7
+    }
+  },
+  {
+    "titel": "Robotik für gute Pflege",
+    "quelle": "Deutscher Ethikrat",
+    "sprache": "de",
+    "format": "Position",
+    "themen": ["selbstbestimmung", "generationen", "sinn", "robotik"],
+    "einordnung": "Ein Roboter hilft beim Aufstehen, ein anderer leistet Gesellschaft. Der Ethikrat fragt, wo Technik die Selbstständigkeit stärkt und wann sie menschliche Nähe verdrängt.",
+    "url": "https://www.ethikrat.org/publikationen/stellungnahmen/robotik-fuer-gute-pflege/",
+    "kennung": "pflege",
+    "datum": "2020-03-10",
+    "bild": {
+      "datei": "pflege.webp",
+      "herkunft": "https://www.ethikrat.org/fileadmin/_processed_/a/d/csm_shutterstock_1149190535_web_ea64acb27f.jpg"
+    }
+  },
+  {
+    "titel": "Digital bauen, digital wohnen",
+    "quelle": "ETH Zürich",
+    "sprache": "de",
+    "format": "Praxis",
+    "themen": ["stadt", "wohlstand", "arbeit", "robotik"],
+    "einordnung": "Zwei Roboter fertigten die Holzrahmen für die oberen Stockwerke eines Schweizer Wohnhauses. Was müsste passieren, damit die Technik das Bauen günstiger macht und die Ersparnis bei den Mietern ankommt?",
+    "url": "https://ethz.ch/de/news-und-veranstaltungen/eth-news/news/2019/02/mm-eroeffnung-dfab-house.html",
+    "kennung": "bauen",
+    "datum": "2019-02-27",
+    "bild": {
+      "datei": "bauen.webp",
+      "herkunft": "https://ethz.ch/de/news-und-veranstaltungen/eth-news/news/2019/02/mm-eroeffnung-dfab-house/_jcr_content/pageimages/imageCarousel.imageformat.lightbox.1543121260.png"
+    }
+  },
+  {
+    "titel": "How to get empowered, not overpowered, by AI",
+    "quelle": "Max Tegmark · TED",
+    "sprache": "en",
+    "format": "Film",
+    "themen": ["wohlstand", "macht", "ki"],
+    "einordnung": "Der Physiker entwirft mögliche Zukünfte mit leistungsfähiger KI. Ein Gedankenexperiment darüber, welche Ziele wir Maschinen setzen und wer dabei mitreden darf.",
+    "url": "https://www.ted.com/talks/max_tegmark_how_to_get_empowered_not_overpowered_by_ai",
+    "kennung": "zukunft",
+    "datum": "2018-07-05",
+    "youtube": "https://www.youtube.com/watch?v=2LRwvU6gEbA",
+    "dauer": "17:16",
+    "bild": {
+      "datei": "2LRwvU6gEbA.jpg",
+      "herkunft": "https://i.ytimg.com/vi/2LRwvU6gEbA/maxresdefault.jpg"
+    }
+  },
+  {
+    "titel": "Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification",
+    "quelle": "Buolamwini und Gebru · PMLR",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["selbstbestimmung", "macht", "ki"],
+    "einordnung": "Ein Vergleich dreier damaliger Systeme zeigt, wie Durchschnittswerte große Fehlerunterschiede zwischen Gruppen verdecken können. Ein Beispiel dafür, wie sich Benachteiligung messen lässt.",
+    "url": "https://proceedings.mlr.press/v81/buolamwini18a.html",
+    "kennung": "gesichter",
+    "datum": "2018-01-21",
+    "bild": {
+      "datei": "technik.webp",
+      "feld": 4
+    }
+  },
+  {
+    "titel": "German Robots – The Impact of Industrial Robots on Workers",
+    "quelle": "Dauth u. a. · IAB",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["arbeit", "einkommen", "generationen", "robotik"],
+    "einordnung": "In den untersuchten deutschen Regionen glichen neue Dienstleistungsjobs Verluste in der Industrie aus. Der Einstieg für junge Menschen veränderte sich stärker als der Arbeitsplatz langjähriger Beschäftigter.",
+    "url": "https://iab.de/publikationen/publikation/?id=7657897",
+    "kennung": "deutsche-industrie",
+    "datum": "2017-09",
+    "bild": {
+      "datei": "technik.webp",
+      "feld": 6
+    }
+  },
+  {
+    "titel": "Use of a Robotic Seal as a Therapeutic Tool to Improve Dementia Symptoms",
+    "quelle": "Moyle u. a. · JAMDA",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["generationen", "selbstbestimmung", "sinn", "robotik"],
+    "einordnung": "Pflegeheime verglichen die Roboterrobbe PARO mit einer inaktiven Plüschversion und der üblichen Betreuung. Gegenüber dem Plüschtier zeigte sich vor allem ein Unterschied darin, wie aktiv die Bewohner reagierten.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28780395/",
+    "kennung": "roboterrobbe",
+    "datum": "2017-09",
+    "bild": {
+      "datei": "technik.webp",
+      "feld": 8
+    }
+  },
+  {
+    "titel": "Automatisiertes und vernetztes Fahren",
+    "quelle": "Ethik-Kommission des Bundesverkehrsministeriums",
+    "sprache": "de",
+    "format": "Position",
+    "themen": ["arbeit", "selbstbestimmung", "stadt", "robotik"],
+    "einordnung": "Am Beispiel selbstfahrender Autos entwickelt die Kommission Grundsätze für den Umgang mit Risiken. Wer trägt Verantwortung, wenn ein Fahrzeug die Kontrolle übernimmt?",
+    "url": "https://www.bmv.de/SharedDocs/DE/Publikationen/StV/bericht-der-ethik-kommission.pdf?__blob=publicationFile",
+    "kennung": "fahren",
+    "datum": "2017-06",
+    "bild": {
+      "datei": "technik.webp",
+      "feld": 1
+    }
+  },
+  {
+    "titel": "Robots and Jobs: Evidence from US Labor Markets",
+    "quelle": "Acemoglu und Restrepo · NBER",
+    "sprache": "en",
+    "format": "Studie",
+    "themen": ["arbeit", "einkommen", "macht", "robotik"],
+    "einordnung": "In US-Regionen mit stärkerer Automatisierung sanken Beschäftigung und Löhne im Vergleich zu anderen Regionen. Welche Rolle spielen Branchenmix und Arbeitsmarktregeln beim Vergleich mit Deutschland?",
+    "url": "https://www.nber.org/papers/w23285",
+    "kennung": "us-industrie",
+    "datum": "2017-03-27",
+    "bild": {
+      "datei": "technik.webp",
+      "feld": 7
+    }
+  },
+  {
+    "titel": "Who owns the robots rules the world",
+    "quelle": "Richard B. Freeman · IZA World of Labor",
+    "sprache": "en",
+    "format": "Position",
+    "themen": ["macht", "einkommen", "wohlstand", "arbeit", "robotik"],
+    "einordnung": "Richard Freeman schlägt vor, Beschäftigte an den Unternehmen zu beteiligen, deren Roboter ihre Arbeit übernehmen. Was gewinnen sie damit? Und wer trägt das Risiko, wenn der Betrieb scheitert?",
+    "url": "https://wol.iza.org/articles/who-owns-the-robots-rules-the-world/long",
+    "kennung": "eigentum",
+    "datum": "2015-05",
+    "bild": {
+      "datei": "produktion.webp",
+      "feld": 4
+    }
+  },
+  {
+    "titel": "vTaiwan",
+    "quelle": "vTaiwan",
+    "sprache": "en",
+    "format": "Praxis",
+    "themen": ["demokratie", "macht", "ki"],
+    "einordnung": "2023 erprobte vTaiwan Sprachmodelle in einer öffentlichen Debatte über Regeln für KI. Wer bestimmt, welche Vorschläge aus der Diskussion in diese Regeln einfließen?",
+    "url": "https://info.vtaiwan.tw/",
+    "kennung": "taiwan",
+    "datum": null,
+    "bild": {
+      "datei": "technik.webp",
+      "feld": 2
+    }
+  },
+  {
+    "titel": "DIPAS_analytics Insights",
+    "quelle": "Stadt Hamburg",
+    "sprache": "de",
+    "format": "Praxis",
+    "themen": ["stadt", "demokratie", "ki"],
+    "einordnung": "Hamburgs KI fasst ähnliche Hinweise zur Stadtplanung zusammen. Jede Aussage lässt sich bis zum ursprünglichen Beitrag zurückverfolgen. Wie können Anwohner prüfen, ob ein einzelner Einwand dabei untergeht?",
+    "url": "https://dipas.org/analytics_insights",
+    "kennung": "hamburg",
+    "datum": null,
+    "bild": {
+      "datei": "hamburg.webp",
+      "herkunft": "https://www.hamburg.de/resource/image/1142568/landscape_ratio16x9/610/343/12f8f9dd8868635b17f0059845f837dd/E75BE3C7E17CCD6308C2937B8E86E270/b-sandtorpark-hafencity-neu.webp"
+    }
+  },
+  {
+    "titel": "MUCGPT",
+    "quelle": "Landeshauptstadt München",
+    "sprache": "de",
+    "format": "Praxis",
+    "themen": ["stadt", "arbeit", "selbstbestimmung", "ki"],
+    "einordnung": "Die Münchner Stadtverwaltung kann mit MUCGPT komplizierte Texte vereinfachen. Wer prüft bei einem Bescheid, ob Fristen und Ansprüche noch stimmen? Und verstehen ihn danach mehr Menschen?",
+    "url": "https://ki.muenchen.de/ki-systeme/mucgpt",
+    "kennung": "muenchen",
+    "datum": null,
+    "bild": {
+      "datei": "technik.webp",
+      "feld": 3
+    }
+  },
+  {
+    "titel": "Digitalisierung der Landwirtschaft",
+    "quelle": "Büro für Technikfolgen-Abschätzung beim Deutschen Bundestag",
+    "sprache": "de",
+    "format": "Bericht",
+    "themen": ["wohlstand", "arbeit", "macht", "robotik"],
+    "einordnung": "Welche Betriebe können sich Melkroboter oder Maschinen zur Pflege einzelner Pflanzen leisten und wer verfügt über die Daten, die bei der Arbeit entstehen?",
+    "url": "https://www.tab-beim-bundestag.de/themenfeld-landwirtschaft-und-ernaehrung_digitalisierung-der-landwirtschaft.php",
+    "kennung": "landwirtschaft",
+    "datum": null,
+    "bild": {
+      "datei": "landwirtschaft.webp",
+      "herkunft": "https://www.tab-beim-bundestag.de/img/Projekte/projektbild-digitalisierung-landwirtscha.jpg"
+    }
+  },
+  {
+    "titel": "Digital Dialogues",
+    "quelle": "Vereinte Nationen · DPPA",
+    "sprache": "en",
+    "format": "Praxis",
+    "themen": ["wohlstand", "demokratie", "ki"],
+    "einordnung": "Die Vereinten Nationen beschreiben, wie sie mit KI Gespräche über Sprachgrenzen hinweg organisieren. Wessen Stimme erreichen Friedensvermittler damit und wen übersehen sie?",
+    "url": "https://dppa.un.org/en/innovation",
+    "kennung": "friedensgespraeche",
+    "datum": null,
+    "bild": {
+      "datei": "friedensgespraeche.webp",
+      "herkunft": "https://dppa.un.org/sites/default/files/styles/image_cropped/public/2026-03/ddx4.jpg.webp?h=54376a29&itok=QsIlngcm"
+    }
+  }
+]

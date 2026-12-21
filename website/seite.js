@@ -1,5 +1,3 @@
-const menue = document.querySelector('nav')
-const schalter = document.querySelector('button.mobil')
 const bewegungReduziert = matchMedia('(prefers-reduced-motion: reduce)')
 
 // GitHub übernimmt die Anmeldung. Der Link enthält nur die Fragen, niemals Antworten.
@@ -28,24 +26,8 @@ for (const link of document.querySelectorAll('[data-beitrag]')) {
   link.href = ziel.href
 }
 
-function umschalten(offen) {
-  menue.classList.toggle('offen', offen)
-  schalter.setAttribute('aria-expanded', offen)
-  schalter.setAttribute('aria-label', offen ? 'Menü schließen' : 'Menü öffnen')
-}
-
-schalter.addEventListener('click', () => umschalten(!menue.classList.contains('offen')))
-document.addEventListener('click', ereignis => {
-  if (menue.classList.contains('offen') && !schalter.contains(ereignis.target)) umschalten(false)
-})
-document.addEventListener('keydown', ereignis => {
-  if (ereignis.key === 'Escape' && menue.classList.contains('offen')) {
-    umschalten(false)
-    schalter.focus()
-  }
-})
 const abschnitte = document.querySelectorAll('main section')
-const verweise = menue.querySelectorAll('a[href^="#"]')
+const verweise = document.querySelectorAll('nav a[href^="#"]')
 function hervorheben() {
   const aktiv = Array.from(abschnitte).findLast(teil => teil.getBoundingClientRect().top <= innerHeight / 3)
   for (const link of verweise) {

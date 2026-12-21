@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bibliothek – KI, Robotik und Gesellschaft · MITTE</title>
+  <meta name="description" content="Studien, Filme, Daten und Praxisbeispiele zu den gesellschaftlichen Folgen von KI und Robotik. Eine deutsch- und englischsprachige Sammlung von MITTE.">
+  <link rel="canonical" href="https://mitte.de/bibliothek/">
+  <link rel="icon" href="../medien/zeichen.webp">
+  <link rel="preload" href="../medien/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Bibliothek – KI, Robotik und Gesellschaft · MITTE">
+  <meta property="og:description" content="Was verändert sich für uns Menschen? Studien, Filme und Perspektiven zu unseren zehn Forschungsfragen.">
+  <meta property="og:image" content="https://mitte.de/bibliothek/begegnung.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1774">
+  <meta property="og:image:height" content="887">
+  <meta property="og:image:alt" content="Eine Frau und ein Roboter blicken einander vor einer roten Sonne an.">
+  <meta property="og:site_name" content="MITTE">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mitte.de/bibliothek/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mitte.de/bibliothek/begegnung.webp">
+  <meta name="twitter:image:alt" content="Eine Frau und ein Roboter blicken einander vor einer roten Sonne an.">
+  <link rel="stylesheet" href="../gestaltung.css">
+  <link rel="stylesheet" href="/bibliothek/bibliothek.css">
+  <script defer src="../menue.js"></script>
+  <script defer src="/bibliothek/bibliothek.js"></script>
+</head>
+<body id="anfang">
+  $symbole
+  <svg aria-hidden="true" class="symbole" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="start" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4a1 1 0 0 1 1.5-.86l13 8a1 1 0 0 1 0 1.72l-13 8A1 1 0 0 1 6 20z"/></symbol>
+  </svg>
+  <a class="sprung" href="#sammlung">Zur Sammlung</a>
+  $kopf
+  <main class="katalog">
+    <div class="einleitung">
+      <div>
+        <h1>Bibliothek<span>.</span></h1>
+        <p>Was verändert sich für uns Menschen, wenn KI und Roboter immer mehr unserer Aufgaben übernehmen?</p>
+      </div>
+      <a class="vorschlagen" href="$vorbelegt" aria-haspopup="dialog"><svg class="linie" aria-hidden="true"><use href="#plus"/></svg>Quelle vorschlagen</a>
+    </div>
+
+    <section id="sammlung" aria-label="Quellen, neueste zuerst">
+$eintraege
+    </section>
+  </main>
+  <dialog id="vorschlag" aria-labelledby="vorschlagstitel">
+    <button class="schliessen" type="button" aria-label="Schließen"><svg class="linie" aria-hidden="true"><use href="#plus"/></svg></button>
+    <div class="rubrik">Bibliothek</div>
+    <h2 id="vorschlagstitel">Welche Quelle fehlt?</h2>
+    <p>Mit „Weiter zu GitHub“ überträgst du deine Eingaben an GitHub. Erst wenn du den Vorschlag dort mit deinem GitHub-Konto absendest, wird er öffentlich.</p>
+    <form>
+      <label for="adresse">Link zur Quelle</label>
+      <input id="adresse" type="url" required placeholder="https://…" maxlength="480" autofocus>
+      <label for="grund">Was erfahren wir dort?</label>
+      <textarea id="grund" required rows="3" maxlength="420" placeholder="Welche Frage hilft uns die Quelle zu beantworten?"></textarea>
+      <p id="doppelt" role="status" hidden>Diese Quelle ist schon in der Sammlung. Du kannst auf GitHub eine Ergänzung dazu vorschlagen.</p>
+      <small>Bitte keine privaten Daten eintragen. Über die Aufnahme entscheidet die Redaktion.</small>
+      <button class="knopf" type="submit">Weiter zu GitHub $extern</button>
+    </form>
+  </dialog>
+  $fuss
+</body>
+</html>

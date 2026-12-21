@@ -26,6 +26,7 @@
   <meta name="twitter:image:alt" content="MITTE aus Punkten in Schwarz, Rot und Gold. Demokratie neu denken im KI-Zeitalter.">
   <link rel="stylesheet" href="gestaltung.css">
   <link rel="stylesheet" href="film.css">
+  <script defer src="menue.js"></script>
   <script defer src="seite.js"></script>
   <script defer src="punkte.js"></script>
   <script defer src="film.js"></script>
@@ -46,6 +47,7 @@
       <nav id="navigation" aria-label="Hauptnavigation">
         <a href="#projekt">Das Projekt</a>
         <a href="#forschung">Forschungsfragen</a>
+        <a href="bibliothek/">Bibliothek</a>
         <a href="#ueber">Über uns</a>
         <a class="mobil" href="https://github.com/christianreber/mitte.de">GitHub ↗</a>
       </nav>
@@ -78,16 +80,16 @@
 
     <figure id="film" aria-label="Projektfilm">
       <a class="filmstart" href="https://www.youtube.com/watch?v=RpXLh0U1aos"
-         aria-labelledby="filmhandlung filmtitel filmlaenge">
+         aria-labelledby="filmzeile filmtitel filmhandlung">
         <img src="medien/projektfilm.jpg" width="1280" height="720" loading="lazy"
              alt="Die goldene Viktoria blickt über ein Berlin der Zukunft.">
         <span class="filminhalt">
           <span class="abspielen" id="filmhandlung">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4.7a1.5 1.5 0 0 1 2.3-1.28l12 7.3a1.5 1.5 0 0 1 0 2.56l-12 7.3A1.5 1.5 0 0 1 6 19.3Z"/></svg>
-            <span class="nur-vorlesen">Projektfilm abspielen</span>
+            <span class="nur-vorlesen">Abspielen</span>
           </span>
           <span class="filmtitel">
-            <span class="filmzeile">Projektfilm <span aria-hidden="true">·</span> <span id="filmlaenge">0:58</span></span>
+            <span class="filmzeile" id="filmzeile">Projektfilm · <span id="filmlaenge">0:58</span></span>
             <span id="filmtitel">Eine neue Vision für Deutschland</span>
           </span>
         </span>
@@ -115,51 +117,61 @@
             <summary>Welche Arbeit kann KI übernehmen und wer trägt die Verantwortung?</summary>
             <p>Stellen wir uns vor, Roboter bauen Wohnungen, ernten Lebensmittel und halten unsere Verkehrsnetze instand. KI-Agenten, also Programme, die selbstständig Aufgaben erledigen, übernehmen einen Großteil der Verwaltung. Welche Aufgaben würden wir dann als Gesellschaft zum ersten Mal gemeinsam angehen können?</p>
             <p>Ein KI-Agent könnte einen Beschluss umsetzen. Doch wer trägt die Verantwortung, wenn die Folgen ganz andere sind als erwartet? Wir wollen untersuchen, wie wir Menschen die politischen Ziele selbst aushandeln, darüber abstimmen und die Umsetzung auch dann kontrollieren können, wenn Maschinen den Großteil der Arbeit erledigen.</p>
+            <a class="verweis lesetipp" href="bibliothek/#arbeitsmarkt">Lesetipp zur Frage <svg aria-hidden="true"><use href="#pfeil"/></svg></a>
           </details>
           <details>
             <summary>Wie bleiben wir selbstbestimmt, wenn KI uns Entscheidungen abnimmt?</summary>
             <p>In der Medizin, in der Bildung und in der Pflege könnten KI und Roboter vieles beschleunigen. Wo würde dadurch mehr Zeit für Menschen frei? Und wo gehört die Begegnung mit einem anderen Menschen so sehr zur Aufgabe, dass wir sie auch dann erhalten wollen, wenn eine Maschine sie übernehmen könnte?</p>
             <p>Wir wollen herausfinden, welche Entscheidungen immer bei Menschen bleiben sollten. Wer darf festlegen, wo wir Maschinen einsetzen? Und wie sichern wir jedem die Freiheit, menschliche Unterstützung zu wählen, wenn sie mehr Zeit kostet?</p>
+            <a class="verweis lesetipp" href="bibliothek/#pflege">Lesetipp zur Frage <svg aria-hidden="true"><use href="#pfeil"/></svg></a>
           </details>
           <details>
             <summary>Wie sichern wir unseren Lebensunterhalt, wenn Maschinen mehr Arbeit übernehmen?</summary>
             <p>Wie sichern wir allen Menschen ein gutes Zuhause, gesunde Ernährung, erstklassige Bildung und medizinische Versorgung, wenn viele ihren Lebensunterhalt nicht mehr durch Erwerbsarbeit verdienen müssen? Was sollte jedem direkt zur Verfügung stehen, worüber sollte jeder mit einem eigenen Einkommen frei entscheiden können?</p>
             <p>Wir wollen untersuchen, unter welchen Bedingungen Menschen frei wählen könnten, ob und wie viel sie arbeiten. Dazu gehört auch die Freiheit, einen Beruf weiter auszuüben, den man liebt.</p>
+            <a class="verweis lesetipp" href="bibliothek/#grundeinkommen">Lesetipp zur Frage <svg aria-hidden="true"><use href="#pfeil"/></svg></a>
           </details>
           <details>
             <summary>Wie kann technischer Fortschritt Wohlstand für alle schaffen und Frieden fördern?</summary>
             <p>Wenn Maschinen rund um die Uhr zu sehr geringen Kosten produzieren, könnten wir als Gesellschaft reicher werden, während viele Menschen ihr Einkommen verlieren. Wie viel des neuen Wohlstands bräuchten wir für eine erstklassige Grundversorgung für alle? Was ließe sich über Steuern finanzieren, was durch gemeinsame Anteile an den Unternehmen?</p>
             <p>Könnte es den Frieden fördern, wenn jede Region genug Nahrung erzeugen, Trinkwasser aufbereiten und Wohnraum schaffen könnte? Unter welchen Bedingungen würden Länder das dafür nötige Wissen und die Technik miteinander teilen, selbst wenn ihnen ein Vorsprung wirtschaftliche Vorteile verschafft?</p>
+            <a class="verweis lesetipp" href="bibliothek/#energie">Lesetipp zur Frage <svg aria-hidden="true"><use href="#pfeil"/></svg></a>
           </details>
           <details>
             <summary>Wie können 83 Millionen Menschen mitgestalten, was in Deutschland entschieden wird?</summary>
             <p>Wie könnten 83 Millionen Menschen jeden Tag ihre Nachbarschaft, ihre Stadt, ihr Bundesland und Deutschland mitgestalten? KI könnte Menschen mit ähnlichen Ideen zusammenbringen, Gegenargumente sichtbar machen und zeigen, wen ein Vorschlag besonders betrifft.</p>
             <p>Wie könnte aus einer Idee ein digitaler Volksentscheid werden? Welche Institutionen brauchen wir, um Vorschläge öffentlich zu beraten, Minderheiten zu schützen und Abstimmungen unabhängig zu prüfen? Wie kann jeder selbst und geheim abstimmen, auch ohne digitalen Zugang?</p>
+            <a class="verweis lesetipp" href="bibliothek/#verstaendigung">Lesetipp zur Frage <svg aria-hidden="true"><use href="#pfeil"/></svg></a>
           </details>
           <details>
             <summary>Wie bleibt unsere Gesellschaft jung, wenn wir immer älter werden?</summary>
             <p>Was wäre, wenn es uns mithilfe von KI und medizinischem Fortschritt gelänge, mehrere Hundert Jahre gesund zu leben? Wie verhindern wir, dass dieselben Menschen über Jahrhunderte hinweg politische Macht, Unternehmen und Vermögen kontrollieren? Wie stellen wir sicher, dass jede neue Generation die Möglichkeit erhält, unsere Gesellschaft grundlegend zu verändern?</p>
             <p>Sollten politische Ämter zeitlich stärker begrenzt werden? Sollten alle Generationen entsprechend ihrem Anteil an der Bevölkerung in politischen Entscheidungen vertreten sein? Oder brauchen junge Menschen gerade dann eine stärkere Stimme, wenn sie in der Minderheit sind?</p>
+            <a class="verweis lesetipp" href="bibliothek/#generationen">Lesetipp zur Frage <svg aria-hidden="true"><use href="#pfeil"/></svg></a>
           </details>
           <details>
             <summary>Wie viel dürfen wir in unserer Nachbarschaft selbst gestalten?</summary>
             <p>Wie würden wir unsere Städte und Nachbarschaften entwerfen, wenn alle genug Energie, Material und Maschinen hätten, um ihre Ideen zu verwirklichen? Wie könnten wir verschiedene Formen des Zusammenlebens gleichzeitig erproben, ohne uns vorab auf ein einziges Modell für die ganze Stadt festzulegen?</p>
             <p>Wie kann eine Minderheit eine mutige Idee ausprobieren, bevor die Mehrheit überzeugt ist? Am Beispiel einer neuen Wohnsiedlung wollen wir untersuchen, wo die Rechte der Nachbarn beginnen, wer über einen Versuch abstimmt und wer ihn stoppen kann, wenn er anderen schadet.</p>
+            <a class="verweis lesetipp" href="bibliothek/#hamburg">Lesetipp zur Frage <svg aria-hidden="true"><use href="#pfeil"/></svg></a>
           </details>
           <details>
             <summary>Wer profitiert von KI und Robotern und wer bestimmt die Regeln?</summary>
             <p>Was passiert, wenn wenige Unternehmen die KI und die Roboter besitzen, die weltweit einen Großteil der Arbeit erledigen? Wie verhindern wir, dass sich bei diesen Unternehmen mit jedem Produktivitätssprung mehr Vermögen und politische Macht konzentrieren?</p>
             <p>Ein gemeinsamer Fonds könnte Anteile an den Herstellern halten und Gewinne an alle ausschütten. Gemeinden könnten Roboter selbst betreiben und sie allen zugänglich machen. Wir wollen untersuchen, wer bei diesen Modellen am Wohlstand teilhat, mitentscheiden kann und mögliche Verluste trägt.</p>
+            <a class="verweis lesetipp" href="bibliothek/#eigentum">Lesetipp zur Frage <svg aria-hidden="true"><use href="#pfeil"/></svg></a>
           </details>
           <details>
             <summary>Was gibt uns das Gefühl, gebraucht zu werden?</summary>
             <p>Ein Beruf kann Freundschaften, Anerkennung und einen vertrauten Alltag bedeuten. Auch mit gesichertem Einkommen kann es wehtun, diese Gemeinschaft zu verlieren.</p>
             <p>Was würdest du mit anderen aufbauen, wenn ihr mit eurer Arbeit kein Geld verdienen müsstet? Uns interessiert, wie aus dieser Freiheit neue Gemeinschaften entstehen könnten und wo Menschen darin eine Aufgabe finden, die ihnen etwas bedeutet.</p>
+            <a class="verweis lesetipp" href="bibliothek/#sinn">Lesetipp zur Frage <svg aria-hidden="true"><use href="#pfeil"/></svg></a>
           </details>
           <details>
             <summary>Was wollen wir selbst können, wenn KI immer mehr Aufgaben löst?</summary>
             <p>Wenn KI selbst forschen und Roboter ganze Fabriken betreiben könnten, welche neuen Wirtschaftszweige und Forschungsfelder würden sich uns eröffnen? Wo blieben menschliche Fähigkeiten unverzichtbar? Und wie verändert sich unser eigenes Denken, wenn wir immer mehr geistige Arbeit an Maschinen abgeben?</p>
             <p>Was wäre, wenn wir Wissen eines Tages so einfach ins Gehirn laden könnten wie ein Softwareupdate? Dieses Gedankenexperiment wirft eine Frage auf, die uns schon heute in der Schule beschäftigt. Was lernen wir nur, indem wir gemeinsam experimentieren, einander widersprechen und eigene Fehler machen?</p>
+            <a class="verweis lesetipp" href="bibliothek/#mathematik">Lesetipp zur Frage <svg aria-hidden="true"><use href="#pfeil"/></svg></a>
           </details>
         </div>
       </div>
@@ -223,6 +235,11 @@
       <div>
         <div class="rubrik">Projektchronik</div>
         <h2 id="chronik">Wo wir stehen</h2>
+        <article class="eintrag">
+          <time datetime="2026-12-21">21. Dezember 2026</time>
+          <h3>Die Bibliothek ist online</h3>
+          <p>In der <a href="bibliothek/">Bibliothek</a> sammeln wir Studien, Filme und Daten dazu, wie KI und Robotik unser Zusammenleben verändern. Zu jeder Forschungsfrage gibt es einen Lesetipp. Du kannst auch selbst Quellen vorschlagen.</p>
+        </article>
         <article class="eintrag">
           <time datetime="2026-12-21">21. Dezember 2026</time>
           <h3>Unser erster Film</h3>
