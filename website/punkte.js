@@ -1,10 +1,47 @@
-// Eine unsichtbare Textschablone bestimmt die Lage der einzelnen Punkte.
-async function punktbild() {
+// Die Wortmarke sitzt direkt im Punktraster. Alle Maße sind ganze Rasterzellen.
+function wortmarke(zeilen) {
+  const abstand = Math.max(1, Math.round(zeilen * .06))
+  const stamm = Math.round(zeilen * .26)
+  const balken = Math.round(zeilen * .23)
+  const breiteM = Math.round(zeilen * 1.12)
+  const breiteT = stamm + 2 * Math.round(zeilen * .29)
+  const breiteE = Math.round(zeilen * .74)
+  const spalten = breiteM + stamm + 2 * breiteT + breiteE + balken + 5 * abstand
+  const maske = Array.from({length: zeilen}, () => new Uint8Array(spalten))
+
+  for (let y = 0; y < zeilen; y++) {
+    const reihe = maske[y]
+    // Die beiden Schrägen des M spiegeln sich an der Mittelachse.
+    for (let x = 0; x < breiteM; x++) {
+      const rand = Math.min(x, breiteM - 1 - x) + .5
+      const versatz = (y + .5) * .32
+      if (rand < stamm || (rand >= .13 * zeilen + versatz && rand < .35 * zeilen + versatz)) {
+        reihe[x] = 1
+      }
+    }
+    let links = breiteM + abstand
+    reihe.fill(1, links, links + stamm)
+    links += stamm + abstand
+    for (let t = 0; t < 2; t++) {
+      const einzug = y < balken ? 0 : (breiteT - stamm) / 2
+      reihe.fill(1, links + einzug, links + breiteT - einzug)
+      links += breiteT + abstand
+    }
+    const mitte = Math.floor((zeilen - balken) / 2)
+    const laenge = y < balken || y >= zeilen - balken ? breiteE
+      : y >= mitte && y < mitte + balken ? Math.round(breiteE * .9) : stamm
+    reihe.fill(1, links, links + laenge)
+    // Der quadratische Punkt schließt bündig mit dem unteren Balken des E ab.
+    if (y >= zeilen - balken) reihe.fill(1, spalten - balken)
+  }
+  return maske
+}
+
+function punktbild() {
   const leinwand = document.querySelector('canvas')
   const ersatz = document.querySelector('.ersatz')
   const bild = leinwand.getContext('2d')
   if (!bild) return
-  await document.fonts.load('870 100px Geist')
   let breite, hoehe, punkte, reichweite
   let maus = null
   let naechstesBild
@@ -17,21 +54,14 @@ async function punktbild() {
     leinwand.width = breite * faktor
     leinwand.height = hoehe * faktor
     bild.setTransform(faktor,0,0,faktor,0,0)
-    const raster = Math.max(3.2, breite / 188)
-    reichweite = Math.min(126, breite * .16)
-    const maske = document.createElement('canvas')
-    maske.width = breite
-    maske.height = hoehe
-    const text = maske.getContext('2d')
-    const groesse = Math.min(breite * (breite < 760 ? .282 : .228), hoehe * .59)
-    text.font = '870 ' + groesse + 'px Geist'
-    text.letterSpacing = -.025 * groesse + 'px'
-    const wort = 'MITTE.'
-    const masse = text.measureText(wort)
+    const wortbreite = Math.min(breite * (breite < 760 ? .888 : .718), hoehe * 1.86)
+    const zeilen = Math.max(12, Math.round(wortbreite / (4.38 * Math.max(3.2, breite / 188))))
+    const maske = wortmarke(zeilen)
+    const raster = wortbreite / maske[0].length
+    const links = (breite - wortbreite + raster) / 2
     const mitte = hoehe * .456
-    text.fillText(wort, (breite - masse.actualBoundingBoxRight + masse.actualBoundingBoxLeft) / 2,
-      mitte + masse.actualBoundingBoxAscent / 2)
-    const pixel = text.getImageData(0,0,breite,hoehe).data
+    const oben = mitte - (zeilen - 1) * raster / 2
+    reichweite = Math.min(126, breite * .16)
     punkte = []
     // Ein fester Startwert hält das Muster beim Größenwechsel stabil.
     let zahl = 37
@@ -45,23 +75,19 @@ async function punktbild() {
     function punkt(x,y,r,farbe,alpha) {
       punkte.push({x,y,r,farbe,alpha,dx:0,dy:0})
     }
-    for (let y = mitte; y < hoehe + raster; y += raster) {
-      for (const yy of y === mitte ? [y] : [y, 2 * mitte - y]) {
-        for (let x = (breite / 2) % raster; x < breite; x += raster) {
-          const index = 4 * (Math.floor(yy) * breite + Math.floor(x))
-          const innen = pixel[index+3] > 128
-          const t = x / breite + .064 * Math.sin(yy/hoehe * 8 + x / breite * 4) + (zufall()-.5) * .12
-          const farben = t < .41 ? schwarz : t < .65 ? rot : gold
-          const farbe = farben[Math.floor(zufall()*farben.length)]
-          if (innen) {
-            punkt(x,yy,raster * (.38 + .108 * zufall()),farbe,1)
-          } else {
-            const abstand = Math.abs(yy - mitte) / hoehe
-            if (zufall() < .08 + .055 * Math.cos(x/breite * 15 + yy / hoehe * 8)) {
-              punkt(x + (zufall() - .5) * raster,yy + (zufall() - .5) * raster,
-                raster * (.08 + zufall() * .29),farbe,(1 - abstand * 1.54) * (.25 + zufall() * .75))
-            }
-          }
+    for (let z = -Math.ceil(oben / raster); oben + z * raster < hoehe + raster; z++) {
+      const y = oben + z * raster
+      for (let s = -Math.ceil(links / raster); links + s * raster < breite; s++) {
+        const x = links + s * raster
+        const t = x / breite + .064 * Math.sin(y/hoehe * 8 + x / breite * 4) + (zufall()-.5) * .12
+        const farben = t < .41 ? schwarz : t < .65 ? rot : gold
+        const farbe = farben[Math.floor(zufall()*farben.length)]
+        if (maske[z]?.[s]) {
+          punkt(x,y,raster * (.38 + .108 * zufall()),farbe,1)
+        } else if (zufall() < .08 + .055 * Math.cos(x/breite * 15 + y / hoehe * 8)) {
+          const abstand = Math.abs(y - mitte) / hoehe
+          punkt(x + (zufall() - .5) * raster,y + (zufall() - .5) * raster,
+            raster * (.08 + zufall() * .29),farbe,(1 - abstand * 1.54) * (.25 + zufall() * .75))
         }
       }
     }

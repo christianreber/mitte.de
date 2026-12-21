@@ -1,6 +1,6 @@
 # Die Bibliothek von MITTE
 
-Die [Bibliothek](https://mitte.de/bibliothek/) ist seit dem 21. Dezember 2026 über das Menü erreichbar. Das Raster zeigt zuerst die neuesten Veröffentlichungen. Quellen ohne verlässliches Datum stehen am Ende. Unter jeder der zehn Forschungsfragen auf der Startseite führt „Lesetipp zur Frage“ direkt zum empfohlenen Beitrag im Raster.
+Die [Bibliothek](https://mitte.de/bibliothek/) ist seit dem 21. Dezember 2026 über das Menü erreichbar. Das Raster zeigt zuerst die neuesten Veröffentlichungen. Neue Beiträge brauchen ein Veröffentlichungsdatum. Die Projektseite von vTaiwan bleibt als einzige undatierte Ausnahme am Ende. Unter jeder der zehn Forschungsfragen auf der Startseite führt „Lesetipp zur Frage“ direkt zum empfohlenen Beitrag im Raster.
 
 ## Was gehört hinein?
 
@@ -22,7 +22,7 @@ Allgemeine Nutzungszahlen und technische Produktvorstellungen dienen der Recherc
 
 ## Pflege der Sammlung
 
-- [quellen.json](quellen.json) enthält zu jeder Quelle eine feste `kennung` für Direktlinks und das `datum` der verlinkten Veröffentlichung oder Fassung. Verwende `JJJJ-MM-TT`, bei ungenauer Angabe `JJJJ-MM` und bei fehlendem Datum `null`. Bei Filmen zählt die Veröffentlichung auf YouTube. Quellen mit gleichem Datum behalten die Reihenfolge der Datei.
+- [quellen.json](quellen.json) enthält zu jeder Quelle eine feste `kennung` für Direktlinks und das `datum` der verlinkten Veröffentlichung oder Fassung. Verwende `JJJJ-MM-TT`, bei ungenauer Angabe `JJJJ-MM` und nur bei vTaiwan `null`. Bei Filmen zählt die Veröffentlichung auf YouTube. Quellen mit gleichem Datum behalten die Reihenfolge der Datei.
 - [erstellen.py](erstellen.py) übernimmt Menü und Fußzeile der Startseite, prüft die Lesetipps anhand der zugeordneten Themen und sortiert die Beiträge. Beim Wechsel eines Lesetipps in der [Startseite](../website/index.html) den Link auf die gewünschte Kennung setzen.
 - Ergänzungen wie eine spätere methodische Einordnung können mit `zweitlink` und `zweitlinktext` direkt bei der jeweiligen Quelle stehen.
 - Wenn ein Beitrag auf X auf eine frei zugängliche Originalquelle hinweist, erhält diese den Hauptlink. Der ursprüngliche Beitrag kann als `fundstelle` hinterlegt werden. Die Vorschlagsprüfung erkennt dann beide Adressen.

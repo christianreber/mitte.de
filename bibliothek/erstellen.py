@@ -97,6 +97,8 @@ def pruefen(quellen, start):
         if not set(q["themen"]) <= set(THEMEN) | {"ki", "robotik"} or not set(THEMEN).intersection(q["themen"]):
             raise ValueError(f"Forschungsfrage fehlt oder ist unbekannt bei {q['titel']}")
         kennung = q["kennung"]
+        if q["datum"] is None and kennung != "taiwan":
+            raise ValueError(f"Veröffentlichungsdatum fehlt bei {kennung}")
         if not re.fullmatch(r"[a-z0-9-]+", kennung) or kennung in kennungen:
             raise ValueError(f"Unzulässige oder doppelte Kennung {kennung}")
         kennungen[kennung] = q["themen"]

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seitenaufrufe – MITTE</title>
+  <meta name="description" content="Wie oft wird mitte.de aufgerufen? Tageswerte für die Startseite, die Bibliothek und weitere Seiten mit Daten zum Herunterladen.">
+  <link rel="canonical" href="https://mitte.de/statistik/">
+  <link rel="icon" href="/medien/zeichen.webp">
+  <link rel="stylesheet" href="/gestaltung.css">
+  <link rel="stylesheet" href="/information.css">
+  <link rel="stylesheet" href="/statistik/statistik.css">
+  <script defer src="/statistik/aktualisieren.js"></script>
+</head>
+<body>
+  <header>
+    <div class="leiste">
+      <a class="marke" href="/" aria-label="Mitte, Startseite"><img src="/medien/zeichen.webp" width="54" height="36" alt="">Mitte</a>
+      <a class="verweis" href="/">Zur Startseite</a>
+    </div>
+  </header>
+  <main class="bereich information">
+    <div class="rubrik">Statistik</div>
+    <div class="ueberblick">
+      <div>
+        <h1><span>760</span> Seitenaufrufe</h1>
+        <p>Stand vom <time datetime="2026-12-21T12:16+00:00">21.12.2026 um 12:16 UTC</time></p>
+      </div>
+      <div class="verlauf" aria-hidden="true">
+        <div><time datetime="2026-12-19">19. Dez.</time><meter min="0" max="299" value="280"></meter><strong>280</strong></div>
+        <div><time datetime="2026-12-20">20. Dez.</time><meter min="0" max="299" value="299"></meter><strong>299</strong></div>
+        <div><time datetime="2026-12-21">21. Dez.*</time><meter min="0" max="299" value="181"></meter><strong>181</strong></div>
+      </div>
+    </div>
+    <section>
+      <div class="zeilentitel">
+        <h2>Aufrufe pro Tag</h2>
+        <a class="verweis" href="/statistik/aufrufe.csv" download="mitte-aufrufe.csv">CSV herunterladen <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <table aria-label="Seitenaufrufe nach Tag und Bereich">
+        <thead>
+          <tr><th scope="col">Tag</th><th scope="col">Start<span>seite</span></th><th scope="col">Bibliothek</th><th scope="col">Weitere</th><th scope="col">Gesamt</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><time datetime="2026-12-19">19. Dez.</time></th><td>225</td><td>0</td><td>55</td><td>280</td></tr>
+          <tr><th scope="row"><time datetime="2026-12-20">20. Dez.</time></th><td>210</td><td>0</td><td>89</td><td>299</td></tr>
+          <tr><th scope="row"><time datetime="2026-12-21">21. Dez.*</time></th><td>109</td><td>20</td><td>52</td><td>181</td></tr>
+        </tbody>
+      </table>
+      <p class="anmerkung">* Der 21. Dez. ist noch nicht abgeschlossen. „Weitere“ umfasst Impressum, Datenschutz und Statistik.</p>
+    </section>
+    <p class="querlinks"><a href="/datenschutz/">Datenschutz</a> · <a href="/impressum/">Impressum</a></p>
+  </main>
+</body>
+</html>

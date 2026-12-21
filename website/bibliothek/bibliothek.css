@@ -43,7 +43,6 @@ article:target::before {
 }
 #ki-index img { object-position: center 6% }
 #jobverlust img { top: 0; height: 125%; object-position: center top }
-#friedensgespraeche img { width: 114%; max-width: none; object-position: center bottom }
 /* Jede Bildtafel enthält zwei Spalten und vier Zeilen. Der Rand hält die Felder getrennt. */
 .feld img {
   width: 208%; height: 416%; max-width: none; left: -2%; top: -2%;
@@ -59,7 +58,7 @@ article:target::before {
 }
 .angaben time { color: #a5341e; font-weight: 600 }
 .beitrag h2 { font-size: clamp(22px,1.81vw,30px); line-height: 1.14; letter-spacing: -.041em; text-wrap: pretty; overflow-wrap: anywhere }
-.beitrag h2 .extern { height: .87em; width: .87em; vertical-align: -.01em; margin-left: .1em }
+.beitrag h2 .extern { height: .87em; width: .87em; vertical-align: -.01em; margin-inline: .1em .2em }
 .beitrag:is(:hover, :focus-visible) h2, .herausgeber a:hover { color: #a5341e }
 article p { margin-top: 11px; font-size: clamp(16px,1.15vw,19px); line-height: 1.49; letter-spacing: -.014em }
 .herausgeber { font-size: 14px; font-weight: 580; letter-spacing: -.012em; margin-top: 12px }

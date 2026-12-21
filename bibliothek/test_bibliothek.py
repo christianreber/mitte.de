@@ -13,6 +13,9 @@ from bibliothek import erstellen, pruefen
 class Bibliothekstest(unittest.TestCase):
     def test_sammlung(self):
         quellen = json.loads((erstellen.HIER / "quellen.json").read_text(encoding="utf-8"))
+        self.assertEqual([q["kennung"] for q in quellen if not q["datum"]], ["taiwan"])
+        with self.assertRaisesRegex(ValueError, "Veröffentlichungsdatum fehlt"):
+            erstellen.pruefen([dict(quellen[0], datum=None)], "")
         for thema in erstellen.THEMEN:
             self.assertTrue(any(thema in q["themen"] for q in quellen), thema)
         self.assertEqual({q["sprache"] for q in quellen}, {"de", "en"})
