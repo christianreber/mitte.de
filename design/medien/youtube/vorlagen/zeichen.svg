@@ -1,0 +1,16 @@
+<svg viewBox="0 0 432 288" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="schwarz" x1="0" x2="1" y1=".45" y2=".59">
+      <stop stop-color="#151515"/><stop offset=".22" stop-color="#615c56"/><stop offset=".5" stop-color="#1b1b1b"/><stop offset=".67" stop-color="#252525"/><stop offset=".88" stop-color="#66605a"/><stop offset="1" stop-color="#242324"/>
+    </linearGradient>
+    <linearGradient id="rot" x1="0" x2="1" y1=".49" y2=".64">
+      <stop stop-color="#983818"/><stop offset=".23" stop-color="#f77838"/><stop offset=".44" stop-color="#a32319"/><stop offset=".57" stop-color="#801810"/><stop offset=".75" stop-color="#e84020"/><stop offset=".88" stop-color="#ff8841"/><stop offset="1" stop-color="#b42111"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2="1" y1=".55" y2=".72">
+      <stop stop-color="#ed9e20"/><stop offset=".2" stop-color="#ffce6b"/><stop offset=".42" stop-color="#da9020"/><stop offset=".52" stop-color="#ab701d"/><stop offset=".75" stop-color="#f6b537"/><stop offset=".9" stop-color="#ffd275"/><stop offset="1" stop-color="#edaa2c"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#schwarz)" d="M1 167C107 178 215 36 333 5C393 -11 397 11 405 74C304 -6 134 276 1 167Z"/>
+  <path fill="url(#rot)" d="M5 183C130 293 294 24 390 81C416 95 417 132 425 171C330 51 149 337 37 236Q15 219 5 183Z"/>
+  <path fill="url(#gold)" d="M48 260C169 320 318 109 405 181C427 200 429 230 431 267C274 154 170 359 48 260Z"/>
+</svg>

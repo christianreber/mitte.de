@@ -1,6 +1,15 @@
-# MITTE · Entwürfe der Startseite
+# Design für mitte.de
 
-[Vergleich der ursprünglichen Entwürfe](vergleich.png)
+- [Marke](marke/wortmarke/) enthält das quadratische Symbol und die Wortmarke für Wortwand und Morgenlicht.
+- [Medien](medien/) enthält die Linkvorschau und die [Vorlagen für YouTube](medien/youtube/vorlagen/).
+- [Bibliothek](bibliothek/Bildmotive.md) dokumentiert die Bildmotive.
+- [Archiv](archiv/startseite/) bewahrt die frühen Entwürfe und Originalvorlagen.
+
+Bei der Veröffentlichung wird nur der Ordner [website](../website/) ausgeliefert. Dateien unter `design/` sind Arbeitsmaterial.
+
+## Entwürfe der Startseite
+
+[Vergleich der ursprünglichen Entwürfe](archiv/startseite/vergleich.png)
 
 Die Startseite verbindet die drei Entwürfe. „Viele Stimmen“ eröffnet die Seite. Nach den Forschungsfragen führt die Wortwand zu den Menschen hinter dem Projekt. „Morgenlicht“ schließt die Seite ab.
 
@@ -12,22 +21,8 @@ Die Startseite verbindet die drei Entwürfe. „Viele Stimmen“ eröffnet die S
 
 ## Vorlagen und Medien
 
-Die drei Originaldateien liegen unverändert unter [vorlagen](vorlagen). Das Wellenzeichen, die Schrift Geist und das Morgenmotiv im Hoch- und Querformat stammen von der [bisherigen Website](https://staging.neuemitte.eu/). Die für die Seite benötigten Dateien liegen in [website/medien](../website/medien), einschließlich der [Schriftlizenz](../website/medien/geist-lizenz.txt). Das dreifarbige Band ist eine eigenständige SVG-Grafik.
-
-## Lokale Vorschau
-
-Die Seite läuft ohne Build-Schritt. Im Stammverzeichnis des Projekts startet dieser Befehl eine Vorschau, die nur auf dem eigenen Rechner erreichbar ist.
-
-```sh
-python3 -m http.server 4317 --directory website --bind 127.0.0.1
-```
-
-[Website im Browser öffnen](http://127.0.0.1:4317/)
-
-## Betrieb
-
-Der Cloudflare Worker `mitte-de` bedient die Routen `mitte.de/*` und `www.mitte.de/*`. Der Einstiegspunkt [worker.mjs](../website/worker.mjs) leitet HTTP und www auf die Hauptadresse unter HTTPS um. Die übrigen Anfragen beantwortet er über die Bindung `ASSETS` mit den statischen Dateien aus `website`. Dazu läuft das Skript vor der Dateiauslieferung (`run_worker_first`). Der Ordner `design` gehört ausschließlich ins Repository.
+Die drei Originaldateien liegen unverändert unter [vorlagen](archiv/startseite/vorlagen/). Das Wellenzeichen, die Schrift Geist und das Morgenmotiv im Hoch- und Querformat stammen von der [bisherigen Website](https://staging.neuemitte.eu/). Die für die Seite benötigten Dateien liegen in [website/medien](../website/medien), einschließlich der [Schriftlizenz](../website/medien/geist-lizenz.txt). Das dreifarbige Band ist eine eigenständige SVG-Grafik.
 
 ## Linkvorschau
 
-Die [Vorlage der Social Card](vorschaubild.html) nutzt die Schrift und das Punktbild der Website. Für den Export die Vorlage bei 1200 × 630 CSS-Pixeln mit einem Skalierungsfaktor von 1 im Browser öffnen. Die gerenderte Fläche als [mitte.png](../website/medien/mitte.png) speichern. Open Graph und X verwenden dieselbe Datei.
+Die [Vorlage der Social Card](medien/vorschaubild.html) nutzt die Schrift und das Punktbild der Website. Für den Export die Vorlage bei 1200 × 630 CSS-Pixeln mit einem Skalierungsfaktor von 1 im Browser öffnen. Die gerenderte Fläche als [mitte.png](../website/medien/mitte.png) speichern. Open Graph und X verwenden dieselbe Datei.

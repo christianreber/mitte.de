@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<title>MITTE · Kanalvorschau</title>
+<style>
+@font-face{font-family:Geist;src:url(../../../../website/medien/geist.woff2);font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;padding:38px 48px;background:#171719;color:#faf8f2;font:500 17px Geist}
+header{display:flex;align-items:center;gap:15px;letter-spacing:-.05em;font-size:33px;font-weight:650;margin-bottom:32px}
+header img{width:53px}
+small{margin-left:auto;font-size:17px;font-weight:430;color:#cbc7c1;letter-spacing:0}
+main{display:grid;grid-template-columns:576px 414px;gap:34px}
+section{margin-bottom:26px}
+label{display:block;color:#dfdbd4;font-size:15px;margin-bottom:11px}
+.bild{background:center/cover url(../Kanalbanner.png);border-radius:8px}
+.profil{border-radius:50%}
+.reihe{display:flex;align-items:center;gap:28px}
+.film{display:flex;justify-content:flex-end;align-items:flex-end;background:center/cover url(../../../../website/medien/morgen.webp);height:124px;padding:12px;border-radius:8px}
+</style>
+<header><img src="zeichen.svg" alt="">mitte.de<small>YouTube · Kanalvorschau</small></header>
+<section><label>Desktop</label><div class="bild" style="height:169px"></div></section>
+<main>
+<section><label>Fernseher</label><div class="bild" style="height:324px"></div></section>
+<div><section><label>Mobil</label><div class="bild" style="height:113px;background-size:166% auto"></div></section>
+<div class="reihe"><section><label>Profilbild</label><img width="124" class="profil" src="../Profilbild.png" alt=""></section>
+<section style="flex:1"><label>Wasserzeichen im Video</label><div class="film"><img src="../Wasserzeichen.png" width="50" alt=""></div></section></div></div>
+</main>
+</html>

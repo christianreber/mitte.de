@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<title>MITTE · YouTube</title>
+<style>
+@font-face{font-family:Geist;src:url(../../../../website/medien/geist.woff2);font-weight:100 900}
+body{margin:0;color:#19191b;font-family:Geist,sans-serif}
+section{position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#fffefa,#f8f4eb)}
+#banner{width:2560px;height:1440px}
+#profil{width:1000px;height:1000px}
+#wasserzeichen{width:480px;height:480px;background:transparent}
+#wasserzeichen img{width:92%;filter:drop-shadow(0 3px 4px #0003)}
+h1{position:absolute;top:810px;font:580 54px/1.2 Geist;letter-spacing:-.05em;margin:0}
+</style>
+<section id="banner"><canvas width="2560" height="1440"></canvas><h1>Demokratie neu denken im KI-Zeitalter.</h1></section>
+<section id="profil"><canvas width="1000" height="1000" aria-label="MITTE."></canvas></section>
+<section id="wasserzeichen"><img src="zeichen.svg" alt="Wellenzeichen"></section>
+<script>
+// Das Punktraster aus der Website mit seitlich auslaufenden Wellen für den breiten Kanalkopf.
+async function zeichnen(){
+ await document.fonts.load('870 295px Geist')
+ const b=document.querySelector('canvas').getContext('2d',{willReadFrequently:true})
+ const wort='MITTE.'
+ b.font='870 295px Geist'
+ b.letterSpacing='-10px'
+ const m=b.measureText(wort)
+ b.fillText(wort,1280-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2,680+m.actualBoundingBoxAscent/2)
+ const maske=b.getImageData(0,0,2560,1440).data
+ b.clearRect(0,0,2560,1440)
+ let zahl=37
+ function zufall(){zahl=zahl*16807%2147483647;return zahl/2147483647}
+ const farben=[['#19191b','#171719','#27262a','#292525','#464240'],['#ad2814','#ec4f26','#c7381e','#af2a19','#eb6232'],['#e99022','#ffab32','#efa12d','#fac34a','#db8523']]
+ function punkt(x,y,r,alpha){
+   const t=(x-620)/1320+.061*Math.sin(y/90+x/340)+(zufall()-.5)*.12
+   const palette=farben[t<.395?0:t<.63?1:2]
+   b.fillStyle=palette[Math.floor(zufall()*5)]
+   b.globalAlpha=alpha
+   b.beginPath();b.arc(x,y,r,0,2*Math.PI);b.fill()
+ }
+ for(let y=5;y<1440;y+=7)for(let x=6;x<2560;x+=7){
+   if(maske[(y*2560+x)*4+3]>128)punkt(x,y,2.7+zufall()*.69,1)
+   else if(zufall()<.092){
+     const frei=Math.min(1,Math.max(0,(Math.abs(y-847)-35)/90,(Math.abs(x-1280)-465)/125))
+     punkt(x+zufall()*6-3,y+zufall()*6-3,.6+zufall()*2.2,(.12+zufall()*.63)*frei*Math.exp(-(((y-670)/385)**2)))
+   }
+ }
+ for(const seite of [-1,1])for(let i=0;i<5800;i++){
+   const t=zufall(), x=1280+seite*(501+800*t)
+   const verlauf=680+seite*(104*Math.sin(t*5.2)-34)
+   const y=verlauf+(zufall()+zufall()+zufall()-1.5)*(95+250*t)+Math.sin(8*t+i%3)*49
+   punkt(x,y,.5+zufall()*(1.9+1.6*t),Math.min(1,t*3)*(.12+zufall()*.63))
+ }
+ // Dichtere Punkte für die kleine, runde Darstellung der Wortmarke.
+ const profil=document.querySelector('#profil canvas').getContext('2d')
+ profil.drawImage(b.canvas,780,180,1000,1000,0,0,1000,1000)
+ profil.translate(-780,-180)
+ profil.globalCompositeOperation='destination-over'
+ for(let y=5;y<1440;y+=7)for(let x=6;x<2560;x+=7){
+   if(maske[(y*2560+x)*4+3]<=128)continue
+   profil.fillStyle=x<1140?'#161517':x<1440?'#b52912':'#d6840f'
+   profil.beginPath();profil.arc(x,y,3.55,0,2*Math.PI);profil.fill()
+ }
+ document.body.dataset.fertig='ja'
+}
+zeichnen()
+</script>
+</html>
