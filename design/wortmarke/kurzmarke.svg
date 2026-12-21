@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <title>MITTE – Kurzmarke</title>
+  <rect width="192" height="192" fill="#fbf9f4"/>
+  <g transform="translate(25.5 46)">
+    <path fill="#19191d" d="M0 0H35L56 65.625 77 0H112V100H86V40.625L67 100H45L26 40.625V100H0Z"/>
+    <path fill="#c3351d" d="M86 0H112V100H86Z"/>
+    <rect x="118" y="77" width="23" height="23" fill="#efa522"/>
+  </g>
+</svg>
