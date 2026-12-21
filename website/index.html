@@ -25,8 +25,10 @@
   <meta name="twitter:image" content="https://mitte.de/medien/mitte.png">
   <meta name="twitter:image:alt" content="MITTE aus Punkten in Schwarz, Rot und Gold. Demokratie neu denken im KI-Zeitalter.">
   <link rel="stylesheet" href="gestaltung.css">
+  <link rel="stylesheet" href="film.css">
   <script defer src="seite.js"></script>
   <script defer src="punkte.js"></script>
+  <script defer src="film.js"></script>
 </head>
 <body id="anfang">
   <svg aria-hidden="true" class="symbole" xmlns="http://www.w3.org/2000/svg">
@@ -73,6 +75,33 @@
         </div>
       </div>
     </section>
+
+    <figure id="film" aria-label="Projektfilm">
+      <a class="filmstart" href="https://www.youtube.com/watch?v=RpXLh0U1aos"
+         aria-labelledby="filmhandlung filmtitel filmlaenge">
+        <img src="medien/projektfilm.jpg" width="1280" height="720" loading="lazy"
+             alt="Die goldene Viktoria blickt über ein Berlin der Zukunft.">
+        <span class="filminhalt">
+          <span class="abspielen" id="filmhandlung">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4.7a1.5 1.5 0 0 1 2.3-1.28l12 7.3a1.5 1.5 0 0 1 0 2.56l-12 7.3A1.5 1.5 0 0 1 6 19.3Z"/></svg>
+            <span class="nur-vorlesen">Projektfilm abspielen</span>
+          </span>
+          <span class="filmtitel">
+            <span class="filmzeile">Projektfilm <span aria-hidden="true">·</span> <span id="filmlaenge">0:58</span></span>
+            <span id="filmtitel">Eine neue Vision für Deutschland</span>
+          </span>
+        </span>
+      </a>
+      <dialog id="kino" aria-labelledby="filmtitel">
+        <div class="filmleiste">
+          <a href="https://www.youtube.com/watch?v=RpXLh0U1aos" target="_blank" rel="noopener">Auf YouTube ansehen <svg class="extern" aria-hidden="true"><use href="#pfeil"/></svg></a>
+          <button type="button" aria-label="Film schließen" autofocus>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="leinwand"></div>
+      </dialog>
+    </figure>
 
     <section class="bereich fragen" id="forschung">
       <div class="rubrik">Forschungsfragen</div>
@@ -195,6 +224,11 @@
         <div class="rubrik">Projektchronik</div>
         <h2 id="chronik">Wo wir stehen</h2>
         <article class="eintrag">
+          <time datetime="2026-12-21">21. Dezember 2026</time>
+          <h3>Unser erster Film</h3>
+          <p>Mit <a href="#film">„Eine neue Vision für Deutschland“</a> startet MITTE auf YouTube.</p>
+        </article>
+        <article class="eintrag">
           <time datetime="2026-12-19">19. Dezember 2026</time>
           <h3>Projektstart</h3>
           <p>Die Website ist online. Auf <a href="https://github.com/christianreber/mitte.de">GitHub</a> haben wir die ersten Forschungsfragen veröffentlicht.</p>
@@ -239,6 +273,7 @@
     <div class="abschluss">
       <div class="fusslinks">
         <a href="https://github.com/christianreber/mitte.de">GitHub <svg class="extern" aria-hidden="true"><use href="#pfeil"/></svg></a>
+        <a href="https://www.youtube.com/@Mittede">YouTube <svg class="extern" aria-hidden="true"><use href="#pfeil"/></svg></a>
         <a href="impressum/">Impressum</a>
       </div>
       <div class="motto">Mitdenken. Mitreden. Mitgestalten.</div>

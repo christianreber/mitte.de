@@ -13,7 +13,7 @@ export default {
     const antwort = new Response(datei.body, datei)
     antwort.headers.set('X-Content-Type-Options', 'nosniff')
     antwort.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
-    antwort.headers.set('Content-Security-Policy', "default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'")
+    antwort.headers.set('Content-Security-Policy', "default-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'")
     return antwort
   }
 }

@@ -261,6 +261,10 @@ details p:last-child { padding-bottom: 1.6em }
   #changelog > div:first-child, .fragen .spalten > div:first-child { position: sticky; top: calc(var(--kopf) + 48px) }
 }
 
+@media (max-width: 1100px) {
+  .abschluss { grid-template-columns: auto auto; row-gap: 8px }
+  .motto { grid-area: 1 / 1 / 2 / 3 }
+}
 @media (max-width: 960px) {
   :root { --kopf: 70px }
   .marke { font-size: 25px }
@@ -306,6 +310,12 @@ details p:last-child { padding-bottom: 1.6em }
   h2 { font-size: clamp(36px,9vw,54px) }
   .hinweis { margin-top: 20px }
   .themen { margin-top: 10px }
+}
+@media (max-width: 480px) {
+  .abschluss { grid-template-columns: 1fr auto; column-gap: 6px }
+  .fusslinks { justify-content: space-between }
+  .abschluss > a:last-child { padding: 9px; margin-right: -9px; font-size: 0 }
+  .abschluss > a:last-child svg { width: 23px; height: 23px }
 }
 @media (max-width: 390px) {
   .marke { font-size: 21px; gap: 6px }

@@ -1,0 +1,68 @@
+/* Projektfilm */
+#film { margin: 0 }
+.filmstart {
+  position: relative; display: flex; align-items: flex-end; isolation: isolate;
+  overflow: hidden; color: var(--papier); background: #312117;
+  height: clamp(450px, 42vw, 82svh);
+}
+.filmstart:focus-visible { outline-offset: -5px }
+.filmstart img, .filmstart::after {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2;
+  object-fit: cover; object-position: 50% 34%;
+}
+.filmstart::after {
+  content: ""; z-index: -1;
+  background: linear-gradient(0deg,#100b07d9, #140c0663 25%, transparent 51%);
+}
+.filminhalt {
+  width: min(1380px,100% - var(--rand) * 2); margin: 0 auto clamp(36px,4.2vw,80px);
+  display: flex; align-items: center; gap: clamp(18px,1.8vw,32px);
+  text-shadow: 0 1px 9px #0e080553;
+}
+.abspielen {
+  display: grid; place-items: center; flex: none; width: clamp(72px,6.6vw,110px); aspect-ratio: 1;
+  border-radius: 50%; background: var(--papier); color: var(--tinte); box-shadow: 0 4px 26px #1e080327;
+}
+.abspielen svg { width: 39%; height: 39% }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.filmtitel { display: grid; gap: 7px }
+.filmzeile {
+  display: flex; gap: 10px; align-items: center; text-transform: uppercase;
+  letter-spacing: .12em; font-weight: 650; font-size: clamp(12px,.95vw,16px);
+}
+#filmlaenge { letter-spacing: .04em; font-variant-numeric: tabular-nums }
+#filmtitel { font-size: clamp(34px,3.32vw,60px); line-height: 1.06; letter-spacing: -.05em; font-weight: 600; text-wrap: balance }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .filmstart img { transition: transform 1.2s cubic-bezier(.15,.7,.25,1) }
+  .abspielen { transition: transform .24s }
+  .filmstart:hover img { transform: scale(1.025) }
+  .filmstart:hover .abspielen { transform: scale(1.07) }
+}
+@media (max-width: 1030px) {
+  .filminhalt { gap: 20px }
+}
+@media (max-width: 760px) {
+  .filmstart { height: clamp(370px,111vw,495px) }
+  .filmstart img { object-position: 60% center }
+  .filmstart::after { background: linear-gradient(0deg,#100a06ed, #130b0699 32%,transparent 55%) }
+  .filminhalt { margin-bottom: 27px; gap: 15px }
+  .abspielen { width: clamp(50px,14vw,68px) }
+  .filmzeile { font-size: 11px; gap: 7px }
+  #filmtitel { font-size: clamp(25px,6.85vw,33px) }
+}
+/* Der Film behält sein Seitenverhältnis. Der Link bleibt auch bei gesperrtem Player erreichbar. */
+html:has(#kino[open]) { overflow: hidden }
+#kino {
+  width: min(1280px,94vw,calc((100dvh - 70px)*16/9)); max-width: 100%; max-height: 100dvh;
+  background: var(--nacht); color: var(--papier); padding: 0; border: 0; border-radius: 12px;
+}
+#kino::backdrop { background: #0c0a08e8 }
+.filmleiste, #kino a { display: flex; align-items: center; min-height: 50px; font-size: 15px; letter-spacing: -.015em }
+.filmleiste { padding-right: 6px; font-weight: 570; justify-content: space-between; gap: 12px }
+.filmleiste button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50% }
+.filmleiste button:hover { background: #ffffff19 }
+#kino a { width: fit-content; padding: 0 18px; gap: 6px }
+#kino a:hover { text-decoration: underline }
+#kino :focus-visible { outline-offset: -3px }
+.leinwand { width: 100%; aspect-ratio: 16/9; min-height: 200px; background: #000 }
+.leinwand iframe { display: block; width: 100%; height: 100%; border: 0 }
