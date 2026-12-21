@@ -9,41 +9,75 @@ function wortmarke(zeilen) {
   const spalten = breiteM + stamm + 2 * breiteT + breiteE + balken + 5 * abstand
   const maske = Array.from({length: zeilen}, () => new Uint8Array(spalten))
 
+  // Raster und glatte Kontur verwenden dieselben Schrägen und Stammweiten.
+  const innen = .13 * zeilen
+  const aussen = .35 * zeilen
+  const steigung = .32
+  const kerbe = (breiteM / 2 - aussen) / steigung
+  const ansatz = (stamm - innen) / steigung
+  const fuss = innen + zeilen * steigung
+  let pfad = `M0 0 H${aussen} L${breiteM / 2} ${kerbe} L${breiteM - aussen} 0
+    H${breiteM} V${zeilen} H${breiteM - stamm} V${ansatz} L${breiteM - fuss} ${zeilen}
+    H${fuss} L${stamm} ${ansatz} V${zeilen} H0 Z`
   for (let y = 0; y < zeilen; y++) {
-    const reihe = maske[y]
-    // Die beiden Schrägen des M spiegeln sich an der Mittelachse.
     for (let x = 0; x < breiteM; x++) {
       const rand = Math.min(x, breiteM - 1 - x) + .5
-      const versatz = (y + .5) * .32
-      if (rand < stamm || (rand >= .13 * zeilen + versatz && rand < .35 * zeilen + versatz)) {
-        reihe[x] = 1
+      const versatz = (y + .5) * steigung
+      if (rand < stamm || (rand >= innen + versatz && rand < aussen + versatz)) {
+        maske[y][x] = 1
       }
     }
-    let links = breiteM + abstand
-    reihe.fill(1, links, links + stamm)
-    links += stamm + abstand
-    // Nur im Querbalken die Lücke zwischen den beiden T schließen.
-    if (y < balken) reihe.fill(1, links + breiteT, links + breiteT + abstand)
-    for (let t = 0; t < 2; t++) {
-      const einzug = y < balken ? 0 : (breiteT - stamm) / 2
-      reihe.fill(1, links + einzug, links + breiteT - einzug)
-      links += breiteT + abstand
-    }
-    const mitte = Math.floor((zeilen - balken) / 2)
-    const laenge = y < balken || y >= zeilen - balken ? breiteE
-      : y >= mitte && y < mitte + balken ? Math.round(breiteE * .9) : stamm
-    reihe.fill(1, links, links + laenge)
-    // Der quadratische Punkt schließt bündig mit dem unteren Balken des E ab.
-    if (y >= zeilen - balken) reihe.fill(1, spalten - balken)
   }
-  return maske
+
+  function rechteck(x, y, breite, hoehe) {
+    pfad += ` M${x} ${y} h${breite} v${hoehe} h-${breite} Z`
+    for (let z = y; z < y + hoehe; z++) maske[z].fill(1, x, x + breite)
+  }
+
+  const i = breiteM + abstand
+  const tt = i + stamm + abstand
+  const e = tt + 2 * (breiteT + abstand)
+  const einzug = (breiteT - stamm) / 2
+  rechteck(i, 0, stamm, zeilen)
+  rechteck(tt, 0, 2 * breiteT + abstand, balken)
+  rechteck(tt + einzug, balken, stamm, zeilen - balken)
+  rechteck(tt + einzug + breiteT + abstand, balken, stamm, zeilen - balken)
+  rechteck(e, 0, stamm, zeilen)
+  rechteck(e, 0, breiteE, balken)
+  rechteck(e, Math.floor((zeilen - balken) / 2), Math.round(breiteE * .9), balken)
+  rechteck(e, zeilen - balken, breiteE, balken)
+  rechteck(spalten - balken, zeilen - balken, balken, balken)
+  return {maske, pfad, spalten}
+}
+
+function wortformen(pfad, spalten, zeilen) {
+  const kontur = document.querySelector('#wortform path')
+  kontur.setAttribute('d', pfad)
+  kontur.setAttribute('transform', `scale(${1 / spalten} ${1 / zeilen})`)
+  for (const element of document.querySelectorAll('.mitte b span, .titel span')) {
+    element.style.aspectRatio = `${spalten} / ${zeilen}`
+    element.classList.add('wortmarke')
+  }
+}
+
+function abmessungen(breite, hoehe) {
+  const wortbreite = Math.min(breite * (breite < 760 ? .888 : .718), hoehe * 1.86)
+  const zeilen = Math.max(12, Math.round(wortbreite / (4.38 * Math.max(3.2, breite / 188))))
+  const {maske, pfad, spalten} = wortmarke(zeilen)
+  wortformen(pfad, spalten, zeilen)
+  return {maske, zeilen, raster: wortbreite / spalten, wortbreite}
 }
 
 function punktbild() {
   const leinwand = document.querySelector('canvas')
   const ersatz = document.querySelector('.ersatz')
-  const bild = leinwand.getContext('2d')
-  if (!bild) return
+  const bild = leinwand?.getContext('2d')
+  if (!bild) {
+    // In der Bibliothek steht die Wortmarke nur im Footer.
+    const motiv = document.querySelector('.morgen')
+    new ResizeObserver(() => abmessungen(motiv.clientWidth, motiv.clientHeight)).observe(motiv)
+    return
+  }
   let breite, hoehe, punkte, reichweite
   let maus = null
   let naechstesBild
@@ -56,10 +90,7 @@ function punktbild() {
     leinwand.width = breite * faktor
     leinwand.height = hoehe * faktor
     bild.setTransform(faktor,0,0,faktor,0,0)
-    const wortbreite = Math.min(breite * (breite < 760 ? .888 : .718), hoehe * 1.86)
-    const zeilen = Math.max(12, Math.round(wortbreite / (4.38 * Math.max(3.2, breite / 188))))
-    const maske = wortmarke(zeilen)
-    const raster = wortbreite / maske[0].length
+    const {maske, zeilen, raster, wortbreite} = abmessungen(breite, hoehe)
     const links = (breite - wortbreite + raster) / 2
     const mitte = hoehe * .456
     const oben = mitte - (zeilen - 1) * raster / 2
