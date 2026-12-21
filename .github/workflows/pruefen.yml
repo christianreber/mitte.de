@@ -1,0 +1,29 @@
+name: Website prüfen
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    name: Website, Bibliothek, Redaktion und Statistik
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Quelltext abrufen
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Tests ausführen
+        run: |
+          python3 -B -m unittest discover -s tests
+          python3 -B -m unittest bibliothek.test_bibliothek auswertung.test_aufrufe redaktion.test_redaktion
+      - name: JavaScript prüfen
+        run: find website redaktion -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n 1 node --check
+      - name: Erzeugte Bibliothek mit der eingecheckten Seite vergleichen
+        run: |
+          python3 -B bibliothek/erstellen.py
+          git diff --exit-code -- website/bibliothek/index.html

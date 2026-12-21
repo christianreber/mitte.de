@@ -92,3 +92,7 @@ Aus dieser Arbeit sollen nachvollziehbare Modelle zu Arbeit, Eigentum und gesell
 [Ein Beispiel, eine Studie oder einen Einwand beitragen](https://github.com/christianreber/mitte.de/issues/new) · [Bisherige Beiträge ansehen](https://github.com/christianreber/mitte.de/issues)
 
 Wir arbeiten auf Deutsch. Beiträge sind öffentlich. Persönliche Erfahrungen lassen sich auch ohne Namen oder andere identifizierende Angaben schildern.
+
+## An der Website mitarbeiten
+
+Die [technische Anleitung](dokumentation/README.md) erklärt die lokale Vorschau, die Redaktion, die automatischen Tests und den Betrieb von mitte.de.

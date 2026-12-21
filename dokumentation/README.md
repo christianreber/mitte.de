@@ -1,0 +1,57 @@
+# An mitte.de mitarbeiten
+
+Hier liegen die öffentliche Website und die Werkzeuge, mit denen wir sie pflegen. Die Entwicklung der Apps für MITTE OS findet separat statt.
+
+## Lokal starten
+
+Im Projektordner mit Python 3.11 oder neuer ausführen.
+
+```sh
+python3 redaktion/server.py
+```
+
+[Website](http://localhost:4317/) und [Redaktion](http://localhost:4317/redaktion) öffnen. Mit Strg+C beendest du den Server. Die Vorschau verwendet die gespeicherte Statistik. Für den Test mit einer lokalen Datenbank gibt es eine [eigene Anleitung](../auswertung/README.md).
+
+| Was möchtest du ändern? | Wo fängst du an? |
+| --- | --- |
+| Texte der Startseite und des Impressums | [Lokale Redaktion](../redaktion/README.md) |
+| Gestaltung, Navigation und statische Seiten | [Website](../website/) |
+| Quellen, Vorschaubilder und Lesetipps | [Bibliothek](../bibliothek/README.md) |
+| Aufrufzahlen und CSV-Export | [Auswertung](../auswertung/README.md) |
+| Wortmarke, Vorlagen und frühere Entwürfe | [Design](../design/README.md) |
+
+Kommentare, Zwischenstände und lokale Statistikimporte liegen in `.redaktion/`. Dieser Ordner bleibt privat. Prüfe vor jedem Commit die vorgemerkten Dateien mit `git diff --cached --stat` und die Änderungen mit `git diff --cached`.
+
+## Änderungen prüfen
+
+Nach Änderungen an Quellen, der Bibliotheksvorlage, der Navigation oder dem Seitenfuß erzeugt `python3 bibliothek/erstellen.py` die Bibliothek neu. Prüfe die Änderung an `website/bibliothek/index.html` und nimm die erzeugte Seite zusammen mit der Vorlage oder den Daten in den Commit auf.
+
+```sh
+python3 -B -m unittest discover -s tests
+python3 -B -m unittest bibliothek.test_bibliothek auswertung.test_aufrufe redaktion.test_redaktion
+```
+
+[GitHub Actions](../.github/workflows/pruefen.yml) führt diese Tests bei Änderungsvorschlägen und bei jedem Push auf `main` aus. Zusätzlich prüft Node.js die JavaScript-Syntax. Der Neuaufbau der Bibliothek muss dieselbe HTML-Datei ergeben. Der Prüfablauf veröffentlicht keine Website.
+
+## Betrieb auf Cloudflare
+
+Als Quelle für die Veröffentlichung dient ein frisch ausgecheckter, geprüfter Commit. Die [Startdatei des Workers](../website/worker.mjs) verarbeitet die Anfragen, leitet HTTP und www auf `https://mitte.de/` um und aktualisiert die Statistik. Die Konfiguration des bestehenden Dienstes ist wie folgt aufgebaut.
+
+| Einstellung | Wert |
+| --- | --- |
+| Worker und Einstiegspunkt | `mitte-de`, Modul `website/worker.mjs` |
+| Routen | `mitte.de/*` und `www.mitte.de/*` |
+| Kompatibilitätsdatum | `2026-12-19`, keine zusätzlichen Optionen |
+| Statische Dateien | Nur `website/`, Bindung `ASSETS`, [Ausschlüsse](../website/.assetsignore) beachten |
+| Reihenfolge | `run_worker_first = true` für alle Anfragen |
+| Datenbank | D1-Bindung `AUFRUFE` mit der bestehenden Statistikdatenbank |
+| Betriebsdaten | Protokolle und Ablaufverfolgung aktiviert, Stichprobe jeweils 1 % |
+
+1. Den freigegebenen Stand auschecken und die Tests prüfen. Bei einem neuen System zuerst die [Tabelle](../auswertung/tageswerte.sql) in D1 anlegen. Bei einer Aktualisierung die bestehende Datenbank beibehalten.
+2. Die statischen Dateien aus `website/` für dieselbe Version wie das Worker-Modul hochladen. Das Modul selbst und `.assetsignore` gehören nicht zu den öffentlichen Dateien. Zugangsdaten bleiben außerhalb des Projekts.
+3. Die neue Worker-Version mit beiden Bindungen und den Einstellungen aus der Tabelle prüfen. Die bisherige Versionskennung für eine Rückkehr festhalten. Nach Freigabe die neue Version für den gesamten Verkehr aktivieren.
+4. Die [Startseite](https://mitte.de/), [Bibliothek](https://mitte.de/bibliothek/), [Statistik](https://mitte.de/statistik/?stand) und den [CSV-Export](https://mitte.de/statistik/aufrufe.csv) aufrufen. Die Statistik muss aktuelle Tageswerte aus D1 liefern. Bei einem Fehler die vorherige Worker-Version wieder aktivieren.
+
+## Späterer App-Download
+
+Sobald eine geprüfte Version der App verfügbar ist, soll die Website eine geteilte Schaltfläche erhalten. Auf einem Mac führt der Hauptteil mit dem Plattformlogo und „Für macOS laden“ zur passenden Version. Der Pfeil daneben öffnet die Auswahl aller verfügbaren Plattformen. Bei unbekanntem System öffnet „App herunterladen“ zuerst diese Auswahl. Die Auswahl soll auch mit der Tastatur funktionieren. Ohne freigegebene Version bleibt der Download ausgeblendet.

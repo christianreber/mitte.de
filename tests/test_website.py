@@ -1,0 +1,74 @@
+"""Prüft die öffentliche Website ohne Netzwerkzugriff."""
+
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
+from xml.etree import ElementTree
+
+
+WEBSITE = Path(__file__).resolve().parents[1] / "website"
+START = "https://mitte.de/"
+
+
+class Seite(HTMLParser):
+    def __init__(self, pfad):
+        super().__init__()
+        self.anker = set()
+        self.verweise = []
+        self.adressen = []
+        self.feed(pfad.read_text(encoding="utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attribute):
+        werte = dict(attribute)
+        if "id" in werte:
+            self.anker.add(werte["id"])
+        for name in ("href", "src", "poster"):
+            if werte.get(name):
+                self.verweise.append(werte[name])
+        if werte.get("rel") == "canonical":
+            self.adressen.append(werte["href"])
+
+
+class WebsiteTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.seiten = {p: Seite(p) for p in WEBSITE.rglob("index.html")}
+
+    def test_interne_verweise_und_anker(self):
+        for pfad, seite in self.seiten.items():
+            basis = urljoin(START, pfad.relative_to(WEBSITE).as_posix())
+            for verweis in seite.verweise:
+                url = urlsplit(urljoin(basis, verweis))
+                if url.hostname != "mitte.de":
+                    continue
+                with self.subTest(seite=pfad, verweis=verweis):
+                    ziel = (WEBSITE / unquote(url.path).lstrip("/")).resolve()
+                    self.assertTrue(ziel.is_relative_to(WEBSITE))
+                    if ziel.is_dir():
+                        ziel /= "index.html"
+                    self.assertTrue(ziel.is_file(), ziel)
+                    if url.fragment and ziel in self.seiten:
+                        self.assertIn(unquote(url.fragment), self.seiten[ziel].anker)
+
+    def test_sitemap_und_seitenadressen(self):
+        baum = ElementTree.parse(WEBSITE / "sitemap.xml")
+        urls = [e.text for e in baum.findall("{*}url/{*}loc")]
+        erwartet = []
+        for pfad, seite in self.seiten.items():
+            url = urljoin(START, pfad.relative_to(WEBSITE).as_posix().removesuffix("index.html"))
+            self.assertEqual(seite.adressen, [url])
+            erwartet.append(url)
+        self.assertCountEqual(urls, erwartet)
+        self.assertIn("Sitemap: " + START + "sitemap.xml", (WEBSITE / "robots.txt").read_text())
+
+    def test_auslieferung(self):
+        ausschluss = (WEBSITE / ".assetsignore").read_text().splitlines()
+        for name in ("worker.mjs", ".assetsignore"):
+            self.assertIn(name, ausschluss)
+        for pfad in WEBSITE.rglob("*"):
+            self.assertFalse(pfad.is_symlink(), pfad)
+            self.assertNotIn(pfad.name, {".redaktion", "redaktion", "werkstatt", "design", ".git"})
+            self.assertFalse(pfad.name.startswith((".env", ".dev.vars")), pfad)
+            self.assertNotIn(pfad.suffix, {".pem", ".key", ".p12", ".pfx"}, pfad)
