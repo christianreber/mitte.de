@@ -27,6 +27,9 @@ class Seite(HTMLParser):
         for name in ("href", "src", "poster"):
             if werte.get(name):
                 self.verweise.append(werte[name])
+        if werte.get("srcset"):
+            for bild in werte["srcset"].split(","):
+                self.verweise.append(bild.strip().split()[0])
         if werte.get("rel") == "canonical":
             self.adressen.append(werte["href"])
 
@@ -62,6 +65,18 @@ class WebsiteTest(unittest.TestCase):
             erwartet.append(url)
         self.assertCountEqual(urls, erwartet)
         self.assertIn("Sitemap: " + START + "sitemap.xml", (WEBSITE / "robots.txt").read_text())
+
+    def test_github_verweise_fuer_projekt_und_software(self):
+        projekt = "https://github.com/christianreber/mitte.de"
+        software = "https://github.com/christianreber/mitte-os"
+        for pfad in (WEBSITE / "index.html", WEBSITE / "bibliothek/index.html"):
+            hauptteil, fuss = pfad.read_text(encoding="utf-8").split("<footer", 1)
+            with self.subTest(seite=pfad):
+                for ziel in (projekt, software):
+                    self.assertEqual(fuss.count(f'href="{ziel}"'), 1)
+                if pfad == WEBSITE / "index.html":
+                    abschnitt = hauptteil.split('id="mitte-os"', 1)[1].split("</section>", 1)[0]
+                    self.assertIn(f'href="{software}"', abschnitt)
 
     def test_auslieferung(self):
         ausschluss = (WEBSITE / ".assetsignore").read_text().splitlines()

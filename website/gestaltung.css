@@ -232,6 +232,25 @@ details p { font-size: clamp(17px,1.22vw,21px) }
 .werte li + li { border-top: 1px solid var(--linie); margin-top: 20px; padding-top: 20px }
 .werte p { font-size: clamp(17px,1.35vw,22px) }
 
+#mitte-os .bereich { border-top: 1px solid var(--linie); padding-bottom: clamp(38px, 4vw, 72px) }
+#mitte-os figure {
+  margin: 0 0 clamp(52px, 6vw, 112px);
+  background: url("medien/band.svg") 84% center / 238% 32% no-repeat;
+}
+#mitte-os img {
+  display: block; width: min(81%, 1050px); height: auto; margin: auto;
+  border-radius: clamp(12px, 1.4vw, 22px);
+  box-shadow: 0 0 0 1px #3218001a, 0 3px 8px #3218000a, 0 24px 60px -16px #54200040;
+}
+#mitte-os figcaption {
+  margin: 26px var(--rand) 0; text-align: center; color: #676159; font-size: 14px; letter-spacing: -.01em;
+  text-wrap: balance;
+}
+@media (max-width: 700px) {
+  #mitte-os img { width: min(410px, 100% - var(--rand) * 2); border-radius: 18px }
+  #mitte-os figcaption { font-size: 13px }
+}
+
 #mitmachen { background: radial-gradient(ellipse at 85% 150%, #652c19, transparent 56%),var(--nacht); color: var(--papier) }
 #mitmachen .rubrik::before { background: var(--licht) }
 #mitmachen p { color: #dbd7d1; max-width: 58ch }
@@ -321,11 +340,16 @@ details p { font-size: clamp(17px,1.22vw,21px) }
   button.mobil { display: none }
   nav { display: block; order: 1; position: static; width: 100%; padding-inline: 0; box-shadow: none }
 }
+@media (max-width: 1080px) {
+  .fusslinks { flex-direction: column; gap: 0 }
+  .fusslinks > div { gap: clamp(12px, 2.5vw, 25px) }
+  .fusslinks a { padding-block: 6px }
+}
 @media (max-width: 620px) {
   .abschluss { grid-template-columns: 1fr auto; column-gap: 6px }
-  .fusslinks { flex-direction: column; gap: 0 }
-  .fusslinks > div { gap: clamp(12px,4vw,25px) }
-  .fusslinks a { padding-block: 6px }
+  .fusslinks { flex-direction: row; gap: clamp(12px, 5vw, 36px) }
+  .fusslinks > div { flex-direction: column; gap: 0 }
+  .fusslinks a { white-space: nowrap }
   .morgen::after { inset-block-start: 44%; background: linear-gradient(transparent,#160b00b8 60%,#160b00e8) }
   .abschluss > a:last-child { padding: 9px; margin-right: -9px; font-size: 0 }
   .abschluss > a:last-child svg { width: 23px; height: 23px }
@@ -334,6 +358,10 @@ details p { font-size: clamp(17px,1.22vw,21px) }
   .marke { font-size: 21px; gap: 6px }
   .aktionen { gap: 6px }
   .knopf { font-size: 14px; padding: 10px 13px }
+}
+@media (max-width: 350px) {
+  .abschluss { font-size: 13px }
+  .fusslinks { gap: 12px }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
