@@ -73,6 +73,35 @@ nav a:is(:hover,[aria-current])::after { transform: scaleX(1) }
 }
 .knopf:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 6px 15px #b4362a44 }
 .mobil { display: none }
+.kontolink { font-weight: 545; letter-spacing: -.02em; padding: 0 }
+.kontolink:hover { text-decoration: underline; text-underline-offset: 5px }
+header .konto { white-space: nowrap; gap: clamp(12px,1.8vw,26px) }
+header .konto form { margin: 0 }
+@media (min-width: 761px) and (max-width: 1220px) {
+  header nav { position: static; transform: none; gap: 1.55vw }
+}
+@media (min-width: 761px) and (max-width: 930px), (max-width: 480px) {
+  header .leiste { width: calc(100% - 32px) }
+  header .marke { font-size: 21px; gap: 6px }
+  header nav, header .konto, header .konto .knopf { font-size: 14px }
+  header .konto .knopf { padding: 10px 12px }
+  header .konto { gap: 10px }
+}
+@media (max-width: 370px) {
+  header .leiste { width: calc(100% - 24px) }
+  header .marke { font-size: 19px; gap: 4px }
+  header .konto { gap: 7px }
+  header .konto, header .konto .knopf { font-size: 13px }
+  header .konto .knopf { padding: 9px }
+}
+
+.bereich.bewerbung { max-width: 660px; padding-block: clamp(40px,7vh,92px) }
+.bewerbung h1 { font-size: clamp(36px,8.5vw,62px); line-height: 1.04; margin-bottom: .45em }
+.bewerbung p { font-size: clamp(17px,2vw,20px) }
+.bewerbung h2 { font-size: clamp(22px,4vw,27px); letter-spacing: -.04em; margin: 1.45em 0 .4em }
+.bewerbung .knopf { margin-top: 20px; font-size: 17px }
+.bewerbung .hinweis { font-size: 16px }
+.bewerbung footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--linie); display: flex; gap: 24px; font-size: 14px }
 
 /* Wortmarke im Seitenverlauf */
 .motiv {

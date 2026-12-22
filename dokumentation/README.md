@@ -35,7 +35,9 @@ python3 -B -m unittest bibliothek.test_bibliothek auswertung.test_aufrufe redakt
 
 ## Betrieb auf Cloudflare
 
-Als Quelle für die Veröffentlichung dient ein frisch ausgecheckter, geprüfter Commit. Die [Startdatei des Workers](../website/worker.mjs) verarbeitet die Anfragen, leitet HTTP und www auf `https://mitte.de/` um und aktualisiert die Statistik. Die Konfiguration des bestehenden Dienstes ist wie folgt aufgebaut.
+Als Quelle für die Veröffentlichung dient ein frisch ausgecheckter, geprüfter Commit. Die [Startdatei des Workers](../website/worker.mjs) verarbeitet die Anfragen, leitet HTTP und www auf `https://mitte.de/` um und aktualisiert die Statistik.
+
+Während der internen Testphase nutzen mitte.de und staging.mitte.de denselben MITTE-OS-Dienst und dieselbe Datenbank. Änderungen auf Staging betreffen deshalb auch die Mitglieder auf mitte.de. Nur der Arbeitsbereich, Anfragen an die Schnittstelle und die Kontofunktionen werden an diesen Dienst weitergeleitet. Die Sitzung gilt jeweils für die Domain, auf der man sich angemeldet hat. Für die öffentliche Website bleibt Cloudflare zuständig. `/registrieren` zeigt die Bewerbung per E-Mail. Die Kontoerstellung erfordert eine persönliche Freigabe und den Bestätigungscode unter `/einladung`. Die Tests dafür laufen im OS-Repository, die Weiterleitung prüft `node --test tests/zugang.test.mjs`.
 
 | Einstellung | Wert |
 | --- | --- |

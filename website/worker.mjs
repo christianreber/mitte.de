@@ -67,6 +67,71 @@ function anzeigen(datei, {tage, stand}) {
     .transform(datei)
 }
 
+// Beide Domains benutzen denselben internen Dienst. Die öffentliche Website bleibt unabhängig.
+const dienst = 'https://staging.mitte.de'
+const kontowege = new Set(['/anmelden', '/zweiter-faktor', '/abmelden', '/verwaltung',
+  '/passwort', '/passwort/abschliessen', '/einladung', '/einladung/abschliessen', '/konto.css', '/konto.js'])
+const privat = {'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow'}
+
+function cookies(anfrage) {
+  return (anfrage.headers.get('Cookie') || '').split(/;\s*/)
+    .filter(k => /^__Host-mitte-(sitzung|anmeldung|bestaetigung)=[a-f0-9]{64}$/.test(k)).join('; ')
+}
+
+async function arbeitsbereich(anfrage, url) {
+  const {method, body} = anfrage
+  const schreiben = method === 'POST' || method === 'PUT'
+  if (url.origin !== 'https://mitte.de' || (schreiben && anfrage.headers.get('Origin') !== url.origin) ||
+      (!schreiben && method !== 'GET' && method !== 'HEAD')) {
+    return new Response('Zugriff verweigert.', {status: 403, headers: privat})
+  }
+  const headers = new Headers()
+  for (const name of ['Content-Type', 'Range', 'X-Mitte-Profil']) {
+    if (anfrage.headers.has(name)) headers.set(name, anfrage.headers.get(name))
+  }
+  if (schreiben) headers.set('Origin', dienst)
+  const keks = cookies(anfrage)
+  if (keks) headers.set('Cookie', keks)
+  try {
+    const r = await fetch(dienst + url.pathname + url.search, {
+      method, headers, body, redirect: 'manual', cache: 'no-store'
+    })
+    const ziel = r.headers.get('Location')
+    if (ziel && (!ziel.startsWith('/') || new URL(ziel, dienst).origin !== dienst)) throw new Error()
+    const antwort = new Response(r.body, r)
+    for (const [name, wert] of Object.entries(privat)) antwort.headers.set(name, wert)
+    return antwort
+  } catch {
+    return new Response('MITTE OS ist gerade nicht erreichbar. Bitte versuche es später erneut.',
+      {status: 503, headers: privat})
+  }
+}
+
+async function kontomenue(anfrage, datei) {
+  let angemeldet = false
+  if (cookies(anfrage).includes('__Host-mitte-sitzung=')) {
+    const ziel = new URL('/api/sitzung', anfrage.url)
+    try {
+      const antwort = await arbeitsbereich(anfrage, ziel)
+      angemeldet = antwort.ok && (await antwort.json()).id > 0
+    } catch { /* Auch bei einer Störung bleibt die Website lesbar. */ }
+  }
+  const links = angemeldet
+    ? '<form method="post" action="/abmelden"><button class="kontolink" type="submit">Abmelden</button></form><a class="knopf" href="/os/">Dashboard</a>'
+    : '<a class="kontolink" href="/anmelden">Anmelden</a><a class="knopf" href="/registrieren">Bewerben</a>'
+  const umschreiben = new HTMLRewriter()
+  if (['/', '/bibliothek/'].includes(new URL(anfrage.url).pathname)) {
+    umschreiben.on('header .aktionen', {element(e) {
+      e.setAttribute('class', 'aktionen konto').prepend(links, {html: true})
+    }}).on('header .aktionen > a', {element(e) { e.remove() }})
+      .on('header nav', {element(e) { e.append('<a class="mobil" href="/#mitmachen">Mitmachen</a>', {html: true}) }})
+  } else {
+    umschreiben.on('header .leiste > .verweis', {element(e) { e.remove() }})
+      .on('header .leiste', {element(e) { e.append('<div class="aktionen konto">' + links + '</div>', {html: true}) }})
+  }
+  return umschreiben.transform(datei)
+}
+
 export default {
   async fetch(anfrage, umgebung, kontext) {
     const url = new URL(anfrage.url)
@@ -77,13 +142,24 @@ export default {
       return Response.redirect(url.href, 308)
     }
 
+    if (/^\/registrieren(?:\/|\.html|$)/.test(url.pathname)) {
+      if (!['GET', 'HEAD'].includes(anfrage.method) || url.pathname.startsWith('/registrieren/abschliessen')) {
+        return new Response('Die freie Registrierung ist geschlossen. Bewerbungen an christian@mitte.de',
+          {status: 403, headers: privat})
+      }
+      if (url.pathname !== '/registrieren') return Response.redirect(url.origin + '/registrieren', 302)
+    }
+    if (kontowege.has(url.pathname) || /^\/(?:os|api)(?:\/|$)/.test(url.pathname)) {
+      return arbeitsbereich(anfrage, url)
+    }
     const db = umgebung.AUFRUFE
     const jetzt = new Date()
     const csv = url.pathname === '/statistik/aufrufe.csv'
     const statistik = url.pathname === '/statistik/' || csv
     const abruf = anfrage.method === 'GET'
     // Die Prüfsumme der statischen Vorlage gilt nicht für die aktuellen Zahlen.
-    const datei = await umgebung.ASSETS.fetch(statistik && abruf ? new Request(anfrage.url) : anfrage)
+    const mitKonto = abruf && seiten.has(url.pathname)
+    const datei = await umgebung.ASSETS.fetch(mitKonto || (csv && abruf) ? new Request(anfrage.url) : anfrage)
     let inhalt = datei
     if (db && abruf && datei.status === 200) {
       const seite = seiten.get(url.pathname)
@@ -99,14 +175,15 @@ export default {
         }
       }
     }
+    if (mitKonto && inhalt.status === 200) inhalt = await kontomenue(anfrage, inhalt)
     const antwort = new Response(inhalt.body, inhalt)
-    if (statistik) {
-      antwort.headers.set('Cache-Control', 'no-store')
+    if (statistik || mitKonto) {
+      antwort.headers.set('Cache-Control', mitKonto ? 'private, no-store' : 'no-store')
       for (const kopf of ['ETag', 'Last-Modified', 'Content-Length']) antwort.headers.delete(kopf)
     }
     antwort.headers.set('X-Content-Type-Options', 'nosniff')
     antwort.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
-    antwort.headers.set('Content-Security-Policy', "default-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'")
+    antwort.headers.set('Content-Security-Policy', "default-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'")
     return antwort
   }
 }
