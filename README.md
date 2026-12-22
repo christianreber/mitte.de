@@ -93,6 +93,10 @@ Aus dieser Arbeit sollen nachvollziehbare Modelle zu Arbeit, Eigentum und gesell
 
 Wir arbeiten auf Deutsch. Beiträge sind öffentlich. Persönliche Erfahrungen lassen sich auch ohne Namen oder andere identifizierende Angaben schildern.
 
+## Im Kernteam mitarbeiten
+
+Wir testen [MITTE OS](https://github.com/christianreber/mitte-os) gerade intern. [Bewirb dich per E-Mail](https://mitte.de/registrieren). Ideen und Fragen auf GitHub sind öffentlich. Lass persönliche Bewerbungsunterlagen dort bitte weg.
+
 ## An der Website mitarbeiten
 
 Die [technische Anleitung](dokumentation/README.md) erklärt die lokale Vorschau, die Redaktion, die automatischen Tests und den Betrieb von mitte.de.

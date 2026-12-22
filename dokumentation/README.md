@@ -35,6 +35,8 @@ python3 -B -m unittest bibliothek.test_bibliothek auswertung.test_aufrufe redakt
 
 ## Betrieb auf Cloudflare
 
+Der geprüfte Stand liegt auf `main`. Die öffentliche Anschrift wird beim Ausliefern des Impressums aus `MITTE_ANSCHRIFT` ergänzt. Hinterlege Straße und Ort in zwei Zeilen bei Cloudflare und beim Webdienst von MITTE OS. Die Anschrift ist auf der Website sichtbar. So bleiben frühere Anschriften bei einem Umzug aus der Versionsgeschichte heraus. Beim Veröffentlichen das Impressum auf beiden Domains prüfen.
+
 Als Quelle für die Veröffentlichung dient ein frisch ausgecheckter, geprüfter Commit. Die [Startdatei des Workers](../website/worker.mjs) verarbeitet die Anfragen, leitet HTTP und www auf `https://mitte.de/` um und aktualisiert die Statistik.
 
 Während der internen Testphase nutzen mitte.de und staging.mitte.de denselben MITTE-OS-Dienst und dieselbe Datenbank. Änderungen auf Staging betreffen deshalb auch die Mitglieder auf mitte.de. Nur der Arbeitsbereich, Anfragen an die Schnittstelle und die Kontofunktionen werden an diesen Dienst weitergeleitet. Die Sitzung gilt jeweils für die Domain, auf der man sich angemeldet hat. Für die öffentliche Website bleibt Cloudflare zuständig. `/registrieren` zeigt die Bewerbung per E-Mail. Die Kontoerstellung erfordert eine persönliche Freigabe und den Bestätigungscode unter `/einladung`. Die Tests dafür laufen im OS-Repository, die Weiterleitung prüft `node --test tests/zugang.test.mjs`.

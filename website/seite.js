@@ -15,18 +15,7 @@ const entwürfe = {
 ### Welche Idee, Erfahrung oder Sorge möchtest du mit uns teilen?
 
 
-### Was sollten wir bei unserer Untersuchung unbedingt berücksichtigen?`,
-
-  mitarbeit: `<!-- Dein Beitrag wird beim Absenden öffentlich. Bitte gib keine privaten Kontaktdaten an. -->
-
-### Welche Zukunftsfrage von MITTE interessiert dich besonders?
-
-
-### Welche Erfahrungen oder Fähigkeiten möchtest du einbringen?
-
-
-### Wie möchtest du mitarbeiten?
-<!-- Zum Beispiel einmalig Feedback geben, ein konkretes Projekt übernehmen oder MITTE mit aufbauen. -->`
+### Was sollten wir bei unserer Untersuchung unbedingt berücksichtigen?`
 }
 for (const link of document.querySelectorAll('[data-beitrag]')) {
   const ziel = new URL(link.href)

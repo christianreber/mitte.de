@@ -175,7 +175,16 @@ export default {
         }
       }
     }
-    if (mitKonto && inhalt.status === 200) inhalt = await kontomenue(anfrage, inhalt)
+    if (mitKonto && inhalt.status === 200) {
+      if (url.pathname === '/impressum/' && umgebung.MITTE_ANSCHRIFT) {
+        inhalt = new HTMLRewriter().on('[data-anschrift]', {element(e) {
+          for (const zeile of umgebung.MITTE_ANSCHRIFT.split('\n')) {
+            e.append(zeile).append('<br>', {html: true})
+          }
+        }}).transform(inhalt)
+      }
+      inhalt = await kontomenue(anfrage, inhalt)
+    }
     const antwort = new Response(inhalt.body, inhalt)
     if (statistik || mitKonto) {
       antwort.headers.set('Cache-Control', mitKonto ? 'private, no-store' : 'no-store')
