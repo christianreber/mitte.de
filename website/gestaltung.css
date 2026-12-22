@@ -165,22 +165,23 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
   width: 3.06em; background-clip: border-box; clip-path: url(#wortform);
   overflow: hidden; white-space: nowrap;
 }
-.morgen::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent,#160b00ce) }
+.morgen::after { content: ""; position: absolute; inset: 46% 0 0; background: linear-gradient(transparent,#160b0066 35%,#160b00ce) }
 .abschluss {
   width: min(1540px,100% - var(--rand) * 2); position: absolute; z-index: 1;
-  bottom: 9%; left: 50%; transform: translateX(-50%);
-  display: grid; grid-template-columns: auto auto; row-gap: 8px; align-items: center;
+  bottom: 6%; left: 50%; transform: translateX(-50%);
+  display: grid; grid-template-columns: 1fr auto; row-gap: clamp(36px,8cqh,72px); align-items: center;
 }
 .abschluss a { display: flex; width: fit-content; gap: .35em; align-items: center; padding-block: 10px; text-shadow: 0 1px 5px #000 }
 .abschluss a:hover { text-decoration: underline; text-underline-offset: .26em }
 .abschluss > a:last-child { justify-self: end }
-.fusslinks, .fusslinks > div { display: flex; gap: clamp(14px,1.5vw,28px) }
+.fusslinks { display: flex; gap: clamp(36px,4vw,68px) }
+.fusslinks > div { display: flex; gap: clamp(20px,2.2vw,36px) }
 .fusslinks a:has(.extern) { padding-right: .25em }
 .impressum .querlinks { margin-top: 24px }
 .impressum address { font-style: normal }
 .impressum h1 { margin-bottom: .6em }
 .impressum .verweis { margin-top: 40px }
-.motto { grid-column: 1 / -1; grid-row: 1; z-index: 1; text-shadow: 0 2px 12px #291602a8; font-weight: 610 }
+.motto { grid-column: 1 / -1; grid-row: 1; z-index: 1; text-shadow: 0 2px 12px #291602a8; font-weight: 610; word-spacing: .07em }
 
 /* Forschungsprojekt */
 .bereich { width: min(1380px,100% - var(--rand) * 2); margin: auto; padding: clamp(68px,7vw,136px) 0 }
@@ -322,9 +323,8 @@ details p { font-size: clamp(17px,1.22vw,21px) }
   .landschaft { width: 100%; aspect-ratio: 1280 / 2276; top: 48%; transform: translate(-50%, -48%); background-image: url("medien/morgen-hochformat.webp") }
   .himmel { clip-path: polygon(0 0,100% 0,100% 47.1%,93% 48%,79% 45.4%,69% 45.6%,55% 44.6%,44% 45.5%,34% 44.7%,22% 44.9%,11% 43.5%,0 44%) }
   .titel { bottom: 52%; font-size: min(28vw, 34cqh) }
-  .abschluss { bottom: 3%; row-gap: 6px; font-size: 14px }
+  .abschluss { bottom: 4%; row-gap: 6cqh; font-size: 14px }
   .motto { font-size: clamp(16px,4.7vw,21px) }
-  .morgen::after { inset: 50% 0 0; background: linear-gradient(transparent,#160b00e8) }
   .spalten { grid-template-columns: 1fr; gap: 26px }
   .bereich { padding-block: 52px }
   .einstieg { padding-top: 36px }
@@ -340,17 +340,17 @@ details p { font-size: clamp(17px,1.22vw,21px) }
   button.mobil { display: none }
   nav { display: block; order: 1; position: static; width: 100%; padding-inline: 0; box-shadow: none }
 }
-@media (max-width: 1080px) {
-  .fusslinks { flex-direction: column; gap: 0 }
-  .fusslinks > div { gap: clamp(12px, 2.5vw, 25px) }
-  .fusslinks a { padding-block: 6px }
+@media (620px < width <= 1160px) {
+  .fusslinks { display: grid; grid-template-columns: repeat(3,max-content); gap: 0 3.5vw }
+  .fusslinks > div { display: contents }
 }
 @media (max-width: 620px) {
-  .abschluss { grid-template-columns: 1fr auto; column-gap: 6px }
-  .fusslinks { flex-direction: row; gap: clamp(12px, 5vw, 36px) }
+  .morgen { min-height: clamp(420px,120vw,480px) }
+  .abschluss { column-gap: 6px }
+  .fusslinks { gap: clamp(12px, 5vw, 36px) }
   .fusslinks > div { flex-direction: column; gap: 0 }
   .fusslinks a { white-space: nowrap }
-  .morgen::after { inset-block-start: 44%; background: linear-gradient(transparent,#160b00b8 60%,#160b00e8) }
+  .morgen::after { inset-block-start: 43%; background: linear-gradient(transparent,#160b0080 29%,#160b00e8) }
   .abschluss > a:last-child { padding: 9px; margin-right: -9px; font-size: 0 }
   .abschluss > a:last-child svg { width: 23px; height: 23px }
 }
