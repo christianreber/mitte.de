@@ -67,8 +67,8 @@ function anzeigen(datei, {tage, stand}) {
     .transform(datei)
 }
 
-// Beide Domains benutzen denselben internen Dienst. Die öffentliche Website bleibt unabhängig.
-const dienst = 'https://staging.mitte.de'
+// Der historische Render-Name gehört zum Produktivdienst auf main.
+const dienst = 'https://mitte-os-staging-4ghk.onrender.com'
 const kontowege = new Set(['/anmelden', '/zweiter-faktor', '/abmelden', '/verwaltung',
   '/passwort', '/passwort/abschliessen', '/einladung', '/einladung/abschliessen', '/konto.css', '/konto.js'])
 const privat = {'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow'}

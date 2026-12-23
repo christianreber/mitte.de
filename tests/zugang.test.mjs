@@ -22,7 +22,8 @@ test('Schreibzugriffe brauchen die richtige Herkunft', async () => {
 test('Private Anfragen übertragen nur die vorgesehenen Daten und bleiben ungepuffert', async t => {
   const sitzung = '__Host-mitte-sitzung=' + 'a'.repeat(64)
   t.mock.method(globalThis, 'fetch', async (ziel, optionen) => {
-    assert.equal(ziel, 'https://staging.mitte.de/api/stand?seit=2')
+    assert.equal(ziel, 'https://mitte-os-staging-4ghk.onrender.com/api/stand?seit=2')
+    assert.equal(optionen.headers.get('Origin'), new URL(ziel).origin)
     assert.equal(optionen.redirect, 'manual')
     assert.equal(optionen.method, 'PUT')
     assert.equal(optionen.headers.get('Cookie'), sitzung)
@@ -42,7 +43,10 @@ test('Anmeldung behält einzelne Cookies und bleibt unter mitte.de', async t => 
   const headers = new Headers({Location: '/os/'})
   headers.append('Set-Cookie', '__Host-mitte-anmeldung=; Secure; Path=/; Max-Age=0')
   headers.append('Set-Cookie', '__Host-mitte-sitzung=test; Secure; Path=/; HttpOnly')
-  t.mock.method(globalThis, 'fetch', async () => new Response(null, {status: 303, headers}))
+  t.mock.method(globalThis, 'fetch', async ziel => {
+    assert.equal(new URL(ziel).hostname, 'mitte-os-staging-4ghk.onrender.com')
+    return new Response(null, {status: 303, headers})
+  })
   const r = await aufruf('/zweiter-faktor', {method: 'POST', headers: {Origin: start}})
   assert.equal(r.headers.get('Location'), '/os/')
   assert.equal(r.headers.getSetCookie().length, 2)
