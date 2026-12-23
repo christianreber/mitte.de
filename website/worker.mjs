@@ -90,8 +90,13 @@ async function arbeitsbereich(anfrage, url) {
     if (anfrage.headers.has(name)) headers.set(name, anfrage.headers.get(name))
   }
   if (schreiben) headers.set('Origin', dienst)
+  const statisch = !schreiben && /^\/os\/(?:[\w-]+\/)*[\w.-]+\.(js|css|svg|woff2|webp|png)$/.test(url.pathname) &&
+    /^\?v=[a-f0-9]{20}$/.test(url.search)
+  if (schreiben && ['/zweiter-faktor', '/api/sitzung'].includes(url.pathname) && anfrage.headers.has('User-Agent')) {
+    headers.set('User-Agent', anfrage.headers.get('User-Agent'))
+  }
   const keks = cookies(anfrage)
-  if (keks) headers.set('Cookie', keks)
+  if (keks && !statisch) headers.set('Cookie', keks)
   try {
     const r = await fetch(dienst + url.pathname + url.search, {
       method, headers, body, redirect: 'manual', cache: 'no-store'
@@ -100,6 +105,10 @@ async function arbeitsbereich(anfrage, url) {
     if (ziel && (!ziel.startsWith('/') || new URL(ziel, dienst).origin !== dienst)) throw new Error()
     const antwort = new Response(r.body, r)
     for (const [name, wert] of Object.entries(privat)) antwort.headers.set(name, wert)
+    const cache = 'private, max-age=31536000, immutable'
+    if (statisch && r.status === 200 && !r.headers.has('Set-Cookie') && r.headers.get('Cache-Control') === cache) {
+      antwort.headers.set('Cache-Control', cache)
+    }
     return antwort
   } catch {
     return new Response('MITTE OS ist gerade nicht erreichbar. Bitte versuche es später erneut.',

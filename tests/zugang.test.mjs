@@ -5,6 +5,23 @@ import worker from '../website/worker.mjs'
 const start = 'https://mitte.de'
 const aufruf = (pfad, optionen) => worker.fetch(new Request(start + pfad, optionen), {}, {})
 
+test('Nur versionierte Programmdateien bleiben im Browser und gehen ohne Sitzung an den Dienst',async t=>{
+  const cache='private, max-age=31536000, immutable'
+  const pfad='/os/speicher.js?v='+'a'.repeat(20)
+  const headers={'Cache-Control':cache}
+  const besuch=weg=>aufruf(weg,{headers:{Cookie:'__Host-mitte-sitzung='+'b'.repeat(64)}})
+  t.mock.method(globalThis,'fetch',async(url,anfrage)=>{
+    if (url.endsWith(pfad)) assert.equal(anfrage.headers.has('Cookie'),false)
+    return new Response('Inhalt',{headers})
+  })
+  assert.equal((await besuch(pfad)).headers.get('Cache-Control'),cache)
+  for (const weg of ['/os/speicher.js','/os/aufgaben','/api/stand','/api/bilder/123456789abced01?v='+'a'.repeat(20)]) {
+    assert.match((await besuch(weg)).headers.get('Cache-Control'),/no-store/)
+  }
+  headers['Set-Cookie']='test=1'
+  assert.match((await besuch(pfad)).headers.get('Cache-Control'),/no-store/)
+})
+
 test('Alte Registrierungsformulare und der letzte Schritt sind gesperrt', async () => {
   for (const weg of ['/registrieren', '/registrieren/', '/registrieren?weiter=/os/', '/registrieren/abschliessen']) {
     assert.equal((await aufruf(weg, {method: 'POST', headers: {Origin: start}})).status, 403)
