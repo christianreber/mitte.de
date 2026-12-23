@@ -1,3 +1,9 @@
+// Nur eine bestätigte Sitzung bekommt den Dashboard-Link. Sprungmarken wie
+// /#frage-bildung sieht nur der Browser, sie sollen auf der Website bleiben.
+if (location.pathname === '/' && !location.hash && !location.search && document.querySelector('header a[href="/os/"]')) {
+  location.replace('/os/')
+}
+
 const bewegungReduziert = matchMedia('(prefers-reduced-motion: reduce)')
 
 // Direkt verlinkte Fragen auch beim Wechsel innerhalb der Seite aufklappen.
