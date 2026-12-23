@@ -37,11 +37,13 @@ python3 -B -m unittest bibliothek.test_bibliothek auswertung.test_aufrufe redakt
 
 Wir verwenden dauerhaft `main` für mitte.de und `staging` für die Prüfung mit MITTE OS. Weitere Zweige gibt es nur für laufende Arbeiten. Benenne sie kurz nach der Änderung und entferne sie nach der Übernahme in `main`.
 
-Die Startseite leitet angemeldete Mitglieder über [seite.js](../website/seite.js) direkt nach `/os/` weiter. Der Server prüft die Sitzung, bevor er den Dashboard-Link einfügt. Links mit Sprungmarke oder Suchparametern bleiben auf der Website. Über [das MITTE-Logo](https://mitte.de/#anfang) kommt man jederzeit dorthin zurück.
+Der [Webdienst](../website/worker.mjs) prüft die Sitzung parallel zum Abruf der Startseite. Bei gültiger Anmeldung wechselt der Browser gleich am Anfang des Seitenkopfs zu `/os/`. Das Laden der Gestaltung und der übrigen Skripte muss er dafür nicht abwarten. Links mit Sprungmarke oder Suchparametern bleiben auf der Website. Über [das MITTE-Logo](https://mitte.de/#anfang) kommt man jederzeit dorthin zurück.
 
 Der geprüfte Stand liegt auf `main`. Die öffentliche Anschrift wird beim Ausliefern des Impressums aus `MITTE_ANSCHRIFT` ergänzt. Hinterlege Straße und Ort in zwei Zeilen bei Cloudflare und beim Webdienst von MITTE OS. Die Anschrift ist auf der Website sichtbar. So bleiben frühere Anschriften bei einem Umzug aus der Versionsgeschichte heraus. Beim Veröffentlichen das Impressum auf beiden Domains prüfen.
 
 Als Quelle für die Veröffentlichung dient ein frisch ausgecheckter, geprüfter Commit. Die [Startdatei des Workers](../website/worker.mjs) verarbeitet die Anfragen, leitet HTTP und www auf `https://mitte.de/` um und aktualisiert die Statistik.
+
+Der Worker beantwortet [Anfragen zum Sicherheitskontakt](https://mitte.de/.well-known/security.txt) direkt. Prüfe vor dem 1. Dezember 2027, ob das Postfach noch betreut wird, und aktualisiere danach das Ablaufdatum gemäß [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116.html#section-2.5.5). Der HTTPS-Schutz gilt jeweils für den aufgerufenen Host. Prüfe vor einer Ausweitung auf alle Subdomains, dass jede davon dauerhaft HTTPS unterstützt.
 
 Cloudflare leitet den Arbeitsbereich, Anfragen an die Schnittstelle und die Kontofunktionen von mitte.de direkt an den Produktivdienst auf Render weiter. Trotz des historischen Namens `mitte-os-staging-4ghk` verwendet dieser den Zweig `main`. Die Testversion auf staging.mitte.de verwendet den Zweig `staging`. Beide haben eigene Sitzungen und nutzen dieselben Konten, Dateien und Projekte. Änderungen an Inhalten sind auf beiden Seiten sichtbar. Für die öffentliche Website bleibt Cloudflare zuständig. `/registrieren` zeigt die Bewerbung per E-Mail. Die Kontoerstellung erfordert eine persönliche Freigabe und den Bestätigungscode unter `/einladung`. Die Tests dafür laufen im OS-Repository, die Weiterleitung prüft `node --test tests/zugang.test.mjs`.
 

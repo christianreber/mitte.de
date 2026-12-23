@@ -116,7 +116,7 @@ async function arbeitsbereich(anfrage, url) {
   }
 }
 
-async function kontomenue(anfrage, datei) {
+async function sitzungPruefen(anfrage) {
   let angemeldet = false
   if (cookies(anfrage).includes('__Host-mitte-sitzung=')) {
     const ziel = new URL('/api/sitzung', anfrage.url)
@@ -125,10 +125,20 @@ async function kontomenue(anfrage, datei) {
       angemeldet = antwort.ok && (await antwort.json()).id > 0
     } catch { /* Auch bei einer Störung bleibt die Website lesbar. */ }
   }
+  return angemeldet
+}
+
+function kontomenue(anfrage, datei, angemeldet) {
   const links = angemeldet
     ? '<form method="post" action="/abmelden"><button class="kontolink" type="submit">Abmelden</button></form><a class="knopf" href="/os/">Dashboard</a>'
     : '<a class="kontolink" href="/anmelden">Anmelden</a><a class="knopf" href="/registrieren">Bewerben</a>'
   const umschreiben = new HTMLRewriter()
+  // Nur der Browser sieht Sprungmarken. Vor den Styles und Skripten der Startseite entscheiden.
+  if (angemeldet && new URL(anfrage.url).pathname === '/') {
+    umschreiben.on('head', {element(e) {
+      e.prepend('<script>if(!location.hash&&!location.search)location.replace("/os/")</script>', {html: true})
+    }})
+  }
   if (['/', '/bibliothek/'].includes(new URL(anfrage.url).pathname)) {
     umschreiben.on('header .aktionen', {element(e) {
       e.setAttribute('class', 'aktionen konto').prepend(links, {html: true})
@@ -141,7 +151,17 @@ async function kontomenue(anfrage, datei) {
   return umschreiben.transform(datei)
 }
 
-export default {
+// Nur die Bilder in E-Mails und öffentlichen Linkvorschauen dürfen andere Seiten einbetten.
+const vorschauBilder = new Set(['/medien/favicon.png', '/medien/mitte-os.png', '/medien/mitte.png', '/bibliothek/begegnung.webp'])
+const sicherheitskontakt = [
+  'Contact: mailto:christian@mitte.de',
+  'Expires: 2027-12-01T00:00:00Z',
+  'Canonical: https://mitte.de/.well-known/security.txt',
+  'Preferred-Languages: de',
+  ''
+].join('\n')
+
+const website = {
   async fetch(anfrage, umgebung, kontext) {
     const url = new URL(anfrage.url)
     if (url.hostname === 'www.mitte.de' || (url.hostname === 'mitte.de' && url.protocol === 'http:')) {
@@ -149,6 +169,12 @@ export default {
       url.host = 'mitte.de'
       url.port = ''
       return Response.redirect(url.href, 308)
+    }
+    if (url.pathname === '/.well-known/security.txt') {
+      if (!['GET', 'HEAD'].includes(anfrage.method)) return new Response(null, {status: 405, headers: {Allow: 'GET, HEAD'}})
+      return new Response(anfrage.method === 'HEAD' ? null : sicherheitskontakt, {
+        headers: {'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600'}
+      })
     }
 
     if (/^\/registrieren(?:\/|\.html|$)/.test(url.pathname)) {
@@ -168,6 +194,7 @@ export default {
     const abruf = anfrage.method === 'GET'
     // Die Prüfsumme der statischen Vorlage gilt nicht für die aktuellen Zahlen.
     const mitKonto = abruf && seiten.has(url.pathname)
+    const sitzung = mitKonto && sitzungPruefen(anfrage)
     const datei = await umgebung.ASSETS.fetch(mitKonto || (csv && abruf) ? new Request(anfrage.url) : anfrage)
     let inhalt = datei
     if (db && abruf && datei.status === 200) {
@@ -192,16 +219,35 @@ export default {
           }
         }}).transform(inhalt)
       }
-      inhalt = await kontomenue(anfrage, inhalt)
+      inhalt = kontomenue(anfrage, inhalt, await sitzung)
     }
     const antwort = new Response(inhalt.body, inhalt)
     if (statistik || mitKonto) {
       antwort.headers.set('Cache-Control', mitKonto ? 'private, no-store' : 'no-store')
       for (const kopf of ['ETag', 'Last-Modified', 'Content-Length']) antwort.headers.delete(kopf)
     }
-    antwort.headers.set('X-Content-Type-Options', 'nosniff')
     antwort.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
-    antwort.headers.set('Content-Security-Policy', "default-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'")
+    const skript = url.pathname === '/' ? "script-src 'self' 'sha256-BGG1u/6QeCwnMxXU3GnThZw4jYPEPvUC4mUNAyWRTR0='; " : ''
+    antwort.headers.set('Content-Security-Policy', skript + "default-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'")
+    return antwort
+  }
+}
+
+export default {
+  async fetch(anfrage, umgebung, kontext) {
+    const url = new URL(anfrage.url)
+    const ergebnis = await website.fetch(anfrage, umgebung, kontext)
+    // Auch die unveränderlichen Weiterleitungen von www erhalten den HTTPS-Schutz.
+    const antwort = new Response(ergebnis.body, ergebnis)
+    const kopf = antwort.headers
+    if (url.protocol === 'https:') kopf.set('Strict-Transport-Security', 'max-age=31536000')
+    kopf.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()')
+    kopf.set('Cross-Origin-Opener-Policy', 'same-origin')
+    kopf.set('Cross-Origin-Resource-Policy', vorschauBilder.has(url.pathname) ? 'cross-origin' : 'same-origin')
+    kopf.set('X-Frame-Options', 'DENY')
+    kopf.set('X-Content-Type-Options', 'nosniff')
+    kopf.delete('X-Render-Origin-Server')
+    kopf.delete('Rndr-Id')
     return antwort
   }
 }

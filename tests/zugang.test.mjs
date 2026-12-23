@@ -70,3 +70,31 @@ test('Anmeldung behält einzelne Cookies und bleibt unter mitte.de', async t => 
   headers.set('Location', '//example.org')
   assert.equal((await aufruf('/os/')).status, 503)
 })
+
+test('Nur eine bestätigte Sitzung bekommt den frühen Einstieg und die passende Skriptfreigabe',async t=>{
+  const {createHash}=await import('node:crypto')
+  let id=0
+  t.mock.method(globalThis,'fetch',async()=>Response.json({id}))
+  const umgebung={ASSETS:{fetch:async()=>new Response('<head><link rel="stylesheet"></head>')}}
+  const vorher=globalThis.HTMLRewriter
+  t.after(()=>{if (vorher) globalThis.HTMLRewriter=vorher; else delete globalThis.HTMLRewriter})
+  globalThis.HTMLRewriter=class {
+    anfang=''
+    on(ort,regel) {
+      if (ort==='head') regel.element({prepend:(text)=>{this.anfang=text}})
+      return this
+    }
+    transform(){return new Response(this.anfang)}
+  }
+  const headers={Cookie:'__Host-mitte-sitzung='+'d'.repeat(64)}
+  const laden=pfad=>worker.fetch(new Request(start+pfad,{headers}),umgebung,{})
+  assert.equal(await (await laden('/')).text(),'')
+  id=7
+  assert.equal(await (await laden('/bibliothek/')).text(),'')
+  const antwort=await laden('/')
+  assert.equal(antwort.headers.get('Cache-Control'),'private, no-store')
+  const skript=(await antwort.text()).match(/^<script>(.*)<\/script>$/)[1]
+  assert.match(skript,/!location.hash&&!location.search/)
+  const hash=createHash('sha256').update(skript).digest('base64')
+  assert.ok(antwort.headers.get('Content-Security-Policy').includes("'sha256-"+hash+"'"))
+})
