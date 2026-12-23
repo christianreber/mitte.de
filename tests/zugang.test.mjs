@@ -22,6 +22,19 @@ test('Nur versionierte Programmdateien bleiben im Browser und gehen ohne Sitzung
   assert.match((await besuch(pfad)).headers.get('Cache-Control'),/no-store/)
 })
 
+test('Die E-Mail-Einstellungen im Datenschutz führen über die Anmeldung zum Konto',async t=>{
+  const pfad='/os/konto/benachrichtigungen'
+  const anmeldung='/anmelden?weiter='+encodeURIComponent(pfad)
+  t.mock.method(globalThis,'fetch',async ziel=>{
+    assert.equal(ziel,'https://mitte-os-staging-4ghk.onrender.com'+pfad)
+    return new Response(null,{status:303,headers:{Location:anmeldung}})
+  })
+  const antwort=await aufruf(pfad)
+  assert.equal(antwort.status,303)
+  assert.equal(antwort.headers.get('Location'),anmeldung)
+  assert.match(antwort.headers.get('Cache-Control'),/no-store/)
+})
+
 test('Alte Registrierungsformulare und der letzte Schritt sind gesperrt', async () => {
   for (const weg of ['/registrieren', '/registrieren/', '/registrieren?weiter=/os/', '/registrieren/abschliessen']) {
     assert.equal((await aufruf(weg, {method: 'POST', headers: {Origin: start}})).status, 403)

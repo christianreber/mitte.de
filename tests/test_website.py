@@ -47,6 +47,10 @@ class WebsiteTest(unittest.TestCase):
                 if url.hostname != "mitte.de":
                     continue
                 with self.subTest(seite=pfad, verweis=verweis):
+                    # Diese Kontoseite liefert MITTE OS. Die Weiterleitung prüft zugang.test.mjs.
+                    if url.path == "/os/konto/benachrichtigungen":
+                        self.assertFalse(url.fragment or url.query)
+                        continue
                     ziel = (WEBSITE / unquote(url.path).lstrip("/")).resolve()
                     self.assertTrue(ziel.is_relative_to(WEBSITE))
                     if ziel.is_dir():
