@@ -45,6 +45,8 @@ Als Quelle für die Veröffentlichung dient ein frisch ausgecheckter, geprüfter
 
 Der Worker beantwortet [Anfragen zum Sicherheitskontakt](https://mitte.de/.well-known/security.txt) direkt. Prüfe vor dem 1. Dezember 2027, ob das Postfach noch betreut wird, und aktualisiere danach das Ablaufdatum gemäß [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116.html#section-2.5.5). Der HTTPS-Schutz gilt jeweils für den aufgerufenen Host. Prüfe vor einer Ausweitung auf alle Subdomains, dass jede davon dauerhaft HTTPS unterstützt.
 
+KI-Apps erreichen MITTE OS über `https://mitte.de/mcp`. Die Website leitet die Anfragen zur Erkennung des Dienstes unter `/.well-known/` und zur Autorisierung unter `/oauth/` nur für die vorgesehenen Pfade weiter. Die Freigabe erfolgt im Browser. Anfragen mit dem Zugang einer KI-App erhalten keine Sitzungscookies. Die [Anleitung für KI-Apps](https://github.com/christianreber/mitte-os/tree/main/apps/mcp) beschreibt die Rechte und den Widerruf.
+
 Cloudflare leitet den Arbeitsbereich, Anfragen an die Schnittstelle und die Kontofunktionen von mitte.de direkt an den Produktivdienst auf Render weiter. Trotz des historischen Namens `mitte-os-staging-4ghk` verwendet dieser den Zweig `main`. Die Testversion auf staging.mitte.de verwendet den Zweig `staging`. Beide haben eigene Sitzungen und nutzen dieselben Konten, Dateien und Projekte. Änderungen an Inhalten sind auf beiden Seiten sichtbar. Für die öffentliche Website bleibt Cloudflare zuständig. `/registrieren` zeigt die Bewerbung per E-Mail. Die Kontoerstellung erfordert eine persönliche Freigabe und den Bestätigungscode unter `/einladung`. Die Tests dafür laufen im OS-Repository, die Weiterleitung prüft `node --test tests/zugang.test.mjs`.
 
 | Einstellung | Wert |

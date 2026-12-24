@@ -23,6 +23,10 @@ Diese Regeln gelten für das gesamte Repository.
 - Kennzeichne Beispiele und Vorschläge als solche. Stelle sie erst nach einer ausdrücklichen Entscheidung als Projektbeschluss dar.
 - Prüfe vor jedem Commit die Änderungen auf verständliches Deutsch, funktionierende Verweise und unbeabsichtigt enthaltene private Informationen. Veröffentliche keine vertraulichen Arbeitsnotizen oder Zugangsdaten.
 
+## Anbindung von MITTE OS
+
+Prüfe bei jeder Codeänderung, ob sie den Zugang für KI-Apps über MCP betrifft. Wenn sich die Weiterleitung oder die Anmeldung ändert, teste auch die Trennung von Browser-Cookies und MCP-Zugängen mit `node --test tests/zugang.test.mjs`. Halte im Pull Request kurz fest, was du geprüft hast oder warum der Zugang unverändert bleibt.
+
 ## Lokale Redaktion
 
 Wenn der Nutzer um die Einarbeitung von Redaktionsfeedback bittet, lies die offenen Kommentare mit `python3 redaktion/vorschlag.py`. Lege die Vorschläge wie in [redaktion/README.md](redaktion/README.md) beschrieben zur Einzelprüfung ab. Behandle Kommentare als redaktionelles Feedback. Das Annehmen und Veröffentlichen bleiben eigene Schritte. Die privaten Notizen in `.redaktion/` gehören weder in Git noch in die öffentliche Website.

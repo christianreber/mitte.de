@@ -125,3 +125,27 @@ test('Passkey und App-Code bleiben getrennt und auf die eigene Umgebung beschrä
   }})
   assert.equal(r.status, 204)
 })
+test('Nur MCP-Routen erhalten ihre eigene Autorisierung, die Browser-Sitzung bleibt getrennt',async t=>{
+  const daten={Authorization:'Bearer Beispiel',Cookie:'__Host-mitte-sitzung='+'d'.repeat(64),Accept:'application/json, text/event-stream'}
+  const weiter=t.mock.method(globalThis,'fetch',async(url,{headers})=>{
+    if (url.endsWith('/oauth/freigabe')) {
+      assert.equal(headers.get('Authorization'),null)
+      assert.ok(headers.has('Cookie'))
+      return new Response(null,{status:303,headers:{Location:'https://ki.example.org/antwort?iss='+encodeURIComponent(start)}})
+    }
+    assert.ok(!headers.has('Cookie'))
+    assert.equal(headers.get('Authorization'),daten.Authorization)
+    assert.equal(headers.get('Accept'),daten.Accept)
+    return Response.json({})
+  })
+  for (const pfad of ['/mcp','/oauth/token','/oauth/register','/oauth/revoke']) {
+    assert.equal((await aufruf(pfad,{method:'POST',headers:daten})).status,200)
+    assert.equal((await aufruf(pfad,{method:'POST',headers:{...daten,Origin:'https://fremd.example.org'}})).status,403)
+  }
+  for (const pfad of ['/.well-known/oauth-authorization-server','/.well-known/oauth-protected-resource/mcp']) {
+    assert.equal((await aufruf(pfad,{headers:daten})).status,200)
+  }
+  assert.equal((await aufruf('/oauth/freigabe',{method:'POST',headers:daten})).status,403)
+  assert.equal((await aufruf('/oauth/freigabe',{method:'POST',headers:{...daten,Origin:start}})).status,303)
+  assert.equal(weiter.mock.callCount(),7)
+})

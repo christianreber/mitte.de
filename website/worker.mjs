@@ -69,7 +69,16 @@ function anzeigen(datei, {tage, stand}) {
 
 // Der historische Render-Name gehört zum Produktivdienst auf main.
 const dienst = 'https://mitte-os-staging-4ghk.onrender.com'
-const kontowege = new Set(['/anmelden', '/zweiter-faktor', '/abmelden', '/verwaltung',
+// Der MCP und die OAuth-Schnittstellen nutzen eigene Zugangsbelege, nie Browser-Cookies.
+const mcpWege = new Set(['/mcp', '/oauth/register', '/oauth/token', '/oauth/revoke',
+  '/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp', '/.well-known/oauth-authorization-server'])
+function ruecksprung(url, method, ort) {
+  if (method !== 'POST' || url.pathname !== '/oauth/freigabe') return false
+  const ziel = new URL(ort)
+  return ziel.searchParams.get('iss') === url.origin && !ziel.username && !ziel.password &&
+    (ziel.protocol === 'https:' || (ziel.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(ziel.hostname)))
+}
+const kontowege = new Set(['/oauth/authorize', '/oauth/freigabe', '/oauth/trennen', '/anmelden', '/zweiter-faktor', '/abmelden', '/verwaltung',
   '/passwort', '/passwort/abschliessen', '/einladung', '/einladung/abschliessen', '/konto.css', '/konto.js'])
 const privat = {'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow'}
 
@@ -81,12 +90,14 @@ function cookies(anfrage) {
 async function arbeitsbereich(anfrage, url) {
   const {method, body} = anfrage
   const schreiben = method === 'POST' || method === 'PUT'
-  if (url.origin !== 'https://mitte.de' || (schreiben && anfrage.headers.get('Origin') !== url.origin) ||
+  const mcp = mcpWege.has(url.pathname)
+  const herkunft = anfrage.headers.get('Origin')
+  if (url.origin !== 'https://mitte.de' || (mcp ? herkunft !== null && herkunft !== url.origin : schreiben && herkunft !== url.origin) ||
       (!schreiben && method !== 'GET' && method !== 'HEAD')) {
     return new Response('Zugriff verweigert.', {status: 403, headers: privat})
   }
   const headers = new Headers()
-  for (const name of ['Content-Type', 'Range', 'X-Mitte-Profil']) {
+  for (const name of mcp ? ['Accept','Content-Type','Authorization','MCP-Protocol-Version','Mcp-Method','Mcp-Name'] : ['Content-Type', 'Range', 'X-Mitte-Profil']) {
     if (anfrage.headers.has(name)) headers.set(name, anfrage.headers.get(name))
   }
   if (schreiben) headers.set('Origin', dienst)
@@ -96,13 +107,13 @@ async function arbeitsbereich(anfrage, url) {
     headers.set('User-Agent', anfrage.headers.get('User-Agent'))
   }
   const keks = cookies(anfrage)
-  if (keks && !statisch) headers.set('Cookie', keks)
+  if (keks && !statisch && !mcp) headers.set('Cookie', keks)
   try {
     const r = await fetch(dienst + url.pathname + url.search, {
       method, headers, body, redirect: 'manual', cache: 'no-store'
     })
     const ziel = r.headers.get('Location')
-    if (ziel && (!ziel.startsWith('/') || new URL(ziel, dienst).origin !== dienst)) throw new Error()
+    if (ziel && !ruecksprung(url, method, ziel) && (!ziel.startsWith('/') || new URL(ziel, dienst).origin !== dienst)) throw new Error()
     const antwort = new Response(r.body, r)
     for (const [name, wert] of Object.entries(privat)) antwort.headers.set(name, wert)
     const cache = 'private, max-age=31536000, immutable'
@@ -184,7 +195,7 @@ const website = {
       }
       if (url.pathname !== '/registrieren') return Response.redirect(url.origin + '/registrieren', 302)
     }
-    if (kontowege.has(url.pathname) || /^\/(?:os|api)(?:\/|$)/.test(url.pathname)) {
+    if (mcpWege.has(url.pathname) || kontowege.has(url.pathname) || /^\/(?:os|api)(?:\/|$)/.test(url.pathname)) {
       return arbeitsbereich(anfrage, url)
     }
     const db = umgebung.AUFRUFE
