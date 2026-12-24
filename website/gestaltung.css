@@ -99,7 +99,7 @@ header .konto form { margin: 0 }
 .bewerbung h1 { font-size: clamp(36px,8.5vw,62px); line-height: 1.04; margin-bottom: .45em }
 .bewerbung p { font-size: clamp(17px,2vw,20px) }
 .bewerbung h2 { font-size: clamp(22px,4vw,27px); letter-spacing: -.04em; margin: 1.45em 0 .4em }
-.bewerbung .knopf { margin-top: 20px; font-size: 17px }
+.bewerbung .knopf { margin-block: 20px; font-size: 17px }
 .bewerbung .hinweis { font-size: 16px }
 .bewerbung footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--linie); display: flex; gap: 24px; font-size: 14px }
 
