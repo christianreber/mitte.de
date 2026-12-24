@@ -75,7 +75,7 @@ const privat = {'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, 
 
 function cookies(anfrage) {
   return (anfrage.headers.get('Cookie') || '').split(/;\s*/)
-    .filter(k => /^__Host-mitte-(sitzung|anmeldung|bestaetigung)=[a-f0-9]{64}$/.test(k)).join('; ')
+    .filter(k => /^__Host-mitte-(sitzung|anmeldung|passkey|bestaetigung)=[a-f0-9]{64}$/.test(k)).join('; ')
 }
 
 async function arbeitsbereich(anfrage, url) {

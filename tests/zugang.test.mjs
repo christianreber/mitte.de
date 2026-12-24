@@ -111,3 +111,17 @@ test('Nur eine bestätigte Sitzung bekommt den frühen Einstieg und die passende
   const hash=createHash('sha256').update(skript).digest('base64')
   assert.ok(antwort.headers.get('Content-Security-Policy').includes("'sha256-"+hash+"'"))
 })
+
+test('Passkey und App-Code bleiben getrennt und auf die eigene Umgebung beschränkt', async t => {
+  const anmeldung = '__Host-mitte-anmeldung=' + 'a'.repeat(64)
+  const passkey = '__Host-mitte-passkey=' + 'b'.repeat(64)
+  const fremd = '__Host-mitte-test-passkey=' + 'c'.repeat(64)
+  t.mock.method(globalThis, 'fetch', async (ziel, optionen) => {
+    assert.equal(optionen.headers.get('Cookie'), anmeldung + '; ' + passkey)
+    return new Response(null, {status: 204})
+  })
+  const r = await aufruf('/zweiter-faktor', {method: 'POST', headers: {
+    Cookie: [anmeldung, passkey, fremd].join('; '), Origin: start
+  }})
+  assert.equal(r.status, 204)
+})
