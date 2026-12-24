@@ -84,11 +84,12 @@ class WebsiteTest(unittest.TestCase):
                     abschnitt = hauptteil.split('id="mitte-os"', 1)[1].split("</section>", 1)[0]
                     self.assertIn(f'href="{software}"', abschnitt)
 
-    def test_bewerbung_nur_per_mail(self):
+    def test_bewerbung_ohne_registrierung(self):
         start = (WEBSITE / "index.html").read_text()
         self.assertGreaterEqual(start.count('href="/registrieren"'), 2)
         self.assertNotIn('data-beitrag="mitarbeit"', start)
         bewerbung = (WEBSITE / "registrieren.html").read_text()
+        self.assertIn('href="/api/bewerben"', bewerbung)
         self.assertIn('href="mailto:christian@mitte.de?subject=Bewerbung', bewerbung)
         self.assertNotIn("issues/new", bewerbung)
 
