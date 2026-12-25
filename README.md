@@ -100,3 +100,7 @@ Wir testen [MITTE OS](https://github.com/christianreber/mitte-os) gerade intern.
 ## An der Website mitarbeiten
 
 Die [technische Anleitung](dokumentation/README.md) erklärt die lokale Vorschau, die Redaktion, die automatischen Tests und den Betrieb von mitte.de.
+
+## Lizenz
+
+Das Kernteam entscheidet unter MIT-03 über die Lizenz. Bis dahin ist keine allgemeine Lizenz für die eigenen Inhalte oder den Code festgelegt. Bei fremden Bildern, Schriften und Quellen gelten die jeweiligen Nutzungsbedingungen.

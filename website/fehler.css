@@ -1,0 +1,9 @@
+@font-face { font-family:Geist; src:url("/medien/geist.woff2") format("woff2"); font-display:swap }
+body { margin:0; color:#1b1b1b; background:#faf8f2; font:1.1rem/1.55 Geist,system-ui,sans-serif }
+main { width:min(38rem,88%); margin:clamp(2rem,14vh,10rem) auto }
+.marke { display:inline-flex; gap:.6rem; align-items:center; font-size:1.6rem; font-weight:650; letter-spacing:-.05em; text-decoration:none; color:inherit; margin-bottom:12vh }
+img { width:2.6rem }
+h1 { margin:.4rem 0 1rem; font-size:clamp(2.4rem,7vw,4.2rem); line-height:1.05; letter-spacing:-.055em }
+p { color:#595750; margin:0 }
+nav { margin-top:2rem; display:flex; flex-wrap:wrap; gap:.75rem 1.6rem }
+a { color:#17654d; text-underline-offset:.2em }
