@@ -77,7 +77,7 @@ export async function updatesLaden(kontext, speicher = globalThis.caches?.defaul
   const schluessel = 'https://mitte.de/updates/stand.json'
   async function erneuern() {
     const antwort = await fetch(dienst + '/updates/stand.json', {
-      redirect: 'error', signal: AbortSignal.timeout(1800), headers: {Accept: 'application/json'}
+      redirect: 'manual', signal: AbortSignal.timeout(1800), headers: {Accept: 'application/json'}
     })
     if (!antwort.ok || !antwort.headers.get('Content-Type')?.startsWith('application/json')) {
       throw new Error('Keine öffentliche Versionsliste')
