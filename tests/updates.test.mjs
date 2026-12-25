@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { updatesLaden } from '../website/worker.mjs'
+import worker, { updatesLaden } from '../website/worker.mjs'
 import { versionenHtml } from '../website/updates/ausgabe.mjs'
 
 const eintrag={text:'Für <alle> & "immer"',konto:'beispiel',quellen:['pull/10'],symbol:'team'}
@@ -15,6 +15,44 @@ test('Nur Text und definierte GitHub-Verweise werden übernommen',()=>{
   assert.throws(()=>versionenHtml({...daten,versionen:[]}))
   assert.throws(()=>versionenHtml({...daten,versionen:[{...version,vorschau:true}]}))
   assert.throws(()=>versionenHtml({...daten,versionen:[{...version,eintraege:[{...eintrag,quellen:['/os/konto']}]}]}))
+})
+
+test('Weitere Mitwirkende erhalten automatisch eine eigene Bildadresse mit Initialen als Ersatz',()=>{
+  const seite=versionenHtml({...daten,bilder:{beispiel:'https://example.org/fremd'}})
+  assert.match(seite,/KB<img src="\/updates\/mitwirkende\/beispiel.webp"[^>]+alt="">/)
+  assert.doesNotMatch(seite,/example.org|\/api\/bilder/)
+  for (const konto of ['../name','x?y','a'.repeat(40),'a"b',null]) {
+    assert.throws(()=>versionenHtml({namen:{[konto]:'Kim'},versionen:[{...version,eintraege:[{...eintrag,konto}]}]}))
+  }
+})
+
+test('Der Abruf der Porträts bleibt ohne Sitzung und lässt nur die Bildvorschau durch',async t=>{
+  const pfad='/updates/mitwirkende/beispiel.webp'
+  const abruf=(weg=pfad,method='GET')=>worker.fetch(new Request('https://mitte.de'+weg,{method,
+    headers:{Cookie:'__Host-mitte-sitzung='+'a'.repeat(64),Authorization:'Test'}}),{},{})
+  const quelle=t.mock.method(globalThis,'fetch',async(ziel,anfrage)=>{
+    assert.equal(ziel,'https://mitte-os-staging-4ghk.onrender.com'+pfad)
+    assert.equal(anfrage.headers,undefined)
+    assert.equal(anfrage.redirect,'manual')
+    return new Response(anfrage.method==='HEAD'?null:'Bild',{headers:{'Content-Type':'image/webp'}})
+  })
+  assert.equal((await abruf(pfad,'POST')).status,405)
+  assert.equal((await abruf(pfad+'/anders')).status,404)
+  assert.equal(quelle.mock.callCount(),0)
+  const bild=await abruf(pfad+'?profil=123')
+  assert.equal(await bild.text(),'Bild')
+  assert.equal(bild.headers.get('Cache-Control'),'public, max-age=300')
+  assert.equal((await abruf(pfad,'HEAD')).status,200)
+  for (const antwort of [new Response('Anmeldung'),Response.redirect('https://example.org'),
+    new Response('Privat',{headers:{'Content-Type':'image/webp','Set-Cookie':'Test'}}),
+    new Response(null,{status:404}),null]) {
+    quelle.mock.mockImplementation(async()=>{if (!antwort) throw new Error('Offline'); return antwort})
+    const r=await abruf()
+    assert.equal(r.status,antwort?.status===404?404:503)
+    assert.equal(r.headers.get('Cache-Control'),'no-store')
+    assert.equal(r.headers.has('Set-Cookie'),false)
+    assert.equal(await r.text(),'')
+  }
 })
 
 test('Der öffentliche Abruf hat keine Kontodaten und eine Störung erhält die letzte gültige Fassung',async t=>{
@@ -49,5 +87,9 @@ test('Die Reservefassung enthält die freigegebenen Versionen ohne interne Links
   const seite=readFileSync(new URL('../website/updates/index.html',import.meta.url),'utf8')
   assert.match(seite,/id="v0-3"[\s\S]*In Entwicklung[\s\S]*id="v0-2"[\s\S]*Aktuelle Version[\s\S]*id="v0-1"/)
   assert.doesNotMatch(seite,/<iframe|\/api\/bilder|\/os\/konto|Zugriff verwalten|\/os\/verbindungen/)
-  assert.equal(seite.match(/class="person" href=/g).length,30)
+  const personen=[...seite.matchAll(/class="person" href="https:\/\/github.com\/([^"]+)"([^]*?)<\/a>/g)]
+  assert.equal(personen.length,30)
+  for (const [,konto,inhalt] of personen) {
+    assert.ok(inhalt.includes('<img src="/updates/mitwirkende/'+konto.toLowerCase()+'.webp"'))
+  }
 })

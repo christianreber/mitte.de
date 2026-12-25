@@ -72,6 +72,21 @@ function anzeigen(datei, {tage, stand}) {
 // Der historische Render-Name gehört zum Produktivdienst auf main.
 const dienst = 'https://mitte-os-staging-4ghk.onrender.com'
 
+// Der öffentliche Bildabruf überträgt weder die Sitzung noch andere Anfrageheader.
+async function beitragsbild(pfad, method) {
+  const headers = {'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff'}
+  if (!['GET', 'HEAD'].includes(method)) return new Response(null, {status: 405, headers: {...headers, Allow: 'GET, HEAD'}})
+  if (!/^\/updates\/mitwirkende\/[a-z0-9-]{1,39}\.webp$/.test(pfad)) return new Response(null, {status: 404, headers})
+  try {
+    const bild = await fetch(dienst + pfad, {method, redirect: 'manual', signal: AbortSignal.timeout(4000)})
+    if (bild.status === 404) return new Response(null, {status: 404, headers})
+    if (bild.status === 200 && bild.headers.get('Content-Type') === 'image/webp' && !bild.headers.has('Set-Cookie')) {
+      return new Response(bild.body, {headers: {...headers, 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=300'}})
+    }
+  } catch { /* Bei einer Störung bleiben die Initialen sichtbar. */ }
+  return new Response(null, {status: 503, headers})
+}
+
 // Ausschließlich den öffentlichen Changelog zwischenspeichern, nie die Seite mit Kontomenü.
 export async function updatesLaden(kontext, speicher = globalThis.caches?.default) {
   const schluessel = 'https://mitte.de/updates/stand.json'
@@ -224,6 +239,7 @@ const website = {
       })
     }
 
+    if (url.pathname.startsWith('/updates/mitwirkende/')) return beitragsbild(url.pathname, anfrage.method)
     if (/^\/registrieren(?:\/|\.html|$)/.test(url.pathname)) {
       if (!['GET', 'HEAD'].includes(anfrage.method) || url.pathname.startsWith('/registrieren/abschliessen')) {
         return new Response('Die freie Registrierung ist geschlossen. Bewerbungen an christian@mitte.de',

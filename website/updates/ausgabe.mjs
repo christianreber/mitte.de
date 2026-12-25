@@ -39,11 +39,13 @@ function verweis(pfad) {
 
 function punkt(e,namen) {
   const name=namen[e.konto]
-  if (!e.text || !name || !/^[a-zA-Z0-9-]+$/.test(e.konto)) throw new Error('Eintrag unvollständig')
+  if (!e.text || typeof name!=='string' || !name.trim() || !Object.hasOwn(namen,e.konto) ||
+      typeof e.konto!=='string' || !/^[a-zA-Z0-9-]{1,39}$/.test(e.konto)) throw new Error('Eintrag unvollständig')
   const kuerzel=name.split(' ').map(w=>w[0]).slice(0,2).join('')
+  const foto='/updates/mitwirkende/'+e.konto.toLowerCase()+'.webp'
   return `<li><span class="inhalt">${text(e.text)}</span>
     <a class="person" href="https://github.com/${encodeURIComponent(e.konto)}" target="_blank" rel="noopener noreferrer">
-      <span aria-hidden="true">${text(kuerzel)}</span>${text(name)}</a>
+      <span aria-hidden="true">${text(kuerzel)}<img src="${foto}" width="29" height="29" loading="lazy" alt=""></span>${text(name)}</a>
     <span class="quellen">${e.quellen.map(verweis).join('')}</span>
     </li>`
 }

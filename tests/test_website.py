@@ -47,7 +47,11 @@ class WebsiteTest(unittest.TestCase):
                 if url.hostname != "mitte.de":
                     continue
                 with self.subTest(seite=pfad, verweis=verweis):
-                    # Diese Kontoseite liefert MITTE OS. Die Weiterleitung prüft zugang.test.mjs.
+                    # Dynamische Bilder und Kontoseiten liefert MITTE OS.
+                    if url.path.startswith("/updates/mitwirkende/"):
+                        self.assertRegex(url.path, r"^/updates/mitwirkende/[a-z0-9-]{1,39}\.webp$")
+                        self.assertFalse(url.fragment or url.query)
+                        continue
                     if url.path == "/os/konto/benachrichtigungen":
                         self.assertFalse(url.fragment or url.query)
                         continue
