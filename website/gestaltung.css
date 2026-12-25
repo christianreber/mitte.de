@@ -397,3 +397,22 @@ details p { font-size: clamp(17px,1.22vw,21px) }
   * { transition: none !important }
 }
 @media (prefers-reduced-motion: no-preference) { .zeilen > div:not(.mitte) { transition: transform 1.5s cubic-bezier(.15,.7,.25,1) } }
+
+/* Der fünfte Link hat auch bei angemeldeten Besuchern Platz. */
+@media (min-width:761px) and (max-width:1280px) {
+  header nav {position:static;transform:none;gap:clamp(12px,1.9vw,24px)}
+}
+@media (min-width:761px) and (max-width:1000px) {
+  header .leiste {width:calc(100% - 36px)}
+  header .marke {font-size:21px;gap:6px}
+  header nav,header .konto,header .konto .knopf {font-size:14px}
+  header .konto .knopf {padding:10px 12px}
+  header .konto {gap:10px}
+}
+@media (min-width:761px) and (max-width:830px) {
+  header nav {gap:11px;font-size:13px}
+}
+@media (max-width:760px) {
+  header nav a[aria-current] {color:#b5321e}
+  header nav.offen {max-height:calc(100dvh - var(--kopf));overflow-y:auto}
+}

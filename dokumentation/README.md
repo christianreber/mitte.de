@@ -67,3 +67,11 @@ Cloudflare leitet den Arbeitsbereich, Anfragen an die Schnittstelle und die Kont
 ## Späterer App-Download
 
 Sobald eine geprüfte Version der App verfügbar ist, soll die Website eine geteilte Schaltfläche erhalten. Auf einem Mac führt der Hauptteil mit dem Plattformlogo und „Für macOS laden“ zur passenden Version. Der Pfeil daneben öffnet die Auswahl aller verfügbaren Plattformen. Bei unbekanntem System öffnet „App herunterladen“ zuerst diese Auswahl. Die Auswahl soll auch mit der Tastatur funktionieren. Ohne freigegebene Version bleibt der Download ausgeblendet.
+
+## Öffentliche Updates
+
+[Updates](https://mitte.de/updates/) übernimmt Texte, Reihenfolge, Versionsstatus, Filmkennungen, Mitwirkende und GitHub-Verweise aus [MITTE OS](https://github.com/christianreber/mitte-os/blob/main/apps/web/neuerungen.js). Pflege die Einträge dort. Nur ausdrücklich freigegebene Versionen erscheinen öffentlich. Ein Ausblick bleibt als „In Entwicklung“ erkennbar. Für das erste Video einer neuen Version kann die Website ein eigenes Titelbild ergänzen.
+
+Der Worker lädt den öffentlichen Stand beim OS unter `/updates/stand.json` ohne Sitzungsdaten. Er speichert die geprüften Versionsdaten bis zu einem Tag und erneuert sie bei Aufrufen nach fünf Minuten im Hintergrund. Das Kontomenü entsteht für jeden Besuch separat. Die [Ausgabe](../website/updates/ausgabe.mjs) wird auch auf Staging verwendet.
+
+Bei einer Störung ohne gespeicherten Stand zeigt die Website die [statische Reservefassung](../website/updates/index.html). Um sie bei einer Website-Veröffentlichung zu erneuern, lege das geprüfte Repository `mitte-os` neben `mitte` ab und führe nach dem Aufbau der Bibliothek `node updates/erstellen.mjs` aus. Die normalen Änderungen im Changelog brauchen keine zweite Veröffentlichung der Website. Beim Zurückziehen öffentlicher Inhalte auch die Reservefassung und den Zwischenspeicher aktualisieren.

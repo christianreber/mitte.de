@@ -13,7 +13,7 @@ from string import Template
 HIER = Path(__file__).resolve().parent
 ZIEL = HIER.parent / "website" / "statistik"
 PFADE = {"/": "startseite", "/bibliothek/": "bibliothek", "/impressum/": "impressum",
-         "/datenschutz/": "datenschutz", "/statistik/": "statistik"}
+         "/updates/": "updates", "/datenschutz/": "datenschutz", "/statistik/": "statistik"}
 MONATE = ("Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez.")
 TAGE = 7
 

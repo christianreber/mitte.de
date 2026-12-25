@@ -1,6 +1,8 @@
+import { versionenHtml } from './updates/ausgabe.mjs'
+
 // Wir zählen nur erfolgreich ausgelieferte Seiten, keine einzelnen Personen.
 const seiten = new Map([
-  ['/', 'startseite'], ['/bibliothek/', 'bibliothek'],
+  ['/', 'startseite'], ['/bibliothek/', 'bibliothek'], ['/updates/', 'weitere'],
   ['/datenschutz/', 'weitere'], ['/impressum/', 'weitere'], ['/statistik/', 'weitere']
 ])
 const monatsnamen = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.']
@@ -63,12 +65,46 @@ function anzeigen(datei, {tage, stand}) {
     .on('.ueberblick p time', {element(e) { e.setAttribute('datetime', stand).setInnerContent(uhrzeit) }})
     .on('.verlauf', {element(e) { e.setInnerContent(balken.join(''), {html: true}) }})
     .on('tbody', {element(e) { e.setInnerContent(zeilen.join(''), {html: true}) }})
-    .on('.anmerkung', {element(e) { e.setInnerContent(hinweis + '„Weitere“ umfasst Impressum, Datenschutz und Statistik.') }})
+    .on('.anmerkung', {element(e) { e.setInnerContent(hinweis + '„Weitere“ umfasst Updates, Impressum, Datenschutz und Statistik.') }})
     .transform(datei)
 }
 
 // Der historische Render-Name gehört zum Produktivdienst auf main.
 const dienst = 'https://mitte-os-staging-4ghk.onrender.com'
+
+// Ausschließlich den öffentlichen Changelog zwischenspeichern, nie die Seite mit Kontomenü.
+export async function updatesLaden(kontext, speicher = globalThis.caches?.default) {
+  const schluessel = 'https://mitte.de/updates/stand.json'
+  async function erneuern() {
+    const antwort = await fetch(dienst + '/updates/stand.json', {
+      redirect: 'error', signal: AbortSignal.timeout(1800), headers: {Accept: 'application/json'}
+    })
+    if (!antwort.ok || !antwort.headers.get('Content-Type')?.startsWith('application/json')) {
+      throw new Error('Keine öffentliche Versionsliste')
+    }
+    const daten = await antwort.json()
+    const html = versionenHtml(daten)
+    if (speicher) {
+      const kopie = Response.json(daten, {headers: {
+        'Cache-Control': 'public, max-age=86400', 'X-Stand': String(Date.now())
+      }})
+      kontext.waitUntil(speicher.put(schluessel, kopie).catch(() => {}))
+    }
+    return html
+  }
+  try {
+    const kopie = await speicher?.match(schluessel)
+    if (!kopie) return await erneuern()
+    const html = versionenHtml(await kopie.json())
+    if (Date.now() - Number(kopie.headers.get('X-Stand')) > 300000) {
+      kontext.waitUntil(erneuern().catch(() => {}))
+    }
+    return html
+  } catch {
+    // Bei einer Störung bleibt die mitgelieferte Version sichtbar.
+    return null
+  }
+}
 // Der MCP und die OAuth-Schnittstellen nutzen eigene Zugangsbelege, nie Browser-Cookies.
 const mcpWege = new Set(['/mcp', '/oauth/register', '/oauth/token', '/oauth/revoke',
   '/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp', '/.well-known/oauth-authorization-server'])
@@ -150,7 +186,7 @@ function kontomenue(anfrage, datei, angemeldet) {
       e.prepend('<script>if(!location.hash&&!location.search)location.replace("/os/")</script>', {html: true})
     }})
   }
-  if (['/', '/bibliothek/'].includes(new URL(anfrage.url).pathname)) {
+  if (['/', '/bibliothek/', '/updates/'].includes(new URL(anfrage.url).pathname)) {
     umschreiben.on('header .aktionen', {element(e) {
       e.setAttribute('class', 'aktionen konto').prepend(links, {html: true})
     }}).on('header .aktionen > a', {element(e) { e.remove() }})
@@ -206,6 +242,7 @@ const website = {
     // Die Prüfsumme der statischen Vorlage gilt nicht für die aktuellen Zahlen.
     const mitKonto = abruf && seiten.has(url.pathname)
     const sitzung = mitKonto && sitzungPruefen(anfrage)
+    const updates = abruf && url.pathname === '/updates/' && updatesLaden(kontext)
     const datei = await umgebung.ASSETS.fetch(mitKonto || (csv && abruf) ? new Request(anfrage.url) : anfrage)
     let inhalt = datei
     if (db && abruf && datei.status === 200) {
@@ -223,6 +260,12 @@ const website = {
       }
     }
     if (mitKonto && inhalt.status === 200) {
+      if (updates) {
+        const liste = await updates
+        if (liste) inhalt = new HTMLRewriter().on('#versionen', {element(e) {
+          e.setInnerContent(liste, {html: true})
+        }}).transform(inhalt)
+      }
       if (url.pathname === '/impressum/' && umgebung.MITTE_ANSCHRIFT) {
         inhalt = new HTMLRewriter().on('[data-anschrift]', {element(e) {
           for (const zeile of umgebung.MITTE_ANSCHRIFT.split('\n')) {
