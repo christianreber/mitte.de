@@ -149,3 +149,31 @@ test('Nur MCP-Routen erhalten ihre eigene Autorisierung, die Browser-Sitzung ble
   assert.equal((await aufruf('/oauth/freigabe',{method:'POST',headers:{...daten,Origin:start}})).status,303)
   assert.equal(weiter.mock.callCount(),7)
 })
+
+test('Fehlerseite hilft beim Weitergehen und bleibt privat',async t=>{
+  const ASSETS={fetch:()=>new Response(null,{status:404})}
+  t.mock.method(globalThis,'fetch',async()=>Response.json({id:1}))
+  for (const mitKonto of [false,true]) {
+    const r=await worker.fetch(new Request(start+'/fehlt', {headers:{Accept:'text/html',
+      Cookie:mitKonto?'__Host-mitte-sitzung='+'a'.repeat(64):''}}),{ASSETS},{})
+    assert.equal(r.status,404)
+    assert.match(r.headers.get('Cache-Control'),/no-store/)
+    const seite=await r.text()
+    assert.equal(seite.includes('Zum Dashboard'),mitKonto)
+    assert.match(seite,/Zur Bibliothek/)
+  }
+})
+
+test('Nur die Weiterleitung setzt die Herkunft. Der Uploadbeleg gilt nur für die Bewerbung',async t=>{
+  t.mock.method(globalThis,'fetch',async (ziel,{headers})=>{
+    assert.equal(headers.get('X-Mitte-Herkunft'),'intern')
+    assert.equal(headers.get('X-Mitte-Besucher'),'192.0.2.1')
+    assert.equal(headers.get('X-Mitte-Bewerbung'),ziel.endsWith('/einreichen')?'beleg':null)
+    return new Response('OK')
+  })
+  for (const pfad of ['/api/bewerben/einreichen','/mcp','/gesundheit']) {
+    const r=await worker.fetch(new Request(start+pfad,{headers:{'X-Mitte-Herkunft':'fremd',
+      'X-Mitte-Besucher':'fremd','CF-Connecting-IP':'192.0.2.1','X-Mitte-Bewerbung':'beleg'}}),{MITTE_WEITERLEITUNG:'intern'},{})
+    assert.equal(r.status,200)
+  }
+})

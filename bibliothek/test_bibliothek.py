@@ -28,6 +28,10 @@ class Bibliothekstest(unittest.TestCase):
                 erstellen.erstellen()
             html = (ziel / "bibliothek/index.html").read_text(encoding="utf-8")
             self.assertEqual(html.count("<article "), len(quellen))
+            self.assertIn('srcset="/bibliothek/bilder/klein/', html)
+            for pfad, breite in re.findall(r'(/bibliothek/bilder/klein/[^ ]+?) (\d+)w', html):
+                self.assertIn(f".{breite}.webp", pfad)
+                self.assertTrue((ziel / pfad.lstrip("/")).is_file())
             self.assertEqual(html.count('<img src="/bibliothek/bilder/'), len(quellen))
             self.assertNotIn('type="search"', html)
             self.assertNotIn('<select', html)

@@ -10,6 +10,7 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 
 HIER = Path(__file__).resolve().parent
 WEBSITE = HIER.parent / "website"
+BREITEN = json.loads((HIER / "breiten.json").read_text(encoding="utf-8"))
 THEMEN = {
     "arbeit": "Arbeit und Verantwortung", "selbstbestimmung": "Selbstbestimmung",
     "einkommen": "Einkommen", "wohlstand": "Wohlstand und Frieden",
@@ -56,6 +57,16 @@ def eintrag(q, nummer, thema=None):
     fundstelle = f' data-fundstelle="{escape(q["fundstelle"])}"' if "fundstelle" in q else ""
     bild = q["bild"]
     klasse = f'feld feld-{bild["feld"]}' if "feld" in bild else bild.get("art", "foto")
+    datei = bild["datei"]
+    varianten = [f"/bibliothek/bilder/klein/{datei}.{b}.webp {b}w" for b in (420, 840)
+                 if (WEBSITE / "bibliothek" / "bilder" / "klein" / f"{datei}.{b}.webp").is_file()]
+    auswahl = ""
+    if varianten and datei in BREITEN:
+        varianten.append(f"/bibliothek/bilder/{datei} {BREITEN[datei]}w")
+        # Eine Bildtafel ist zwei Kacheln breit.
+        groessen = ("(max-width: 660px) 190vw, (max-width: 1030px) 94vw, min(64vw, 920px)"
+                    if "feld" in bild else "(max-width: 660px) 92vw, (max-width: 1030px) 46vw, min(31vw, 450px)")
+        auswahl = f' srcset="{", ".join(varianten)}" sizes="{groessen}"'
     laden = "eager" if nummer < 3 else "lazy"
     art = escape(q["format"])
     if urlsplit(ziel).path.endswith(".pdf"):
@@ -79,7 +90,7 @@ def eintrag(q, nummer, thema=None):
     return f'''      <article id="{q["kennung"]}"{fundstelle}>
         <a class="beitrag" href="{ziel}" target="_blank" rel="noopener noreferrer">
           <div class="motivbild {klasse}">
-            <img src="/bibliothek/bilder/{bild["datei"]}" alt="" loading="{laden}" decoding="async">{dauer}
+            <img src="/bibliothek/bilder/{bild["datei"]}"{auswahl} alt="" loading="{laden}" decoding="async">{dauer}
           </div>
           <div class="angaben">{zeitangabe(q["datum"])} · {art} · {SPRACHEN[q["sprache"]]}</div>
           <h2 lang="{sprache}">{titel}&nbsp;{EXTERN}</h2>

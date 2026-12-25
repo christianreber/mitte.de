@@ -21,7 +21,7 @@ function motiv(v) {
   if (!/^[\w-]{11}$/.test(v.film.id)) throw new Error('Ungültige Filmkennung')
   const quelle=v.nummer==='0.2'?'/updates/film-02.jpg':'/medien/mitte-os.png'
   return `<a class="bild film ${v.nummer==='0.1'?'arbeitsplatz':''}" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.film.id)}"
-      aria-label="Video zu MITTE OS v${v.nummer} ansehen" data-titel="${text(v.film.titel)}" rel="noopener noreferrer" target="_blank">
+      aria-label="Update ansehen · Video zu MITTE OS v${v.nummer}" data-titel="${text(v.film.titel)}" rel="noopener noreferrer" target="_blank">
     <img src="${quelle}" alt="" ${v.aktuell?'':'loading="lazy"'}>
     <span class="steuerung"><span class="spielen">${zeichen('start')}</span>Update ansehen
       <span class="youtube"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="6" fill="currentColor"/><path d="M12 5.5v10l8-5z" fill="#26211f"/></svg>YouTube</span>
