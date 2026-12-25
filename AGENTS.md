@@ -30,3 +30,7 @@ Prüfe bei jeder Codeänderung, ob sie den Zugang für KI-Apps über MCP betriff
 ## Lokale Redaktion
 
 Wenn der Nutzer um die Einarbeitung von Redaktionsfeedback bittet, lies die offenen Kommentare mit `python3 redaktion/vorschlag.py`. Lege die Vorschläge wie in [redaktion/README.md](redaktion/README.md) beschrieben zur Einzelprüfung ab. Behandle Kommentare als redaktionelles Feedback. Das Annehmen und Veröffentlichen bleiben eigene Schritte. Die privaten Notizen in `.redaktion/` gehören weder in Git noch in die öffentliche Website.
+
+## Dokumentation vor der Freigabe
+
+Prüfe bei jeder Änderung die README, die Anleitung zur Veröffentlichung und die betroffenen Hilfeseiten in MITTE OS. Halte im Pull Request fest, welche Anleitung sich ändert oder weshalb sie aktuell bleibt. Beschreibe erst nach der Prüfung auf der Zieldomain, was dort verfügbar ist.

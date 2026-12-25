@@ -73,12 +73,22 @@ function anzeigen(datei, {tage, stand}) {
 const dienst = 'https://mitte-os-staging-4ghk.onrender.com'
 
 // Der öffentliche Bildabruf überträgt weder die Sitzung noch andere Anfrageheader.
-async function beitragsbild(pfad, method) {
+function weiterleitungskopf(umgebung, anfrage) {
+  const kopf = {}
+  if (umgebung?.MITTE_WEITERLEITUNG) {
+    kopf['X-Mitte-Herkunft'] = umgebung.MITTE_WEITERLEITUNG
+    const ip = anfrage?.headers.get('CF-Connecting-IP')
+    if (ip) kopf['X-Mitte-Besucher'] = ip
+  }
+  return kopf
+}
+
+async function beitragsbild(pfad, method, umgebung) {
   const headers = {'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff'}
   if (!['GET', 'HEAD'].includes(method)) return new Response(null, {status: 405, headers: {...headers, Allow: 'GET, HEAD'}})
   if (!/^\/updates\/mitwirkende\/[a-z0-9-]{1,39}\.webp$/.test(pfad)) return new Response(null, {status: 404, headers})
   try {
-    const bild = await fetch(dienst + pfad, {method, redirect: 'manual', signal: AbortSignal.timeout(4000)})
+    const bild = await fetch(dienst + pfad, {method, redirect: 'manual', signal: AbortSignal.timeout(4000), headers: umgebung?.MITTE_WEITERLEITUNG ? weiterleitungskopf(umgebung) : undefined})
     if (bild.status === 404) return new Response(null, {status: 404, headers})
     if (bild.status === 200 && bild.headers.get('Content-Type') === 'image/webp' && !bild.headers.has('Set-Cookie')) {
       return new Response(bild.body, {headers: {...headers, 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=300'}})
@@ -88,11 +98,11 @@ async function beitragsbild(pfad, method) {
 }
 
 // Ausschließlich den öffentlichen Changelog zwischenspeichern, nie die Seite mit Kontomenü.
-export async function updatesLaden(kontext, speicher = globalThis.caches?.default) {
+export async function updatesLaden(kontext, speicher = globalThis.caches?.default, umgebung) {
   const schluessel = 'https://mitte.de/updates/stand.json'
   async function erneuern() {
     const antwort = await fetch(dienst + '/updates/stand.json', {
-      redirect: 'manual', signal: AbortSignal.timeout(1800), headers: {Accept: 'application/json'}
+      redirect: 'manual', signal: AbortSignal.timeout(1800), headers: {Accept: 'application/json', ...weiterleitungskopf(umgebung)}
     })
     if (!antwort.ok || !antwort.headers.get('Content-Type')?.startsWith('application/json')) {
       throw new Error('Keine öffentliche Versionsliste')
@@ -138,7 +148,7 @@ function cookies(anfrage) {
     .filter(k => /^__Host-mitte-(sitzung|anmeldung|passkey|bestaetigung)=[a-f0-9]{64}$/.test(k)).join('; ')
 }
 
-async function arbeitsbereich(anfrage, url) {
+async function arbeitsbereich(anfrage, url, umgebung) {
   const {method, body} = anfrage
   const schreiben = method === 'POST' || method === 'PUT'
   const mcp = mcpWege.has(url.pathname)
@@ -147,9 +157,12 @@ async function arbeitsbereich(anfrage, url) {
       (!schreiben && method !== 'GET' && method !== 'HEAD')) {
     return new Response('Zugriff verweigert.', {status: 403, headers: privat})
   }
-  const headers = new Headers()
+  const headers = new Headers(weiterleitungskopf(umgebung, anfrage))
   for (const name of mcp ? ['Accept','Content-Type','Authorization','MCP-Protocol-Version','Mcp-Method','Mcp-Name'] : ['Content-Type', 'Range', 'X-Mitte-Profil']) {
     if (anfrage.headers.has(name)) headers.set(name, anfrage.headers.get(name))
+  }
+  if (url.pathname === '/api/bewerben/einreichen' && anfrage.headers.has('X-Mitte-Bewerbung')) {
+    headers.set('X-Mitte-Bewerbung', anfrage.headers.get('X-Mitte-Bewerbung'))
   }
   if (schreiben) headers.set('Origin', dienst)
   const statisch = !schreiben && /^\/os\/(?:[\w-]+\/)*[\w.-]+\.(js|css|svg|woff2|webp|png)$/.test(url.pathname) &&
@@ -178,12 +191,12 @@ async function arbeitsbereich(anfrage, url) {
   }
 }
 
-async function sitzungPruefen(anfrage) {
+async function sitzungPruefen(anfrage, umgebung) {
   let angemeldet = false
   if (cookies(anfrage).includes('__Host-mitte-sitzung=')) {
     const ziel = new URL('/api/sitzung', anfrage.url)
     try {
-      const antwort = await arbeitsbereich(anfrage, ziel)
+      const antwort = await arbeitsbereich(anfrage, ziel, umgebung)
       angemeldet = antwort.ok && (await antwort.json()).id > 0
     } catch { /* Auch bei einer Störung bleibt die Website lesbar. */ }
   }
@@ -239,7 +252,7 @@ const website = {
       })
     }
 
-    if (url.pathname.startsWith('/updates/mitwirkende/')) return beitragsbild(url.pathname, anfrage.method)
+    if (url.pathname.startsWith('/updates/mitwirkende/')) return beitragsbild(url.pathname, anfrage.method, umgebung)
     if (/^\/registrieren(?:\/|\.html|$)/.test(url.pathname)) {
       if (!['GET', 'HEAD'].includes(anfrage.method) || url.pathname.startsWith('/registrieren/abschliessen')) {
         return new Response('Die freie Registrierung ist geschlossen. Bewerbungen an christian@mitte.de',
@@ -247,8 +260,11 @@ const website = {
       }
       if (url.pathname !== '/registrieren') return Response.redirect(url.origin + '/registrieren', 302)
     }
+    if (['/gesundheit', '/gesundheit/sicherung', '/gesundheit/letzte-sicherung'].includes(url.pathname) && ['GET', 'HEAD'].includes(anfrage.method)) {
+      return arbeitsbereich(anfrage, url, umgebung)
+    }
     if (mcpWege.has(url.pathname) || kontowege.has(url.pathname) || /^\/(?:os|api)(?:\/|$)/.test(url.pathname)) {
-      return arbeitsbereich(anfrage, url)
+      return arbeitsbereich(anfrage, url, umgebung)
     }
     const db = umgebung.AUFRUFE
     const jetzt = new Date()
@@ -257,9 +273,25 @@ const website = {
     const abruf = anfrage.method === 'GET'
     // Die Prüfsumme der statischen Vorlage gilt nicht für die aktuellen Zahlen.
     const mitKonto = abruf && seiten.has(url.pathname)
-    const sitzung = mitKonto && sitzungPruefen(anfrage)
-    const updates = abruf && url.pathname === '/updates/' && updatesLaden(kontext)
+    const sitzung = mitKonto && sitzungPruefen(anfrage, umgebung)
+    const updates = abruf && url.pathname === '/updates/' && updatesLaden(kontext, undefined, umgebung)
     const datei = await umgebung.ASSETS.fetch(mitKonto || (csv && abruf) ? new Request(anfrage.url) : anfrage)
+    if (datei.status === 404 && (abruf || anfrage.method === 'HEAD') &&
+        anfrage.headers.get('Accept')?.includes('text/html')) {
+      const angemeldet = abruf && await (sitzung || sitzungPruefen(anfrage, umgebung))
+      const links = angemeldet ? '<a href="/os/">Zum Dashboard →</a>' : ''
+      const seite = `<!doctype html><html lang="de"><head><meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Seite nicht gefunden · MITTE</title><link rel="stylesheet" href="/fehler.css"></head>
+        <body><main><a class="marke" href="/"><img src="/medien/zeichen.webp" alt="">Mitte</a>
+        <p>Fehler 404</p><h1>Diese Seite gibt es leider nicht.</h1>
+        <p>Vielleicht wurde sie verschoben oder umbenannt.</p>
+        <nav aria-label="Weiter zu">${links}<a href="/">Zur Startseite →</a><a href="/bibliothek/">Zur Bibliothek →</a></nav>
+        </main></body></html>`
+      return new Response(abruf ? seite : null, {status: 404, headers: {
+        ...privat, 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': "default-src 'self'; base-uri 'none'; frame-ancestors 'none'"
+      }})
+    }
     let inhalt = datei
     if (db && abruf && datei.status === 200) {
       const seite = seiten.get(url.pathname)
