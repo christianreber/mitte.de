@@ -65,6 +65,9 @@
 .spielen svg {width:43%;height:43%;color:var(--tinte);transform:translateX(5%)}
 .youtube {margin-left:auto;display:inline-flex;gap:6px;align-items:center;font-size:.91em;font-weight:620;letter-spacing:-.05em}
 .youtube svg {width:1.5em}
+/* Die Beschriftung des Desktop-Titelbilds reicht bis ins untere Drittel. */
+.desktopfilm .steuerung {padding:8% 4% 2%;background:linear-gradient(transparent,#190f0822 30%,#190f08c9 72%);font-size:clamp(12px,1.1vw,17px)}
+.desktopfilm .spielen {width:clamp(26px,2.4vw,40px)}
 @media (prefers-reduced-motion:no-preference) {
   .film>img,.spielen {transition:transform .35s ease}
   .film:hover>img {transform:scale(1.025)}
