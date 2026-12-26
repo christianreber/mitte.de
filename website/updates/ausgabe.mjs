@@ -15,12 +15,20 @@ function auszug(v) {
   }).join('')
 }
 
+// Ein neuer Film darf nie das Titelbild einer älteren Veröffentlichung erben.
+const titelbilder = new Map([
+  ['Vm3iKtfdOWU', '/updates/film-03.png'],
+  ['OHd31crdyTs', '/updates/film-02.jpg'],
+  ['zm8bHanrgQ0', '/medien/mitte-os.png']
+])
+
 function motiv(v) {
   if (!v.film) return `<div class="bild landsicht" aria-hidden="true">
     <img alt="" src="/updates/mac.png"></div>`
   if (!/^[\w-]{11}$/.test(v.film.id)) throw new Error('Ungültige Filmkennung')
-  const quelle=v.nummer==='0.2'?'/updates/film-02.jpg':'/medien/mitte-os.png'
-  return `<a class="bild film ${v.nummer==='0.1'?'arbeitsplatz':''}" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.film.id)}"
+  const quelle=titelbilder.get(v.film.id) ?? '/updates/tal.webp'
+  const stil=v.film.id==='Vm3iKtfdOWU'?'desktopfilm':v.nummer==='0.1'?'arbeitsplatz':''
+  return `<a class="bild film ${stil}" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.film.id)}"
       aria-label="Update ansehen · Video zu MITTE OS v${v.nummer}" data-titel="${text(v.film.titel)}" rel="noopener noreferrer" target="_blank">
     <img src="${quelle}" alt="" ${v.aktuell?'':'loading="lazy"'}>
     <span class="steuerung"><span class="spielen">${zeichen('start')}</span>Update ansehen

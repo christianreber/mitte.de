@@ -78,6 +78,12 @@ Für jedes öffentliche GitHub-Konto verweist die Ausgabe auf `/updates/mitwirke
 
 Bei einer Störung ohne gespeicherten Stand zeigt die Website die [statische Reservefassung](../website/updates/index.html). Um sie bei einer Website-Veröffentlichung zu erneuern, lege das geprüfte Repository `mitte-os` neben `mitte` ab und führe nach dem Aufbau der Bibliothek `node updates/erstellen.mjs` aus. Die normalen Änderungen im Changelog brauchen keine zweite Veröffentlichung der Website. Beim Zurückziehen öffentlicher Inhalte auch die Reservefassung und den Zwischenspeicher aktualisieren.
 
+## Titelbilder der Releasevideos
+
+Für ein neues Video das freigegebene Titelbild unter `website/updates/` ablegen und in [der Ausgabe](../website/updates/ausgabe.mjs) der YouTube-ID zuordnen. Ohne Zuordnung erscheint die neutrale Landschaft. Mit dem aktuellen Stand von MITTE OS im Nachbarordner `mitte-os` die Reservefassung über `node updates/erstellen.mjs` erneuern. Mit `node --test tests/updates.test.mjs` Bild und Video prüfen. Auf schmalen und breiten Bildschirmen auf lesbaren Text unter der Wiedergabesteuerung achten.
+
+Für reine Bildkorrekturen genügt die folgende Website-Freigabe. Der Webdienst von MITTE OS und die Desktop-Apps bleiben unverändert.
+
 ## Freigabe über GitHub
 
 1. Im Pull Request die betroffenen Anleitungen, den Kontozugang, die Trennung von Browser und MCP sowie die schmale und breite Ansicht prüfen. Die [Paketprüfung](../betrieb/website.mjs) läuft lokal mit `node betrieb/website.mjs` ohne Netzwerkzugriff.

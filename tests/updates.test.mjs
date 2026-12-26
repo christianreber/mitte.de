@@ -83,12 +83,22 @@ test('Der öffentliche Abruf hat keine Kontodaten und eine Störung erhält die 
   assert.equal(await lesen(),null)
 })
 
+test('Jeder Film zeigt sein eigenes Titelbild, neue Filme zunächst die Landschaft',()=>{
+  for (const [id,bild] of [['Vm3iKtfdOWU','/updates/film-03.png'],['OHd31crdyTs','/updates/film-02.jpg'],
+    ['zm8bHanrgQ0','/medien/mitte-os.png'],['abcdefghijk','/updates/tal.webp']]) {
+    const seite=versionenHtml({...daten,versionen:[{...version,film:{id,titel:'Test'}}]})
+    assert.ok(seite.includes('watch?v='+id+'"'))
+    assert.ok(seite.includes('<img src="'+bild+'"'))
+    assert.ok(readFileSync(new URL('../website'+bild,import.meta.url)).length>0)
+  }
+})
+
 test('Die Reservefassung enthält die freigegebenen Versionen ohne interne Links',()=>{
   const seite=readFileSync(new URL('../website/updates/index.html',import.meta.url),'utf8')
-  assert.match(seite,/id="v0-3"[\s\S]*In Entwicklung[\s\S]*id="v0-2"[\s\S]*Aktuelle Version[\s\S]*id="v0-1"/)
+  assert.match(seite,/id="v0-3"[\s\S]*Aktuelle Version[\s\S]*Vm3iKtfdOWU[\s\S]*film-03\.png[\s\S]*id="v0-2"[\s\S]*id="v0-1"/)
   assert.doesNotMatch(seite,/<iframe|\/api\/bilder|\/os\/konto|Zugriff verwalten|\/os\/verbindungen/)
   const personen=[...seite.matchAll(/class="person" href="https:\/\/github.com\/([^"]+)"([^]*?)<\/a>/g)]
-  assert.equal(personen.length,30)
+  assert.equal(personen.length,40)
   for (const [,konto,inhalt] of personen) {
     assert.ok(inhalt.includes('<img src="/updates/mitwirkende/'+konto.toLowerCase()+'.webp"'))
   }
