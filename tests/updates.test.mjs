@@ -95,10 +95,10 @@ test('Jeder Film zeigt sein eigenes Titelbild, neue Filme zunächst die Landscha
 
 test('Die Reservefassung enthält die freigegebenen Versionen ohne interne Links',()=>{
   const seite=readFileSync(new URL('../website/updates/index.html',import.meta.url),'utf8')
-  assert.match(seite,/id="v0-3"[\s\S]*Aktuelle Version[\s\S]*Vm3iKtfdOWU[\s\S]*film-03\.png[\s\S]*id="v0-2"[\s\S]*id="v0-1"/)
+  assert.match(seite,/id="v0-4"[\s\S]*Aktuelle Version[\s\S]*MITTE Video[\s\S]*id="v0-3"[\s\S]*Vm3iKtfdOWU[\s\S]*film-03\.png[\s\S]*id="v0-2"[\s\S]*id="v0-1"/)
   assert.doesNotMatch(seite,/<iframe|\/api\/bilder|\/os\/konto|Zugriff verwalten|\/os\/verbindungen/)
   const personen=[...seite.matchAll(/class="person" href="https:\/\/github.com\/([^"]+)"([^]*?)<\/a>/g)]
-  assert.equal(personen.length,40)
+  assert.equal(personen.length,49)
   for (const [,konto,inhalt] of personen) {
     assert.ok(inhalt.includes('<img src="/updates/mitwirkende/'+konto.toLowerCase()+'.webp"'))
   }
