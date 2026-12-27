@@ -343,7 +343,13 @@ export default {
     const antwort = new Response(ergebnis.body, ergebnis)
     const kopf = antwort.headers
     if (url.protocol === 'https:') kopf.set('Strict-Transport-Security', 'max-age=31536000')
-    kopf.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()')
+    // Nur ein erfolgreich ausgelieferter Videoraum kann die Gerätefreigabe des OS übernehmen.
+    const raum = /^\/os\/konferenz\/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(url.pathname)
+    const freigabe = 'camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=()'
+    if (!raum || antwort.status !== 200 || !kopf.get('Content-Type')?.startsWith('text/html') ||
+        kopf.get('Permissions-Policy') !== freigabe) {
+      kopf.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()')
+    }
     kopf.set('Cross-Origin-Opener-Policy', 'same-origin')
     kopf.set('Cross-Origin-Resource-Policy', vorschauBilder.has(url.pathname) ? 'cross-origin' : 'same-origin')
     kopf.set('X-Frame-Options', 'DENY')
