@@ -5,6 +5,26 @@ import worker from '../website/worker.mjs'
 const start = 'https://mitte.de'
 const aufruf = (pfad, optionen) => worker.fetch(new Request(start + pfad, optionen), {}, {})
 
+test('Nur die bestätigte Raumseite erhält Zugriff auf Kamera, Mikrofon und Bildschirm', async t => {
+  const weg = '/os/konferenz/12345678-0000-4000-8000-0123456789ab'
+  const erlaubnis = 'camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=()'
+  const headers = {'Content-Type': 'text/html; charset=utf-8', 'Permissions-Policy': erlaubnis}
+  let status = 200
+  t.mock.method(globalThis, 'fetch', async () => new Response('Inhalt', {status, headers}))
+  const rechte = async pfad => (await aufruf(pfad)).headers.get('Permissions-Policy')
+  assert.equal(await rechte(weg), erlaubnis)
+  for (const pfad of [weg + '/mehr', '/os/konferenz/falsch', '/os/termine', '/api/termine']) {
+    assert.match(await rechte(pfad), /camera=\(\), microphone=\(\)/)
+  }
+  status = 403
+  assert.match(await rechte(weg), /camera=\(\)/)
+  status = 200
+  headers['Permissions-Policy'] = 'camera=*'
+  assert.match(await rechte(weg), /camera=\(\)/)
+  delete headers['Permissions-Policy']
+  assert.match(await rechte(weg), /camera=\(\)/)
+})
+
 test('Nur versionierte Programmdateien bleiben im Browser und gehen ohne Sitzung an den Dienst',async t=>{
   const cache='private, max-age=31536000, immutable'
   const pfad='/os/speicher.js?v='+'a'.repeat(20)
