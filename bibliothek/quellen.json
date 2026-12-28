@@ -1,5 +1,29 @@
 [
   {
+    "titel": "Congress “literally can’t keep up” with all the AI bills",
+    "quelle": "Andrew Solender · Axios",
+    "sprache": "en",
+    "format": "Bericht",
+    "themen": ["demokratie", "arbeit", "ki"],
+    "einordnung": "Was passiert, wenn sich Gesetze schneller entwerfen als prüfen lassen? Im US-Kongress berichten Abgeordnete von fehlerhaften Verweisen in KI-Entwürfen. Wie viel KI zum Anstieg der Zahl der Gesetzentwürfe beiträgt, bleibt offen.",
+    "kennung": "ki-im-kongress",
+    "datum": "2026-12-26",
+    "url": "https://www.axios.com/2026/12/26/ai-congress-microsoft-copilot-claude-chatgpt",
+    "bild": {"datei": "lernen.webp", "feld": 2}
+  },
+  {
+    "titel": "Ideomimicry: Language Models Adopt the Political Stance of What They Read and Whom They Talk To",
+    "quelle": "Adib Sakhawat und Syed Rifat Raiyan",
+    "sprache": "en",
+    "format": "Studie (Vorabfassung)",
+    "themen": ["demokratie", "macht", "ki"],
+    "einordnung": "Bei 24 Sprachmodellen hing die Antwort auf politische Fragen stärker vom vorgegebenen Kontext ab als von der Wahl des Modells. Wie können wir erkennen, ob ein KI-Assistent uns nur in unserer eigenen Haltung bestärkt?",
+    "kennung": "ideomimicry",
+    "datum": "2026-12-24",
+    "url": "https://arxiv.org/abs/2612.40735",
+    "bild": {"datei": "arbeitswelt.webp", "feld": 3}
+  },
+  {
     "titel": "Singularity Index",
     "quelle": "Will DePue",
     "sprache": "en",
