@@ -17,6 +17,7 @@ function auszug(v) {
 
 // Ein neuer Film darf nie das Titelbild einer älteren Veröffentlichung erben.
 const titelbilder = new Map([
+  ['1PHm21A-qi4', '/updates/film-04.jpg'],
   ['Vm3iKtfdOWU', '/updates/film-03.png'],
   ['OHd31crdyTs', '/updates/film-02.jpg'],
   ['zm8bHanrgQ0', '/medien/mitte-os.png']
@@ -27,7 +28,7 @@ function motiv(v) {
     <img alt="" src="/updates/mac.png"></div>`
   if (!/^[\w-]{11}$/.test(v.film.id)) throw new Error('Ungültige Filmkennung')
   const quelle=titelbilder.get(v.film.id) ?? '/updates/tal.webp'
-  const stil=v.film.id==='Vm3iKtfdOWU'?'desktopfilm':v.nummer==='0.1'?'arbeitsplatz':''
+  const stil=['1PHm21A-qi4','Vm3iKtfdOWU'].includes(v.film.id)?'desktopfilm':v.nummer==='0.1'?'arbeitsplatz':''
   return `<a class="bild film ${stil}" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.film.id)}"
       aria-label="Update ansehen · Video zu MITTE OS v${v.nummer}" data-titel="${text(v.film.titel)}" rel="noopener noreferrer" target="_blank">
     <img src="${quelle}" alt="" ${v.aktuell?'':'loading="lazy"'}>
