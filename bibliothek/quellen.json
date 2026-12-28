@@ -204,6 +204,25 @@
     }
   },
   {
+    "titel": "Rule of Law in the Age of Superintelligence",
+    "quelle": "Manfredi Latini Vaccarella und Julian Isci",
+    "sprache": "de",
+    "format": "Forschungsprojekt",
+    "themen": ["demokratie", "macht", "ki"],
+    "einordnung": "Was bleibt von der Gewaltenteilung, wenn Parlament, Verwaltung und Gerichte dasselbe KI-Modell nutzen? Das Projekt untersucht, wie die drei Gewalten auch dann unabhängig voneinander entscheiden und einander kontrollieren könnten.",
+    "kennung": "rechtsstaat",
+    "datum": "2026-11",
+    "url": "https://theruleoflaw.si/de/",
+    "fundstelle": "https://theruleoflaw.si/de/timeline",
+    "zweitlink": "https://theruleoflaw.si/de/founding-text",
+    "zweitlinktext": "Gründungstext",
+    "bild": {
+      "datei": "rechtsstaat.png",
+      "art": "grafik",
+      "herkunft": "https://theruleoflaw.si/assets/img/share.png"
+    }
+  },
+  {
     "titel": "Kumpel, Coach und Partnerin – Wie KI unsere Beziehungen verändert",
     "quelle": "Ralf Krauter · Deutschlandfunk",
     "sprache": "de",
