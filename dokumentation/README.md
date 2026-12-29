@@ -90,6 +90,8 @@ Für reine Bildkorrekturen genügt die folgende Website-Freigabe. Der Webdienst 
 
 ## Freigabe über GitHub
 
+Bei Änderungen an Teilnahme oder Datenschutz die Sprungmarken für [politische Meinungen](https://mitte.de/datenschutz/#meinungen) und [Meldungen](https://mitte.de/datenschutz/#meldungen) sowie die Verweise auf Verhaltenskodex und Sicherheitsrichtlinien prüfen. Den freigegebenen Website-Stand auch in MITTE OS unter `quellen/mitte.de` aktualisieren.
+
 1. Im Pull Request die betroffenen Anleitungen, den Kontozugang, die Trennung von Browser und MCP sowie die schmale und breite Ansicht prüfen. Die [Paketprüfung](../betrieb/website.mjs) läuft lokal mit `node betrieb/website.mjs` ohne Netzwerkzugriff.
 2. In GitHub die Umgebung `produktion` auf `main` begrenzen. Dort `CLOUDFLARE_KONTO` und einen auf den Worker beschränkten Zugang `CLOUDFLARE_TOKEN` für die Veröffentlichung hinterlegen. Die Adresse im Impressum, die Weiterleitung und bestehende Geheimnisse bleiben bei Cloudflare. Die Statistikdatenbank wird anhand ihrer bestehenden Bindung übernommen.
 3. Nach Freigabe von `main` den [Prüfablauf](../.github/workflows/pruefen.yml) für diesen Zweig manuell starten. Nur dieser Start veröffentlicht die aktuelle, erneut geprüfte Fassung. Der Ablauf nutzt den [direkten Upload](https://developers.cloudflare.com/workers/static-assets/direct-upload/) und ändert weder DNS noch die separate Apple-Route.
