@@ -8,3 +8,17 @@
 .information summary { font-size: clamp(18px,2vw,22px); line-height: 1.3; letter-spacing: -.025em; padding-block: 20px; overflow-wrap: anywhere }
 .information details p { margin: 0 0 1em }
 .information .querlinks { margin-top: 32px; font-size: 16px }
+
+/* Lange Datenschutzhinweise mit Sprungmarken und Dienstleisterübersicht */
+.datenschutz { overflow-wrap: anywhere }
+.datenschutz .stand { margin-top: 10px; font-size: 16px }
+.datenschutz p + p { margin-top: .85em }
+.datenschutz h3 { margin: 1.45em 0 .4em; line-height: 1.25; font-size: clamp(19px,2.1vw,23px) }
+.datenschutz :is(ul,ol) { padding-left: 1.25em; font-size: clamp(17px,1.52vw,20px) }
+.datenschutz li + li { margin-top: .45em }
+.datenschutz a { text-decoration: underline; text-decoration-color: #928f89; text-underline-offset: .15em }
+.datenschutz a:hover { text-decoration-color: currentColor }
+.datenschutz table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: clamp(16px,1.45vw,18px) }
+.datenschutz th,.datenschutz td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--linie); padding: .7em 0 }
+.datenschutz th:first-child { width: 30%; padding-right: .9em }
+.datenschutz th { font-weight: 610 }

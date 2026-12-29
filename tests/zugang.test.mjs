@@ -42,18 +42,19 @@ test('Nur versionierte Programmdateien bleiben im Browser und gehen ohne Sitzung
   assert.match((await besuch(pfad)).headers.get('Cache-Control'),/no-store/)
 })
 
-test('Die E-Mail-Einstellungen im Datenschutz führen über die Anmeldung zum Konto',async t=>{
-  const pfad='/os/konto/benachrichtigungen'
-  const anmeldung='/anmelden?weiter='+encodeURIComponent(pfad)
-  t.mock.method(globalThis,'fetch',async ziel=>{
-    assert.equal(ziel,'https://mitte-os-staging-4ghk.onrender.com'+pfad)
-    return new Response(null,{status:303,headers:{Location:anmeldung}})
+for (const pfad of ['/os/konto/benachrichtigungen','/os/konto/sicherheit','/os/verbindungen']) {
+  test('Datenschutz führt über die Anmeldung zu '+pfad,async t=>{
+    const anmeldung='/anmelden?weiter='+encodeURIComponent(pfad)
+    t.mock.method(globalThis,'fetch',async ziel=>{
+      assert.equal(ziel,'https://mitte-os-staging-4ghk.onrender.com'+pfad)
+      return new Response(null,{status:303,headers:{Location:anmeldung}})
+    })
+    const antwort=await aufruf(pfad)
+    assert.equal(antwort.status,303)
+    assert.equal(antwort.headers.get('Location'),anmeldung)
+    assert.match(antwort.headers.get('Cache-Control'),/no-store/)
   })
-  const antwort=await aufruf(pfad)
-  assert.equal(antwort.status,303)
-  assert.equal(antwort.headers.get('Location'),anmeldung)
-  assert.match(antwort.headers.get('Cache-Control'),/no-store/)
-})
+}
 
 test('Alte Registrierungsformulare und der letzte Schritt sind gesperrt', async () => {
   for (const weg of ['/registrieren', '/registrieren/', '/registrieren?weiter=/os/', '/registrieren/abschliessen']) {
@@ -195,5 +196,29 @@ test('Nur die Weiterleitung setzt die Herkunft. Der Uploadbeleg gilt nur für di
     const r=await worker.fetch(new Request(start+pfad,{headers:{'X-Mitte-Herkunft':'fremd',
       'X-Mitte-Besucher':'fremd','CF-Connecting-IP':'192.0.2.1','X-Mitte-Bewerbung':'beleg'}}),{MITTE_WEITERLEITUNG:'intern'},{})
     assert.equal(r.status,200)
+  }
+})
+
+test('Datenschutz und Impressum übernehmen dieselbe Anschrift erst bei der Auslieferung', async t => {
+  const vorher = globalThis.HTMLRewriter
+  t.after(() => { if (vorher) globalThis.HTMLRewriter = vorher; else delete globalThis.HTMLRewriter })
+  const zeilen = []
+  globalThis.HTMLRewriter = class {
+    on(ort, regel) {
+      if (ort === '[data-anschrift]') regel.element({
+        append(wert, optionen) {
+          if (optionen?.html) assert.equal(wert, '<br>')
+          else zeilen.push(wert)
+          return this
+        }
+      })
+      return this
+    }
+    transform(antwort) { return antwort }
+  }
+  const umgebung = {ASSETS: {fetch: async () => new Response('Seite')}, MITTE_ANSCHRIFT: 'Musterweg 1\nMusterstadt'}
+  for (const weg of ['/datenschutz/', '/impressum/', '/bibliothek/']) {
+    await worker.fetch(new Request(start + weg), umgebung, {})
+    assert.deepEqual(zeilen.splice(0), weg === '/bibliothek/' ? [] : ['Musterweg 1', 'Musterstadt'])
   }
 })
