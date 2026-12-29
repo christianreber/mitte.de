@@ -33,6 +33,10 @@ python3 -B -m unittest bibliothek.test_bibliothek auswertung.test_aufrufe redakt
 
 [GitHub Actions](../.github/workflows/pruefen.yml) führt diese Tests bei Änderungsvorschlägen und bei jedem Push auf `main` aus. Zusätzlich prüft Node.js die JavaScript-Syntax. Der Neuaufbau der Bibliothek muss dieselbe HTML-Datei ergeben. Der Prüfablauf veröffentlicht keine Website.
 
+## Teilnahmeregeln und Datenschutz
+
+[Teilnahmeregeln](../website/teilnahme/index.html), [Datenschutzhinweise](../website/datenschutz/index.html) und die Formulierung in MITTE OS gemeinsam prüfen. Die Fassung der Teilnahmeregeln muss mit der Bestätigung bei der Registrierung übereinstimmen. Änderungen daran erhalten eine neue Fassung. Vor der ersten Freigabe den tatsächlichen Meldeweg einschließlich des Postfachs, den Widerruf, die Aufbewahrung und die Zuständigkeit für Einsprüche prüfen. Die Texte zur Moderation erst mit der passenden App veröffentlichen.
+
 ## Betrieb auf Cloudflare
 
 Wir verwenden dauerhaft `main` für mitte.de und `staging` für die Prüfung mit MITTE OS. Weitere Zweige gibt es nur für laufende Arbeiten. Benenne sie kurz nach der Änderung und entferne sie nach der Übernahme in `main`.
