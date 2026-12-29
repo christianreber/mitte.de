@@ -4,6 +4,8 @@
 
 Das Internet hat Milliarden Menschen ermöglicht, Wissen zu teilen. Quelloffene Software hat Millionen Menschen ermöglicht, gemeinsam komplexe Systeme zu entwickeln. Könnte künstliche Intelligenz uns dabei helfen, als Gesellschaft gemeinsam nachzudenken, fair zu streiten und bessere Entscheidungen zu treffen?
 
+Für die Mitwirkung gelten unsere [Teilnahmeregeln](website/teilnahme/index.html). Hinweise zu Inhalten und Code kannst du auch ohne Konto über den [Meldeweg](https://mitte.de/teilnahme/#melden) einreichen. Teile keine Zugangsdaten und stelle vertrauliche Funde nicht in öffentliche Issues.
+
 ## Die Ausgangsfrage
 
 **Wie würden wir Deutschland heute organisieren, wenn wir die technischen Möglichkeiten der kommenden Jahrzehnte mitdenken könnten?**
