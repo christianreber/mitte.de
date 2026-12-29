@@ -52,7 +52,7 @@ class WebsiteTest(unittest.TestCase):
                         self.assertRegex(url.path, r"^/updates/mitwirkende/[a-z0-9-]{1,39}\.webp$")
                         self.assertFalse(url.fragment or url.query)
                         continue
-                    if url.path == "/os/konto/benachrichtigungen":
+                    if url.path in {"/os/konto/benachrichtigungen", "/os/konto/sicherheit", "/os/verbindungen"}:
                         self.assertFalse(url.fragment or url.query)
                         continue
                     ziel = (WEBSITE / unquote(url.path).lstrip("/")).resolve()

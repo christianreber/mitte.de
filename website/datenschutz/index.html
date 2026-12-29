@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Datenschutz – MITTE</title>
-  <meta name="description" content="Welche Daten beim Besuch von mitte.de, beim Abspielen des Films und beim Mitmachen über GitHub anfallen.">
+  <meta name="description" content="Wie mitte.de und MITTE OS deine Daten verarbeiten und wie du deine Rechte ausübst.">
   <link rel="canonical" href="https://mitte.de/datenschutz/">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" type="image/png" sizes="96x96" href="/medien/favicon.png">
@@ -19,42 +19,246 @@
       <a class="verweis" href="/">Zur Startseite</a>
     </div>
   </header>
-  <main class="bereich information">
+  <main class="bereich information datenschutz" id="anfang">
     <div class="rubrik">MITTE</div>
     <h1>Datenschutz<span>.</span></h1>
-    <p class="kurz">Wir zählen Seitenaufrufe ohne Tracking-Cookies und erstellen keine Besucherprofile.</p>
-
-    <h2>Wenn du die Website besuchst</h2>
-    <p>Damit die Seite lädt und vor Angriffen geschützt ist, verarbeitet <a href="https://www.cloudflare.com/de-de/privacypolicy/">Cloudflare</a> unter anderem deine IP-Adresse, die angefragte Adresse und die Uhrzeit. Für unsere <a href="/statistik/">Statistik</a> verwenden wir nur Summen pro Tag und Seite.</p>
-
-    <h2>Wenn du Videos ansiehst</h2>
-    <p>Auf der Startseite und unter „Updates“ lädt der YouTube-Player erst, wenn du den Film startest. Im Changelog von MITTE OS lädt er bereits beim Öffnen der Seite. Beim Laden erhält <a href="https://policies.google.com/privacy?hl=de">Google</a> deine IP-Adresse. Wir verwenden den <a href="https://support.google.com/youtube/answer/171780?hl=de">erweiterten Datenschutzmodus</a>.</p>
-
-    <h2>Wenn du mitmachst</h2>
-    <p>Wenn du dich über das Formular oder per E-Mail für das Kernteam bewirbst, verwenden wir deinen Namen, deine E-Mail-Adresse, deinen Text und deine Antworten zur Bearbeitung deiner Bewerbung. Du kannst freiwillig ein Foto sowie Links zu X und LinkedIn ergänzen. In MITTE OS sieht nur die Verwaltung diese Angaben. Sie werden nicht automatisch ins Mitgliederprofil übernommen. Nach dem Löschen können die Angaben noch rund 31 Tage in Sicherungen liegen.</p>
-    <p>Wenn du an einer veröffentlichten Änderung mitwirkst, nennen wir unter <a href="/updates/">Updates</a> deinen Namen und verlinken dein GitHub-Profil. Ist dein MITTE-Konto dafür freigeschaltet, erscheint dort auch dein aktuelles Profilfoto als kleines Vorschaubild.</p>
-    <p>Für die Anmeldung kannst du einen Passkey einrichten. Wir speichern dessen öffentlichen Schlüssel und technische Angaben. Biometrische Daten erhalten wir nicht. Anträge zur Wiederherstellung des Zugangs und Entscheidungen darüber protokollieren wir zum Schutz deines Kontos.</p>
-    <p>Für den internen Test von MITTE OS nutzen wir <a href="https://render.com/privacy">Render</a> für die Anwendung, <a href="https://supabase.com/privacy">Supabase</a> für Anmeldung, Profile, Beiträge und hochgeladene Dateien sowie <a href="https://aws.amazon.com/de/privacy/">Amazon SES</a> für E-Mails. Mitglieder sehen dein Profil und die gemeinsamen Beiträge. Die Zugänge auf mitte.de und staging.mitte.de greifen auf denselben Arbeitsbereich zu.</p>
-    <p>Auf der Startseite sehen Mitglieder, wer in den letzten fünf Minuten aktiv war. Die Anzeige lässt sich nicht einzeln abschalten. Wir halten dafür den letzten Aktivitätszeitpunkt vorübergehend im Arbeitsspeicher und führen keinen Anwesenheitsverlauf.</p>
-    <p>Bei privaten Terminen sehen die Eingeladenen Namen, E-Mail-Adressen und Antworten der Gruppe. Kalendereinladungen und Antworten können auch über deinen Kalenderanbieter laufen. Wir prüfen eingehende Kalenderantworten mit Amazon SES und speichern die Nachricht vorübergehend bei Amazon S3 in Frankfurt. Nach einem Tag ist sie zur Löschung vorgesehen. Wenn du einen Termin aus deiner Liste entfernst, bleibt er für die anderen erhalten.</p>
-    <p>Für Videoanrufe nutzen wir <a href="https://livekit.io/legal/privacy-policy">LiveKit Cloud</a>. Beim Beitritt verarbeitet LiveKit deine Verbindungsdaten, deinen Anzeigenamen und eine Mitgliedskennung. Andere im Gespräch erhalten deine freigegebenen Audio-, Video- und Bildschirminhalte sowie Nachrichten im Raumchat. Eingeladene im Gespräch können weitere angemeldete Mitglieder über einen Anruflink einlassen. Dabei sehen sie den Namen der anfragenden Person. Die Übertragung kann über Server außerhalb der EU laufen.</p>
-    <p>Wenn du PDFs oder Videos verschickst, auch in privaten Nachrichten, prüfen wir die Dateien mit <a href="https://docs.aws.amazon.com/guardduty/latest/ug/how-malware-protection-for-s3-gdu-works.html">Amazon GuardDuty</a> in Frankfurt auf Schadsoftware. Wir übertragen dazu den Dateiinhalt einschließlich eingebetteter Daten unter einem zufälligen Namen an Amazon S3. Wir löschen die Prüfkopie nach dem Versuch. Bei einer Unterbrechung wird sie nach einem Tag zur Löschung vorgemerkt. Die Prüfung ist für diese Dateien verpflichtend. Laut <a href="https://aws.amazon.com/service-terms/">Abschnitt 87 der AWS-Dienstbedingungen</a> darf AWS als schädlich eingestufte Inhalte zur Verbesserung seiner Sicherheitsdienste auch außerhalb der Region speichern.</p>
-    <p>Benachrichtigungen per E-Mail können Namen, Profilbilder und Textausschnitte enthalten. Sofortmeldungen zu neuen Diskussionen, der Tagesrückblick und der Wochenbrief am Montag sind standardmäßig aktiviert. Sie informieren über gemeinsame Aktivitäten und enthalten keine Direkt- oder Gruppennachrichten. In den <a href="/os/konto/benachrichtigungen">E-Mail-Einstellungen</a> kannst du Sofortmeldungen und Rückblicke einzeln abbestellen und die Textvorschau ausschalten.</p>
-    <p>Für die Anmeldung und die Bestätigung deiner E-Mail-Adresse verwenden wir technisch notwendige Cookies. Sie gelten für fünf oder zehn Minuten. Nach der Anmeldung bleibst du auf diesem Gerät 31 Tage angemeldet. Wenn du MITTE OS erneut öffnest oder aktiv nutzt, beginnt die Frist von vorn. Beim Abmelden löschen wir das Sitzungscookie.</p>
-    <p>Unter „Mein Konto“ kannst du deine angemeldeten Geräte sehen und einzelne Sitzungen beenden. Dafür speichern wir zur Sitzung eine allgemeine Bezeichnung für Browser und Betriebssystem sowie den Zeitpunkt der letzten Verlängerung. Die vollständige Browserkennung und die IP-Adresse speichern wir dafür nicht.</p>
-    <p>„Weiter zu GitHub“ übermittelt deinen Vorschlag an <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>. Erst nach dem Absenden dort sind dein Beitrag und dein Benutzername öffentlich. Bitte lass private Daten weg.</p>
-
-    <h2>Deine Rechte und dein Kontakt</h2>
-    <p>Verantwortlich ist Christian Reber-Prévot. Für Auskunft, Berichtigung, Löschung, Einschränkung oder Übertragung deiner Daten schreib an <a href="mailto:christian@mitte.de">christian@mitte.de</a>. Du kannst dich bei einer Datenschutzaufsicht beschweren.</p>
-    <p><strong>Du kannst der Verarbeitung aus Gründen deiner besonderen Situation jederzeit widersprechen.</strong></p>
-
+    <p class="stand">Stand 29. Dezember 2026</p>
+    <p class="kurz">Auf der öffentlichen Website zählen wir Seitenaufrufe ohne Tracking-Cookies. Dabei erstellen wir keine Besucherprofile. In MITTE OS arbeitest du mit einem persönlichen Konto. Dort können andere Mitglieder beispielsweise dein Profil, deine Beiträge und deine Bewertungen sehen.</p>
+    <p><strong>Was du vor der Teilnahme wissen solltest</strong></p>
+    <ul>
+      <li><strong>Bewerbung (Abschnitt 3).</strong> Die Verwaltung kann mit gesonderter Freigabe eine KI-App für den Entwurf von Antworten einsetzen. Über die Aufnahme entscheiden Menschen.</li>
+      <li><strong>Online-Anzeige und Abstimmungen (Abschnitt 5).</strong> Mitglieder sehen, wer in den letzten fünf Minuten aktiv war. Du kannst diese Anzeige nicht einzeln ausschalten. Bewertungen sind namentlich zugeordnet.</li>
+      <li><strong>Dateien (Abschnitt 5).</strong> Neue PDFs, Videos und Markdown-Dateien werden auch in privaten Nachrichten vor dem Versand auf Schadsoftware geprüft.</li>
+      <li><strong>E-Mails (Abschnitt 7).</strong> Du kannst die voreingestellten Benachrichtigungen und die Textvorschau in den <a href="https://mitte.de/os/konto/benachrichtigungen">E-Mail-Einstellungen</a> ändern.</li>
+      <li><strong>Private Termine (Abschnitt 8).</strong> Die Eingeladenen sehen die Namen, E-Mail-Adressen und Antworten der Gruppe. Für den Beitritt zu einem Videoanruf gelten eigene Regeln.</li>
+      <li><strong><a href="#aufnahmen">Aufnahmen von Videoterminen</a>.</strong> Mit dem Beitritt zu einem dafür freigeschalteten Gespräch erlaubst du Aufnahmen. Alle aktuell Eingeladenen können sie ansehen und herunterladen. Sie bleiben bis zur Löschung gespeichert.</li>
+      <li><strong>KI-Apps (Abschnitt 9).</strong> Eine verbundene App kann auch Angaben anderer Mitglieder abrufen. Neue Webverbindungen bleiben beim Abmelden im Browser aktiv. Du kannst sie unter <a href="https://mitte.de/os/verbindungen">MCP-Verbindungen</a> einzeln trennen.</li>
+    </ul>
     <details>
-      <summary>Rechtsgrundlage, Speicherdauer und Datenübermittlung</summary>
-      <p>Unser berechtigtes Interesse ist es, die Website sicher zu betreiben, ihre Nutzung in Summen auszuwerten und Anfragen zu beantworten. Grundlage ist <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu#art_6">Art. 6 Abs. 1 Buchst. f DSGVO</a>.</p>
-      <p>Cloudflare speichert stichprobenartig <a href="https://developers.cloudflare.com/workers/observability/logs/workers-logs/#limits">technische Protokolle unserer Website</a> bis zu sieben Tage. Cloudflare leitet auch unsere E-Mails weiter. Wir bewahren Anfragen so lange auf, wie es für die Bearbeitung oder gesetzliche Pflichten erforderlich ist.</p>
-      <p>Die genannten Anbieter können Daten auch in den USA verarbeiten. Je nach Anbieter gelten der EU-US-Datenschutzrahmen oder EU-Standardvertragsklauseln. Einzelheiten findest du in den verlinkten Datenschutzhinweisen und im <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Datenschutzvertrag von Cloudflare</a>.</p>
+      <summary>Alle 13 Abschnitte</summary>
+      <ol>
+        <li><a href="#abschnitt-1">Wer ist verantwortlich?</a></li>
+        <li><a href="#abschnitt-2">Besuch der Website und eingebettete Videos</a></li>
+        <li><a href="#abschnitt-3">Kontakt und Bewerbung für das Kernteam</a></li>
+        <li><a href="#abschnitt-4">Einladung, Konto und Profil</a></li>
+        <li><a href="#abschnitt-5">Zusammenarbeit, Sichtbarkeit und politische Meinungen</a></li>
+        <li><a href="#abschnitt-6">Anmeldung, Cookies und Apps</a></li>
+        <li><a href="#abschnitt-7">E-Mails und Benachrichtigungen</a></li>
+        <li><a href="#abschnitt-8">Private Termine, Kalender und MITTE Video</a></li>
+        <li><a href="#abschnitt-9">Verbindungen mit KI-Apps</a></li>
+        <li><a href="#abschnitt-10">GitHub und öffentliche Mitwirkung</a></li>
+        <li><a href="#abschnitt-11">Dienstleister und Übermittlungen ins Ausland</a></li>
+        <li><a href="#abschnitt-12">Speicherdauer und Löschung</a></li>
+        <li><a href="#abschnitt-13">Deine Rechte</a></li>
+      </ol>
     </details>
-    <p class="querlinks"><a href="/impressum/">Impressum</a> · <a href="/statistik/">Statistik</a></p>
+
+    <h2 id="abschnitt-1">1. Wer ist verantwortlich?</h2>
+    <p><strong>Christian Reber-Prévot</strong><br>
+          <span data-anschrift></span>
+          <a href="mailto:christian@mitte.de">christian@mitte.de</a></p>
+    <p>Unter dieser Adresse erreichst du uns auch bei Fragen zum Datenschutz, für einen Widerspruch oder wenn du eine Einwilligung widerrufen möchtest. Deine Rechte findest du in Abschnitt 13. Weitere Kontaktangaben findest du im <a href="https://mitte.de/impressum/">Impressum</a>.</p>
+
+    <h2 id="abschnitt-2">2. Besuch der Website und eingebettete Videos</h2>
+    <h3>Seitenaufrufe, Sicherheit und Statistik</h3>
+    <p>Damit die Website lädt und wir Angriffe abwehren können, verarbeitet <a href="https://www.cloudflare.com/de-de/privacypolicy/">Cloudflare</a> unter anderem deine IP-Adresse, die angefragte Internetadresse und die Uhrzeit. Cloudflare speichert stichprobenartig <a href="https://developers.cloudflare.com/workers/observability/logs/workers-logs/#limits">technische Protokolle der Website</a> für bis zu sieben Tage.</p>
+    <p>Für unsere <a href="https://mitte.de/statistik/">öffentliche Statistik</a> werten wir nur Summen pro Tag und Seite aus. Die Statistik ist von der Aktivitätsanzeige für angemeldete Mitglieder in MITTE OS getrennt.</p>
+    <p>Unser berechtigtes Interesse ist es, die Website zuverlässig und sicher zu betreiben und ihre Nutzung mit möglichst wenigen Daten zu messen (<a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu#art_6">Art. 6 Abs. 1 Buchst. f DSGVO</a>).</p>
+    <h3>YouTube</h3>
+    <p>Auf der Startseite und unter <a href="https://mitte.de/updates/">Updates</a> lädt der YouTube-Player erst, wenn du ein Video startest. Im internen Änderungsprotokoll von MITTE OS kannst du den Player für jedes Video einzeln laden. Dabei erhält <a href="https://policies.google.com/privacy?hl=de">Google Ireland Limited</a> deine IP-Adresse sowie technische Angaben zum Aufruf, zu deinem Browser und deinem Gerät. Das gilt auch im <a href="https://support.google.com/youtube/answer/171780?hl=de">erweiterten Datenschutzmodus</a>, den wir verwenden.</p>
+    <p>Für die Übermittlung an Google durch das Laden des Players benötigen wir deine vorherige Einwilligung nach Art. 6 Abs. 1 Buchst. a DSGVO. Für das Speichern oder Auslesen von Informationen auf deinem Gerät, soweit es nicht unbedingt erforderlich ist, gilt zusätzlich <a href="https://www.gesetze-im-internet.de/ttdsg/__25.html">§ 25 Abs. 1 TDDDG</a>. Wenn du das Video schließt, bleiben bereits erfolgte Übermittlungen davon unberührt.</p>
+
+    <h2 id="abschnitt-3">3. Kontakt und Bewerbung für das Kernteam</h2>
+    <h3>Kontakt per E-Mail</h3>
+    <p>Schreibst du uns, verarbeiten wir deine E-Mail-Adresse, deine Nachricht, mitgeschickte Dateien und deinen Namen, falls du ihn angibst. Cloudflare leitet eingehende E-Mails an unseren Postfachanbieter weiter. Wir bewahren den Austausch auf, bis wir dein Anliegen und offene Rückfragen abschließend bearbeitet haben. Gesetzliche Aufbewahrungspflichten bleiben unberührt.</p>
+    <h3>Deine Bewerbung</h3>
+    <p>Du kannst dich <a href="https://mitte.de/registrieren">über das Formular</a> oder per E-Mail bewerben. Für das Formular brauchen wir eine bestätigte E-Mail-Adresse, deinen Namen und einen kurzen Text darüber, wie du mitwirken möchtest. Ohne diese Angaben kannst du die Bewerbung nicht absenden. Foto und Links zu X und LinkedIn sind freiwillig. Angaben zu politischen Überzeugungen brauchen wir für die Bewerbung nicht.</p>
+    <p>Der Bestätigungscode gilt zehn Minuten. Nach der Bestätigung ist das Formular für 60 Minuten freigeschaltet. Wenn wir dir für eine Rückfrage einen persönlichen Antwortlink schicken, gilt dieser 30 Tage. Bitte gib ihn nicht weiter.</p>
+    <p>In MITTE OS hat nur die Verwaltung Zugriff auf deine Bewerbung, die Korrespondenz, interne Notizen und die Entscheidung. Sie kann auch eine per E-Mail eingegangene Bewerbung dort eintragen. Deine Angaben werden nicht automatisch in ein späteres Mitgliederprofil übernommen.</p>
+    <h3>Wenn die Verwaltung eine KI-App zur Unterstützung verwendet</h3>
+    <p>Die Verwaltung kann einer KI-App für die Bearbeitung von Bewerbungen eine <strong>gesonderte Freigabe</strong> erteilen. Dabei können dein Name, deine Kontaktdaten, der Bewerbungstext und der bisherige Verlauf einschließlich interner Notizen an den Anbieter der App gelangen. Eine gewöhnliche Verbindung mit MITTE OS gewährt diesen Zugriff nicht. Auf staging.mitte.de ist der Zugriff auf Bewerbungen gesperrt.</p>
+    <p>Mit zusätzlichem Schreibrecht kann die App Nachrichten entwerfen. Der Entwurf ist höchstens 30 Minuten gültig. Eine Person aus der Verwaltung prüft und bestätigt die Nachricht vor dem Versand. Die Verwaltung entscheidet selbst über die Bewerbung. MITTE OS protokolliert, wer über welche Verbindung auf die Bewerbung zugegriffen oder einen Entwurf vorbereitet hat. Dieses Protokoll enthält keine Nachrichtentexte.</p>
+    <p>Wir benötigen die Bewerbungsdaten für die Auswahl und dazugehörige Rückfragen. Die Verwaltung löscht die Bewerbung einschließlich Foto, Verlauf und Antwortmöglichkeiten manuell. Eine gesondert versandte Einladung bleibt davon unberührt. Nach dem Löschen können die Daten noch rund 31 Tage in Sicherungen enthalten sein.</p>
+    <p>Unser berechtigtes Interesse ist es, Anfragen zu beantworten, passende Mitwirkende für das Kernteam zu finden und die Kommunikation mit Bewerbenden zu organisieren (Art. 6 Abs. 1 Buchst. f DSGVO). Für Angaben zu politischen Meinungen und Zugriffe externer KI-Anbieter gelten zusätzlich die Abschnitte 5 und 9. Eine spätere Einwilligung bei der Registrierung gilt nicht rückwirkend für deine Bewerbung.</p>
+
+    <h2 id="abschnitt-4">4. Einladung, Konto und Profil</h2>
+    <h3>Wenn dich jemand einlädt</h3>
+    <p>Die freie Registrierung ist während der internen Testphase geschlossen. Bei einer Einladung per E-Mail erhalten wir deine Adresse von der einladenden Person oder aus deiner Bewerbung. Wir verwenden sie, um dir den Zugang anzubieten und die Einladung bis zur Annahme oder Aufhebung zu verwalten. Wenn du keine Einladung möchtest, kannst du uns schreiben.</p>
+    <p>Alternativ kannst du deine Adresse selbst über einen persönlichen Einladungslink angeben. Die einladende Person sieht, wer über sie beigetreten ist. Die Verwaltung sieht alle Zuordnungen. Persönliche Einladungslinks sind wiederverwendbar. Auch eine Person, an die der Link weitergeleitet wurde, kann darüber beitreten.</p>
+    <p>Unser berechtigtes Interesse besteht darin, den Zugang zum geschlossenen Arbeitsbereich zu organisieren und Einladungen nachvollziehen zu können (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+    <h3>Was das Konto voraussetzt</h3>
+    <p>Für ein neues Konto verlangt MITTE OS derzeit eine bestätigte E-Mail-Adresse, einen Anzeigenamen, ein Passwort, einen zweiten Faktor per Authenticator-App, deinen Ort und ein Profilbild. Ohne diese Angaben kannst du die Registrierung nicht abschließen. Du bist gesetzlich nicht verpflichtet, ein Konto anzulegen.</p>
+    <h3>Was andere Mitglieder sehen</h3>
+    <p>Alle angemeldeten Mitglieder sehen deinen Anzeigenamen, deinen Ort und dein Profilbild. Sie können Mitglieder nach Name oder Ort suchen. Vom Profilbild speichern wir eine zugeschnittene Kopie ohne die ursprünglichen Bildmetadaten.</p>
+    <p>Du kannst zusätzlich angeben, wie du mitarbeiten möchtest, und eine Telefonnummer, eine Kontaktadresse sowie Links zu Websites und sozialen Netzwerken eintragen. Diese Angaben sind für andere Mitglieder sichtbar. Du kannst sie in deinem Profil ändern oder entfernen. Deine Anmeldeadresse wird nicht automatisch als Kontaktadresse angezeigt. Bei privaten Terminen kann sie für Eingeladene sichtbar sein, wie in Abschnitt 8 beschrieben.</p>
+    <p>Wir stellen dir das Konto und die vereinbarten Profilfunktionen im Rahmen des Nutzungsverhältnisses bereit (Art. 6 Abs. 1 Buchst. b DSGVO). Unser berechtigtes Interesse an der Anzeige von Ort und Bild ist es, dass sich Mitglieder erkennen und regional austauschen können (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+
+    <h2 id="abschnitt-5">5. Zusammenarbeit, Sichtbarkeit und politische Meinungen</h2>
+    <h3>Gemeinsame Bereiche und Nachrichten</h3>
+    <p>Wir verarbeiten Beiträge, Kommentare, Dateien, Aufgaben, Projektrollen, Rückmeldungen, Artikel und frühere Fassungen. Mitglieder können in gemeinsamen Bereichen sehen, wer einen Inhalt erstellt oder bearbeitet hat. Sie können dich erwähnen, deine Beiträge zitieren oder dir Aufgaben zuweisen. Für deinen persönlichen Überblick speichern wir unter anderem Abonnements, gespeicherte Themen, Lesestände und Benachrichtigungen.</p>
+    <p>Direkt- und Gruppennachrichten samt Anhängen sehen im jeweiligen Gespräch nur die Beteiligten. Eine Erwähnung gibt einer außenstehenden Person keinen Zugriff. Auch bei privaten Gesprächen können Inhalte über Dateiprüfungen, Benachrichtigungen und verbundene KI-Apps an externe Dienste gelangen. Einzelheiten stehen unten sowie in den Abschnitten 7 und 9.</p>
+    <p><strong>mitte.de und staging.mitte.de verwenden dieselben Konten, Dateien und gemeinsamen Arbeitsinhalte.</strong> In der Testversion kannst du echte Inhalte ändern und E-Mails auslösen. Anmeldesitzungen, Terminlisten, Videoräume und die Zustellung von Kalenderpost sind für beide Dienste getrennt.</p>
+    <p>Wir verarbeiten diese Daten, um dir die vereinbarten Funktionen zur Zusammenarbeit und Kommunikation bereitzustellen (Art. 6 Abs. 1 Buchst. b DSGVO).</p>
+    <h3>Wer gerade aktiv ist</h3>
+    <p>Auf der Startseite und im Arbeitsbereich sehen angemeldete Mitglieder, wer <strong>in den letzten fünf Minuten</strong> aktiv war. MITTE OS hält dafür die Kontokennung und den letzten Aktivitätszeitpunkt vorübergehend im Arbeitsspeicher. Ohne weitere Aktivität entfällt der Eintrag nach spätestens fünf Minuten. Wir führen keinen Anwesenheitsverlauf.</p>
+    <p>Die Anzeige ist für alle Mitglieder aktiv und lässt sich nicht individuell abschalten. Auch die Nutzung von MITTE Video zählt als Aktivität. Im Videoraum selbst ist die Liste ausgeblendet. Unser berechtigtes Interesse ist es, Mitgliedern die direkte Kontaktaufnahme und spontane Zusammenarbeit zu ermöglichen (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+    <h3>Dateien und Schutz vor Schadsoftware</h3>
+    <p>Bilder, PDFs, Videos und Markdown-Dateien speichern wir im privaten Dateispeicher von Supabase. Der Zugriff richtet sich nach dem Beitrag oder Gespräch, zu dem die Datei gehört. Wenn du einen Entwurf auf deinem Gerät sicherst, enthält die heruntergeladene Datei auch die neu eingefügten Anhänge.</p>
+    <p><strong>Für neu verschickte PDFs, Videos und Markdown-Dateien ist die Prüfung auf Schadsoftware verpflichtend.</strong> Das gilt auch für Direkt- und Gruppennachrichten. Dafür übertragen wir eine Kopie verschlüsselt unter einem zufälligen Namen an einen gesonderten Speicher bei Amazon S3 in Frankfurt. <a href="https://docs.aws.amazon.com/guardduty/latest/ug/how-malware-protection-for-s3-gdu-works.html">Amazon GuardDuty</a> prüft dort den vollständigen Dateiinhalt einschließlich eingebetteter Daten und Metadaten. Den ursprünglichen Dateinamen, den Nachrichtentext und deine Kontokennung senden wir nicht gesondert mit.</p>
+    <p>Erst wenn alle zu prüfenden Anhänge ein unauffälliges Ergebnis haben, speichern wir den Beitrag oder die Nachricht und die Dateien in Supabase. Bei einem Fund oder fehlenden Prüfergebnis wird der Versand abgebrochen. Wir löschen unsere Prüfkopie unmittelbar nach dem Prüfversuch. Wird der Vorgang unterbrochen, sieht die Speicherregel die Löschung nach einem Tag vor. Die tatsächliche Entfernung kann später erfolgen.</p>
+    <p>Nach <a href="https://aws.amazon.com/service-terms/">Abschnitt 87 der AWS-Dienstbedingungen</a> darf AWS als schädlich eingestufte Inhalte zur Verbesserung von GuardDuty auch in einer anderen AWS-Region speichern. Für die Weiterentwicklung anderer AWS-Sicherheitsdienste gilt dies nur für Inhalte ohne personenbezogene Daten. Laut <a href="https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-opting-out-using-data.html">AWS-Dokumentation</a> nutzt AWS erkannte Schadsoftware derzeit nicht zur Verbesserung dieser Dienste.</p>
+    <p>Unser berechtigtes Interesse an der Prüfung ist der Schutz der Mitglieder, ihrer Geräte und des Arbeitsbereichs vor Schadsoftware (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+    <h3>Bewertungen, Karma und Umfragen</h3>
+    <p><strong>Bewertungen von Beiträgen sind nicht anonym.</strong> Andere Mitglieder können nachvollziehen, wer einem Beitrag zugestimmt oder ihn abgelehnt hat. Aus den Bewertungen deiner Fragen und Antworten ergibt sich dein Punktestand („Karma“) im Profil und in der Mitgliederliste. Zustimmungen zählen positiv, Ablehnungen negativ. Eigene Stimmen zählen für dein Karma nicht.</p>
+    <p>Umfragen können in Diskussionen, Aufgaben und Chats stehen. Standardmäßig zeigen Profilbilder, wer welche Antwort gewählt hat. Auch wenn Namen im Ergebnis ausgeblendet werden, bleibt die Auswahl im System dem jeweiligen Konto zugeordnet. Solange die Umfrage offen ist, kannst du deine Stimme ändern oder zurückziehen. Bei einer Umfrage in einem privaten Chat sehen nur die Beteiligten das Ergebnis.</p>
+    <p>Unser berechtigtes Interesse ist es, Rückmeldungen zu Beiträgen und gemeinsame Meinungsbilder nachvollziehbar zu machen (Art. 6 Abs. 1 Buchst. f DSGVO). Die Verwaltung hält förmliche Entscheidungen getrennt von den Umfrageergebnissen fest.</p>
+    <h3>Wenn deine politische Meinung erkennbar wird</h3>
+    <p>Deine Teilnahme, Beiträge, Stimmen, Dateien oder Äußerungen in Gesprächen können Rückschlüsse auf politische Meinungen zulassen. Solche Daten sind besonders geschützt. Bei der Registrierung bitten wir dich um deine Einwilligung. Sie gilt nur für die dort beschriebenen Zwecke. Soweit du in die Verarbeitung deiner politischen Meinungen ausdrücklich eingewilligt hast, stützen wir sie ergänzend auf Art. 9 Abs. 2 Buchst. a DSGVO.</p>
+    <p>Ein interner Beitrag oder eine Stimmabgabe allein ist keine ausdrückliche Einwilligung und macht deine politische Meinung nicht öffentlich. Deine Einwilligung gilt nur für dich. Du kannst sie jederzeit für die Zukunft widerrufen. Soweit wir auf diese Einwilligung angewiesen sind, dürfen wir die betreffenden Daten dann nicht weiter für diesen Zweck verwenden.</p>
+
+    <h2 id="abschnitt-6">6. Anmeldung, Cookies und Apps</h2>
+    <h3>Sicherheit deines Kontos</h3>
+    <p>Zur Anmeldung verarbeiten wir deine E-Mail-Adresse, einen Prüfwert des Passworts und Daten zum zweiten Faktor. Wenn du ein Passwort festlegst, übermittelt unser Server die ersten fünf Zeichen eines daraus berechneten Prüfwerts an <a href="https://haveibeenpwned.com/Passwords">Pwned Passwords</a>. Damit prüfen wir, ob das Passwort bereits aus einem Datenleck bekannt ist. Dein Passwort und deine E-Mail-Adresse gehen bei dieser Prüfung nicht an den Dienst.</p>
+    <p>Für einen freiwilligen Passkey speichern wir den öffentlichen Schlüssel und technische Angaben. Fingerabdruck oder Gesichtsdaten erhalten wir dabei nicht. Für einmalige Ersatzcodes speichern wir Prüfwerte. Zum Schutz vor unbefugtem Zugriff protokollieren wir Anträge zur Kontowiederherstellung, beteiligte Konten und Entscheidungen. Eine Anfrage gilt 24 Stunden, ein Freigabecode 15 Minuten.</p>
+    <p>Die zur Anmeldung erforderlichen Daten verarbeiten wir für die Bereitstellung des Kontos (Art. 6 Abs. 1 Buchst. b DSGVO). Unser berechtigtes Interesse an der Passwortprüfung und den Sicherheitsprotokollen ist der Schutz deines Kontos vor Missbrauch (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+    <h3>Was auf deinem Gerät gespeichert wird</h3>
+    <p>Für Anmeldung und E-Mail-Bestätigung verwenden wir technisch notwendige Cookies mit einer Gültigkeit von fünf oder zehn Minuten. Das Sitzungscookie gilt 31 Tage. Wenn du MITTE OS erneut öffnest oder aktiv nutzt, beginnt die Frist von vorn. Automatische Abfragen verlängern die Sitzung nicht. Beim Abmelden löschen wir das Sitzungscookie sofort. Unter <a href="https://mitte.de/os/konto/sicherheit">Sicherheit</a> kannst du einzelne Sitzungen beenden. Wir speichern dafür eine allgemeine Bezeichnung von Browser und Betriebssystem sowie den Zeitpunkt der letzten Verlängerung. Die Sitzungsübersicht speichert weder deine IP-Adresse noch die vollständige Browserkennung.</p>
+    <p>Für die Dauer eines geöffneten Tabs merkt sich dein Browser die geöffneten Navigationsbereiche und Informationen zum Neuladen der Anwendung. Wenn du die Einstiegshilfe ausblendest, speichert MITTE OS diese Auswahl in deinem Konto und lokal im Browser. Wenn du Systemhinweise im Browser nutzt, speichert er außerdem deine Auswahl, Kennungen der bereits gemeldeten Nachrichten und Hinweise sowie den Zeitpunkt des letzten Abrufs. So vermeiden wir doppelte Meldungen bei mehreren offenen Tabs. Lokale Einträge kannst du über die Website-Daten deines Browsers entfernen.</p>
+    <h3>Desktop-Apps für Mac und Windows</h3>
+    <p>Die Desktop-Apps speichern Sitzung und Einstellungen lokal. Auch im Hintergrund fragen sie den Stand ungelesener Nachrichten ab. Mitteilungen zeigen die Anzahl neuer Nachrichten. Bei automatischen Updateabrufen über GitHub fallen IP-Adresse und technische Abrufdaten an. Über „Mitte vollständig zurücksetzen“ kannst du die lokalen Anmeldedaten und Einstellungen entfernen. Unter Windows bleiben diese bei einer einfachen Deinstallation erhalten.</p>
+    <h3>Rechtsgrundlagen für den Gerätezugriff</h3>
+    <p>Soweit die Speicherung oder der Zugriff auf deinem Gerät für eine ausdrücklich gewünschte Funktion unbedingt erforderlich ist, gilt § 25 Abs. 2 Nr. 2 TDDDG. Für darüber hinausgehende Zugriffe benötigen wir, soweit keine andere gesetzliche Ausnahme greift, deine vorherige Einwilligung (§ 25 Abs. 1 TDDDG). Wir verarbeiten die zugehörigen personenbezogenen Daten zur Bereitstellung der angeforderten Funktionen (Art. 6 Abs. 1 Buchst. b DSGVO) und für Sicherheitsupdates in unserem berechtigten Interesse am sicheren Betrieb (Buchst. f).</p>
+
+    <h2 id="abschnitt-7">7. E-Mails und Benachrichtigungen</h2>
+    <p>Wir versenden E-Mails über Amazon Simple Email Service (SES). Bestätigungscodes und notwendige Kontonachrichten ermöglichen den Zugang (Art. 6 Abs. 1 Buchst. b DSGVO). Sicherheitswarnungen dienen unserem berechtigten Interesse, unbefugte Änderungen zu erkennen (Art. 6 Abs. 1 Buchst. f DSGVO).</p>
+    <h3>Welche E-Mails sind voreingestellt?</h3>
+    <p><strong>Sofortmeldungen zu neuen Diskussionen, der Tagesrückblick und der Wochenbrief am Montag sind standardmäßig aktiviert.</strong> Alle drei informieren über gemeinsame Aktivitäten und enthalten keine Direkt- oder Gruppennachrichten.</p>
+    <ul>
+      <li><strong>Neue Diskussionen.</strong> Bei allgemeinen Themen geht eine Mitteilung an die anderen aktiven Mitglieder, bei Projektthemen an das Team und die Projektleitung.</li>
+      <li><strong>Tagesrückblick.</strong> Er fasst die Aktivitäten des Vortags zusammen. Der freiwillige Morgenüberblick ergänzt ihn unter anderem um neue Mitglieder, Vorstellungen und veröffentlichte Funktionen.</li>
+      <li><strong>Wochenbrief.</strong> Er fasst die vergangene Kalenderwoche zusammen. Wenn du beide Rückblicke abonniert hast, ersetzt er am Montag den Tagesrückblick.</li>
+    </ul>
+    <h3>Persönliche Hinweise und Textvorschauen</h3>
+    <p>Gesonderte E-Mail-Hinweise zu Antworten, Erwähnungen, Aufgaben oder Nachrichten können Namen, Profilbilder, geänderte Angaben und bis zu 500 Zeichen Text enthalten. <strong>Bei Benachrichtigungen an die Beteiligten eines privaten Gesprächs kann die Vorschau auch einen Ausschnitt aus der Direkt- oder Gruppennachricht zeigen.</strong> Die Anhänge bleiben im Arbeitsbereich.</p>
+    <p>In den <a href="https://mitte.de/os/konto/benachrichtigungen">E-Mail-Einstellungen</a> kannst du Sofortmeldungen und Rückblicke einzeln abbestellen, Terminmails verwalten und die Textvorschau ausschalten. Deine Auswahl steuert, was in deinem eigenen Postfach ankommt. Andere Mitglieder haben eigene Einstellungen. Angeforderte Sicherheitscodes erhältst du unabhängig davon.</p>
+    <h3>Hinweise im Browser</h3>
+    <p>Du kannst Systemhinweise für private Nachrichten und für den Posteingang getrennt aktivieren. Die Einstellung gilt für den jeweiligen Browser. Die Hinweise erscheinen, solange ein MITTE-Tab geöffnet ist, und enthalten keine Nachrichtentexte.</p>
+    <p>Unser berechtigtes Interesse an Aktivitätshinweisen ist es, Beteiligte über Antworten und gemeinsame Arbeit auf dem Laufenden zu halten (Art. 6 Abs. 1 Buchst. f DSGVO). Für politische Angaben gilt zusätzlich Abschnitt 5.</p>
+
+    <h2 id="abschnitt-8">8. Private Termine, Kalender und MITTE Video</h2>
+    <h3>Wer deine Termindaten sieht</h3>
+    <p>Wenn du einen Termin planst oder an einer Terminfindung teilnimmst, verarbeiten wir die eingeladenen Personen oder Teams, Zeitvorschläge, Antworten, den vereinbarten Zeitpunkt und gegebenenfalls Ort oder Link. <strong>Bei privaten Terminen sehen die organisierende Person und die Eingeladenen in MITTE OS die Namen, E-Mail-Adressen und Antworten der Gruppe.</strong> Die organisierende Person kann die Gästeliste ändern.</p>
+    <p>Vergangene und abgesagte Termine kannst du aus deiner eigenen Liste entfernen. Dadurch bleiben sie für andere Beteiligte erhalten. Ein bereits in deinen externen Kalender übernommener Eintrag wird dadurch nicht gelöscht.</p>
+    <h3>Einladungen und Antworten über deinen Kalender</h3>
+    <p>Je nach Einstellung erhältst du Einladungen, Änderungen und Absagen per E-Mail. Bei einem festen Termin kann eine persönliche Kalenderdatei beiliegen. Welche Teilnahmeadressen darin stehen, hängt von deiner Rolle und der Art des Imports ab.</p>
+    <ul>
+      <li><strong>Als Gast</strong> erhältst du in deiner persönlichen Kalenderdatei nur deine eigene Teilnahmeadresse.</li>
+      <li><strong>Als organisierende Person</strong> erhältst du bei aktivierten Terminmails die aktuelle Gästeliste mit Antworten. Änderungen der Teilnahme können deinen Kalender aktualisieren.</li>
+      <li><strong>Beim manuellen Import</strong> über „In Kalender eintragen“ enthält die Datei keine Teilnahmeadressen.</li>
+    </ul>
+    <p>Dein Kalenderanbieter kann Einladungen und Antworten verarbeiten. Eingehende Kalenderantworten nimmt Amazon SES entgegen. Die Originalnachricht wird vorübergehend in Amazon S3 in Frankfurt gespeichert. AWS Lambda prüft die Nachricht und leitet die ausgewertete Antwort an MITTE OS weiter. Nach einem Tag ist die Originalnachricht zur Löschung vorgesehen. Die tatsächliche Entfernung kann später erfolgen. <strong>Die ausgewertete Zu- oder Absage bleibt beim Termin gespeichert.</strong></p>
+    <h3>Video- und Audiogespräche</h3>
+    <p>Für MITTE Video nutzen wir <a href="https://livekit.io/legal/privacy-policy">LiveKit Cloud</a> von LiveKit Incorporated. Beim Beitritt verarbeitet LiveKit deinen Anzeigenamen, eine Mitgliedskennung, die Raumkennung, deine IP-Adresse und technische Verbindungsdaten. Die Übertragung kann über Server außerhalb der EU laufen.</p>
+    <p>Die anderen Personen im Gespräch empfangen den von dir freigegebenen Ton, dein Kamerabild und gegebenenfalls deinen Bildschirm einschließlich freigegebenem Systemton. Du kannst Freigaben beenden oder das Gespräch verlassen. Nachrichten im Raumchat erhalten nur die zu diesem Zeitpunkt Anwesenden. MITTE OS speichert den Raumchat nicht als Unterhaltung.</p>
+    <p><strong>Beitritt über einen Anruflink.</strong> Der Link allein öffnet den Raum nicht. Angemeldete Mitglieder ohne Einladung können um Einlass bitten. Eingeladene Personen, die bereits am Gespräch teilnehmen, sehen den Namen der anfragenden Person. Jede von ihnen kann den einmaligen Beitritt erlauben. Die zugelassene Person erhält Zugang zum laufenden Gespräch und Raumchat. Sie erhält dadurch keinen Zugriff auf die Termindetails, die Gästeliste oder die E-Mail-Adressen.</p>
+    <p>Eine Einlassanfrage bleibt bis zu 90 Sekunden im Arbeitsspeicher. Nach einer Zusage hat der Gast 60 Sekunden für den Beitritt. Bei verbundenen Gästen verfällt der Eintrag zwei Minuten nach dem letzten Statusabruf.</p>
+    <p><strong>Direktanrufe.</strong> Zwei Mitglieder können auch ohne Termin miteinander sprechen. Nur diese beiden Personen erhalten Zugang. Das Gespräch startet mit eingeschaltetem Mikrofon, sofern die Geräteberechtigung vorliegt. Kamera und Bildschirm gibst du selbst frei. MITTE OS hält den laufenden Anruf im Arbeitsspeicher. Angenommene und abgelehnte Anrufe erscheinen nicht als dauerhafte Einträge im Gesprächsverlauf. Ein verpasster Anruf wird als private Nachricht im gemeinsamen Chat vermerkt. Dafür versenden wir keine E-Mail.</p>
+    <h3 id="aufnahmen">Aufnahmen von Videoterminen</h3>
+    <p>Damit die Eingeladenen das Treffen später nachholen oder noch einmal ansehen können, lässt sich ein geplanter Videotermin aufnehmen. Direktanrufe haben diese Funktion nicht. Bei Terminen mit Aufnahmefunktion siehst du vor dem Beitritt einen Hinweis. <strong>Mit „Beitreten“ willigst du in die Aufnahme und die Bereitstellung für die Eingeladenen ein.</strong> Das gilt auch, wenn du über einen Link eingelassen wirst oder schon eine Aufnahme läuft. Ohne diese Zustimmung kannst du diesem Videoraum nicht beitreten. Du kannst dich vorab mit der organisierenden Person über eine andere Möglichkeit zur Teilnahme verständigen.</p>
+    <p>Eine Aufnahme setzt die vorherige Einwilligung aller Beteiligten voraus (Art. 6 Abs. 1 Buchst. a DSGVO). Für politische Meinungen gilt zusätzlich Abschnitt 5. <strong>Wer im Raum ist, kann eine Aufnahme für alle starten.</strong> Das Ausblenden der Startfrage betrifft nur deine Ansicht. Während der Aufnahme siehst du ein rotes Symbol. Nur die Person, die sie gestartet hat, kann sie im Raum stoppen.</p>
+    <p>LiveKit Cloud erstellt aus Ton, Kamerabildern, angezeigten Namen und geteilten Bildschirmen eine MP4-Datei. Der Raumchat bleibt außen vor. MITTE speichert die Datei verschlüsselt in einem privaten Speicher bei Amazon S3 in Frankfurt. Wir speichern auch die Zuordnung zum Termin, den Aufnahmezeitraum, den Status und die Kennungen der Person, die gestartet hat, und der Beteiligten. Staging und mitte.de verwenden getrennte Aufnahmespeicher.</p>
+    <p><strong>Zugriff und Download.</strong> Wer aktuell zum Termin eingeladen ist, kann die Aufnahme in MITTE OS ansehen und herunterladen. Das gilt auch nach einer Änderung der Gästeliste. Ein weitergegebener Link oder ein einmaliger Einlass allein reicht dafür nicht.</p>
+    <p><strong>Widerruf und Löschung.</strong> Du kannst das Gespräch verlassen und deine Einwilligung jederzeit für die Zukunft widerrufen. Wer bei der Aufnahme dabei war, kann sie für alle aus MITTE löschen. Öffne dazu die Aufnahme im Termin oder als eingelassener Gast den Anruflink. Du kannst dich auch an <a href="mailto:christian@mitte.de">christian@mitte.de</a> wenden. Bereits heruntergeladene Kopien bleiben auf den Geräten der Empfänger.</p>
+    <p><strong>Fertige Videos haben kein automatisches Ablaufdatum.</strong> Sie bleiben bis zur manuellen Löschung gespeichert. Beim Löschen sperrt MITTE neue Abrufe sofort und entfernt die Datei aus dem Speicher. Schlägt das fehl, versucht der Dienst es erneut. Den technischen Eintrag einer gelöschten oder fehlgeschlagenen Aufnahme entfernt er 30 Tage nach erfolgreicher Bereinigung.</p>
+    <h3>Technische Protokolle und Rechtsgrundlagen</h3>
+    <p>LiveKit verarbeitet technische Nutzungsdaten auch in eigener Verantwortung. Nach den <a href="https://livekit.com/legal/data-processing-addendum">Bedingungen von LiveKit</a> werden solche Daten standardmäßig bis zu 60 Tage aufbewahrt. Für Abrechnung, Sicherheitsvorfälle oder gesetzliche Pflichten können längere Fristen gelten.</p>
+    <p>Die für Terminplanung, Kalendereinladungen und Gespräche notwendigen Daten verarbeiten wir zur Bereitstellung der von dir genutzten Funktionen (Art. 6 Abs. 1 Buchst. b DSGVO). Unser berechtigtes Interesse an der Prüfung von Kalenderantworten und Einlassanfragen ist es, Antworten korrekt zuzuordnen und Gespräche vor unbefugtem Zutritt zu schützen (Art. 6 Abs. 1 Buchst. f DSGVO). Wenn politische Meinungen erkennbar werden, gilt zusätzlich Abschnitt 5.</p>
+
+    <h2 id="abschnitt-9">9. Verbindungen mit KI-Apps</h2>
+    <p>Über die Schnittstelle MCP (Model Context Protocol) kannst du einer KI-App Zugriff auf MITTE OS geben. Abgerufene Inhalte können an den Anbieter der App gelangen und dort gespeichert werden. Das kann auch deine Daten betreffen, wenn ein anderes Mitglied eine App verbindet.</p>
+    <h3>Welche Daten kann eine App abrufen?</h3>
+    <ul>
+      <li><strong>Grundfreigabe im Browser.</strong> Schon damit kann die App gemeinsame Inhalte und Mitgliederprofile einschließlich freiwilliger Kontaktdaten lesen.</li>
+      <li><strong>Schreibrecht.</strong> Die App kann beispielsweise Aufgaben ändern, Artikel bearbeiten, auf Beiträge antworten und Beiträge in deinem Namen bewerten. Das kann Benachrichtigungen auslösen.</li>
+      <li><strong>Private Nachrichten.</strong> Mit dieser zusätzlichen Freigabe kann die App deine Direkt- und Gruppengespräche lesen. Dazu zählen auch Hinweise auf verpasste Anrufe. Mit zusätzlichem Schreibrecht kann sie Nachrichten senden und Gespräche als gelesen markieren.</li>
+      <li><strong>Umfragen.</strong> Dafür gibt es eine eigene Freigabe. Bei ausgeblendeten Namen erhält die App zu den Stimmen nur Zahlen. Für Umfragen in privaten Gesprächen braucht sie auch Zugriff auf den Chat. In einer Umfrage kannst nur du selbst abstimmen.</li>
+      <li><strong>Bewerbungen.</strong> Nur die Verwaltung kann den in Abschnitt 3 beschriebenen Zugriff gesondert für eine bestimmte App freigeben. Bereits verbundene Apps erhalten diese Berechtigung nicht automatisch.</li>
+      <li><strong>Lokale Einrichtung.</strong> Eine auf deinem Gerät eingerichtete Verbindung verwendet eine eigene Sitzung mit deinen Kontorechten. Sie kann bereits im Lesemodus auf deine Nachrichten zugreifen. Der Bewerbungszugriff muss auch hier eigens freigeschaltet werden.</li>
+    </ul>
+    <p>Die Online-Liste, private Termine und Verfügbarkeiten, der Zutritt zu Videoräumen, der laufende Raumchat, Aufnahmen und direkte Anrufe sind über beide MCP-Zugänge ausgeschlossen.</p>
+    <h3>Wie lange bleibt eine Verbindung aktiv?</h3>
+    <p><strong>Eine Abmeldung im Browser beendet neue KI-Webverbindungen nicht.</strong> Du kannst die Apps unter <a href="https://mitte.de/os/verbindungen">MCP-Verbindungen</a> einzeln trennen.</p>
+    <ul>
+      <li>Neue Webfreigaben gelten 90 Tage ab Freigabe oder letzter Erneuerung durch die App. Bei jeder Erneuerung beginnt die Frist erneut.</li>
+      <li>Ältere Freigaben mit dem Hinweis „An die Browsersitzung gebunden“ enden mit dieser Sitzung oder spätestens nach 31 Tagen.</li>
+      <li>Eine lokale Sitzung endet durch Abmeldung oder nach 31 Tagen ohne Zugriff.</li>
+    </ul>
+    <p>Ein Passwortwechsel, der Ersatz der Authenticator-App oder eine Kontosperre beendet die Verbindungen. Das Trennen stoppt weitere Abrufe. Bereits übermittelte Kopien werden beim Anbieter dadurch nicht automatisch gelöscht. Einen zusätzlich gewählten Morgenüberblick per E-Mail schaltest du getrennt unter <a href="https://mitte.de/os/konto/benachrichtigungen">Benachrichtigungen</a> aus.</p>
+    <p>Wir verarbeiten deine Kontokennung, die erteilten Zugriffsrechte, die Verbindungskennung und die für deine Anfrage erforderlichen eigenen Daten, um die gewünschte Verbindung bereitzustellen (Art. 6 Abs. 1 Buchst. b DSGVO). Deine technische Freigabe ersetzt keine Einwilligung anderer Personen. Für die Weitergabe politischer Meinungen an einen KI-Anbieter benötigen wir eine ausdrückliche Einwilligung der betroffenen Person, die diesen Zweck umfasst. Bitte gib keine fremden vertraulichen Inhalte an eine KI-App weiter.</p>
+
+    <h2 id="abschnitt-10">10. GitHub und öffentliche Mitwirkung</h2>
+    <p>Wenn du in der <a href="https://mitte.de/bibliothek/">Bibliothek</a> „Weiter zu GitHub“ wählst, gelangen der Quellenlink und deine Begründung als Teil der Zieladresse an <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>. Diese Adresse kann im Browserverlauf stehen. Erst wenn du auf GitHub absendest, werden dein Beitrag und dein GitHub-Benutzername dort öffentlich. Bitte lass persönliche oder vertrauliche Angaben weg.</p>
+    <p>Bei veröffentlichten Änderungen nennen wir unter <a href="https://mitte.de/updates/">Updates</a> den Namen der Mitwirkenden aus dem öffentlichen GitHub-Projekt und verlinken ihr GitHub-Profil. Bei entsprechend freigeschalteten MITTE-Konten erscheint dort auch das aktuelle Profilfoto. Diese Seite ist für alle im Internet sichtbar.</p>
+    <p>Wir haben ein berechtigtes Interesse daran, die Mitarbeit an offenen Projekten zu ermöglichen und Beiträge nachvollziehbar zuzuordnen (Art. 6 Abs. 1 Buchst. f DSGVO). Für die öffentliche Anzeige deines MITTE-Profilfotos benötigen wir deine Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO).</p>
+
+    <h2 id="abschnitt-11">11. Dienstleister und Übermittlungen ins Ausland</h2>
+    <h3>Wer für welche Aufgabe Daten erhält</h3>
+    <table>
+      <thead><tr><th scope="col">Dienst</th><th scope="col">Aufgabe und Daten</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://www.cloudflare.com/de-de/privacypolicy/">Cloudflare</a></th><td>Auslieferung der Website, Schutz vor Angriffen, Weiterleitung von Anfragen an MITTE OS und eingehenden E-Mails an unser Postfach</td></tr>
+        <tr><th scope="row"><a href="https://render.com/privacy">Render</a></th><td>Betrieb der Webanwendung in Frankfurt, Verarbeitung von Anfragen und Prüfung von Sitzungen und Zugriffsrechten</td></tr>
+        <tr><th scope="row"><a href="https://supabase.com/privacy">Supabase</a></th><td>Anmeldung, Datenbank und privater Dateispeicher in Frankfurt für Konten, Profile, Beiträge, Nachrichten, Umfragen, Termine und hochgeladene Dateien</td></tr>
+        <tr><th scope="row"><a href="https://aws.amazon.com/de/privacy/">Amazon Web Services</a></th><td>Versand von E-Mails und Empfang von Kalenderantworten über SES, Auswertung der Antworten mit Lambda und Prüfung von PDFs, Videos und Markdown-Dateien mit GuardDuty</td></tr>
+        <tr><th scope="row">Amazon S3</th><td>Getrennte Speicher in Frankfurt für eingehende Kalenderpost, vorübergehende Prüfkopien, tägliche Sicherungen der Arbeitsdaten und Anhänge sowie Aufnahmen von Videoterminen</td></tr>
+        <tr><th scope="row"><a href="https://livekit.com/legal/privacy-policy">LiveKit Cloud</a></th><td>Übertragung von Ton, Bild, Bildschirmfreigaben und Raumchat bei Gesprächen, Erstellung von Aufnahmen geplanter Videotermine und Verarbeitung technischer Verbindungsdaten</td></tr>
+        <tr><th scope="row">Google und GitHub</th><td>Eingebettete YouTube-Videos, öffentliche Mitarbeit über GitHub und Updates der Desktop-Apps</td></tr>
+        <tr><th scope="row">Pwned Passwords</th><td>Abgleich eines Teils des Passwortprüfwerts mit bekannten Datenlecks</td></tr>
+      </tbody>
+    </table>
+    <p>Weitere Empfänger können die von dir genutzten E-Mail- und Kalenderanbieter sowie Anbieter verbundener KI-Apps sein. Welche Daten diese erhalten, hängt von der Funktion, der jeweiligen Freigabe und den abgerufenen Inhalten ab.</p>
+    <h3>Datenverarbeitung außerhalb des Europäischen Wirtschaftsraums</h3>
+    <p>Auch bei Speicherung in Frankfurt können Anbieter Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten, insbesondere in den USA. Das betrifft zum Beispiel den technischen Support, die Übertragung von Gesprächen und bestimmte LiveKit-Protokolle. Für als schädlich eingestufte Dateien gilt die in Abschnitt 5 beschriebene Möglichkeit einer Speicherung außerhalb der Prüfregion. Die Empfänger und Verarbeitungsländer bei KI-Verbindungen hängen von der jeweiligen App und ihrem Anbieter ab.</p>
+    <p>Für Übermittlungen an zertifizierte US-Empfänger gilt der Angemessenheitsbeschluss zum <a href="https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/eu-us-data-transfers_en">EU-US Data Privacy Framework</a>, soweit die Zertifizierung die Daten erfasst (Art. 45 DSGVO). Darauf beziehen sich unter anderem die Bedingungen von <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare</a>, <a href="https://render.com/dpa">Render</a> und <a href="https://livekit.com/legal/data-processing-addendum">LiveKit</a>.</p>
+    <p>Für Übermittlungen ohne Angemessenheitsbeschluss sehen insbesondere die Verträge von <a href="https://supabase.com/legal/customer-resources/data-processing-addendum">Supabase</a> und <a href="https://aws.amazon.com/service-terms/">AWS</a> EU-Standardvertragsklauseln vor (Art. 46 Abs. 2 Buchst. c DSGVO). Eine Kopie der für die jeweilige Übermittlung geltenden Garantien kannst du bei <a href="mailto:christian@mitte.de">christian@mitte.de</a> anfordern.</p>
+
+    <h2 id="abschnitt-12">12. Speicherdauer und Löschung</h2>
+    <h3>Was du selbst löschen kannst</h3>
+    <p>Im Profil kannst du freiwillige Angaben entfernen. Eigene Kommentare und Antworten kannst du in den dafür vorgesehenen Bereichen löschen, in Diskussionen solange diese offen sind. An der Stelle bleibt ein Löschhinweis. Der Kommentartext, eine darin enthaltene Umfrage, die zugehörigen Stimmen und Verweise auf Anhänge entfallen. Bereits übernommene Zitate können an anderer Stelle erhalten bleiben.</p>
+    <p>Die Verwaltung kann auch fremde Kommentare löschen. In diesem Fall protokolliert MITTE OS Zeitpunkt, Konto und Stelle der Löschung, ohne den Kommentartext in dieses Protokoll aufzunehmen.</p>
+    <p>Für Startbeiträge, Aufgaben, Artikel und Nachrichten gibt es derzeit keine eigene Löschfunktion. Du kannst dich mit einem Löschantrag jederzeit an <a href="mailto:christian@mitte.de">christian@mitte.de</a> wenden. Eine Kontosperre beendet den Zugang, löscht aber das Konto nicht.</p>
+    <h3 id="konto-loeschen">Dein Konto löschen</h3>
+    <p>Als Mitglied kannst du auf mitte.de unter <a href="https://mitte.de/os/konto/sicherheit">Sicherheit</a> dein eigenes Konto löschen. Auf Staging ist das gesperrt. Du bestätigst mit Passwort und App-Code oder mit einem Passkey. <strong>Die Löschung lässt sich nicht rückgängig machen.</strong></p>
+    <ul>
+      <li><strong>Profil und Zugang.</strong> Wir löschen deine Kontaktdaten, dein Profil, die eigene Bewerbung samt Verlauf und deinen Anmeldezugang. Sitzungen, Passkeys, Einladungslink und KI-Verbindungen entfallen.</li>
+      <li><strong>Deine Inhalte.</strong> Beiträge, Aufgaben, Stimmen und gesendete Nachrichten bleiben samt Anhängen erhalten. Statt deines Namens erscheint „Ehemaliges Mitglied“ mit einer Kontonummer, auch bei Erwähnungen. Namen im freien Text, Zitate und Inhalte von Dateien können dich weiterhin erkennbar machen. Das interne Protokoll behält die Kontonummer.</li>
+      <li><strong>Termine.</strong> Deine eigenen kommenden Termine werden abgesagt. Wer dafür eine Kalendereinladung per E-Mail erhalten hat, bekommt auch die Absage. Aus anderen kommenden Terminen scheidest du aus. Vergangene Termine bleiben unverändert.</li>
+      <li><strong>Aufnahmen.</strong> Hast du selbst eine Aufnahme gestartet oder kannst nur noch du sie löschen, musst du warten, bis sie fertig verarbeitet ist. Ist kein anderes aktives Mitglied mehr zum Löschen berechtigt, fragt MITTE vor der Kontolöschung zusätzlich nach. Mit deiner Bestätigung werden diese Videos gesperrt und beim nächsten Abgleich gelöscht. Ohne Bestätigung bleiben Konto und Aufnahmen bestehen.</li>
+    </ul>
+    <h3>Wie wir die Speicherdauer bestimmen</h3>
+    <p>Für einzelne Daten gelten die oben genannten Fristen. Die Gültigkeit eines Codes, eines Links oder einer Freigabe ist von der Aufbewahrung des zugrunde liegenden Vorgangs zu unterscheiden.</p>
+    <ul>
+      <li><strong>Konto und Profil.</strong> Wir benötigen die Kontodaten während deiner Teilnahme. Bei einem Austritt prüfen wir, welche Inhalte und Zuordnungen zu deiner Person noch erforderlich sind und auf welcher Grundlage sie weiter gespeichert werden dürfen.</li>
+      <li><strong>Gespräche und Anhänge.</strong> Bei einem Löschantrag berücksichtigen wir auch die Rechte der anderen Beteiligten und prüfen, ob sie den Gesprächsverlauf für die weitere Zusammenarbeit benötigen.</li>
+      <li><strong>Gemeinsame Inhalte.</strong> Beiträge, Bearbeitungen, Stimmen und Zuordnungen speichern wir, solange die jeweilige Diskussion, Entscheidung oder Projektarbeit für die Beteiligten dokumentiert werden muss. Wir berücksichtigen dabei Zitate, Anhänge und frühere Fassungen.</li>
+      <li><strong>Termine.</strong> Wir verwenden Einladungen und Antworten für die Terminfindung, die Durchführung und spätere Änderungen des Treffens. Das Entfernen aus deiner eigenen Ansicht hat keine Löschwirkung für die anderen Beteiligten.</li>
+      <li><strong>Sicherheitsprotokolle.</strong> Wir bewahren sie auf, solange wir einen Vorgang überprüfen, einen Missbrauchsverdacht klären oder einen Sicherheitsvorfall aufarbeiten müssen.</li>
+    </ul>
+    <h3>Tägliche Sicherungen</h3>
+    <p>Wir sichern die Arbeitsdaten und Dateien beider Dienste täglich in einem separaten Amazon-S3-Speicher in Frankfurt. Dazu gehören unter anderem Bewerbungen und deren Verlauf, private Nachrichten und Termine, Umfragen, Stimmen, Dokumentfassungen und Anhänge. Nur die für eine Wiederherstellung zuständigen Personen der Verwaltung dürfen auf diese Sicherungen zugreifen.</p>
+    <p>Die reguläre Aufbewahrungsfrist beträgt 30 Tage. Für ältere Dateiversionen ist ein weiterer Tag vorgesehen. Deshalb können gelöschte Angaben noch <strong>rund 31 Tage</strong> in Sicherungen enthalten sein. Die technische Entfernung erfolgt zeitversetzt.</p>
+    <p>Die Online-Anzeige, Einlassanfragen, laufende Anrufe, Bild, Ton und Raumchat, gespeicherte Aufnahmen samt Zuordnungen, offene KI-Entwürfe für Bewerbungen, Originalmails mit Kalenderantworten und temporäre Prüfkopien gehören nicht zu dieser täglichen Sicherung. Bereits ausgewertete Kalenderantworten bleiben Teil des gesicherten Termins. Vermerke über verpasste Anrufe gehören zum gesicherten Nachrichtenverlauf.</p>
+    <p>Gesetzliche Aufbewahrungspflichten oder die Geltendmachung, Ausübung oder Verteidigung konkreter Rechtsansprüche können eine längere Speicherung einzelner Daten erfordern. Bereits zugestellte E-Mails, externe Kalendereinträge, heruntergeladene Dateien und Kopien bei anderen Verantwortlichen werden durch eine Löschung bei MITTE nicht automatisch entfernt.</p>
+
+    <h2 id="abschnitt-13">13. Deine Rechte</h2>
+    <p>Du kannst Auskunft und eine Kopie deiner personenbezogenen Daten verlangen. Unter den gesetzlichen Voraussetzungen hast du außerdem Anspruch auf Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15 bis 18 und 20 DSGVO). Wende dich dafür an <a href="mailto:christian@mitte.de">christian@mitte.de</a> oder an die Anschrift in Abschnitt 1.</p>
+    <h3>Dein Widerspruchsrecht</h3>
+    <p><strong>Wenn wir Daten auf Grundlage berechtigter Interessen verarbeiten, kannst du aus Gründen deiner besonderen Situation jederzeit widersprechen</strong> (Art. 21 DSGVO). Wir beenden dann diese Verarbeitung, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die deine Interessen, Rechte und Freiheiten überwiegen, oder wir benötigen die Daten für Rechtsansprüche. Gegen Direktwerbung kannst du jederzeit ohne Begründung widersprechen.</p>
+    <h3>Einwilligung widerrufen</h3>
+    <p>Du kannst eine erteilte Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, auch per E-Mail an <a href="mailto:christian@mitte.de">christian@mitte.de</a>. Der Widerruf berührt nicht die Rechtmäßigkeit der Verarbeitung, die bis dahin auf deiner Einwilligung beruhte (Art. 7 Abs. 3 DSGVO).</p>
+    <h3>Beschwerde einreichen</h3>
+    <p>Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere an deinem Wohnort, deinem Arbeitsplatz oder am Ort des vermuteten Verstoßes (Art. 77 DSGVO). In Berlin erreichst du die <a href="https://www.datenschutz-berlin.de/">Berliner Beauftragte für Datenschutz und Informationsfreiheit</a>, Alt-Moabit 59–61, 10555 Berlin.</p>
+    <p class="querlinks"><a href="#anfang">Nach oben</a> · <a href="/impressum/">Impressum</a> · <a href="/statistik/">Statistik</a></p>
   </main>
 </body>
 </html>
