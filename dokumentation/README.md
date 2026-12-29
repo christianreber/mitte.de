@@ -39,7 +39,7 @@ Wir verwenden dauerhaft `main` für mitte.de und `staging` für die Prüfung mit
 
 Der [Webdienst](../website/worker.mjs) prüft die Sitzung parallel zum Abruf der Startseite. Bei gültiger Anmeldung wechselt der Browser gleich am Anfang des Seitenkopfs zu `/os/`. Das Laden der Gestaltung und der übrigen Skripte muss er dafür nicht abwarten. Links mit Sprungmarke oder Suchparametern bleiben auf der Website. Über [das MITTE-Logo](https://mitte.de/#anfang) kommt man jederzeit dorthin zurück.
 
-Der geprüfte Stand liegt auf `main`. Die öffentliche Anschrift wird beim Ausliefern des Impressums aus `MITTE_ANSCHRIFT` ergänzt. Hinterlege Straße und Ort in zwei Zeilen bei Cloudflare und beim Webdienst von MITTE OS. Die Anschrift ist auf der Website sichtbar. So bleiben frühere Anschriften bei einem Umzug aus der Versionsgeschichte heraus. Beim Veröffentlichen das Impressum auf beiden Domains prüfen.
+Der geprüfte Stand liegt auf `main`. Die öffentliche Anschrift wird beim Ausliefern von Impressum und Datenschutzerklärung aus `MITTE_ANSCHRIFT` ergänzt. Hinterlege Straße und Ort in zwei Zeilen bei Cloudflare und beim Webdienst von MITTE OS. Die Anschrift ist auf der Website sichtbar. So bleiben frühere Anschriften bei einem Umzug aus der Versionsgeschichte heraus. Beim Veröffentlichen beide Seiten auf beiden Domains prüfen.
 
 Als Quelle für die Veröffentlichung dient ein frisch ausgecheckter, geprüfter Commit. Die [Startdatei des Workers](../website/worker.mjs) verarbeitet die Anfragen, leitet HTTP und www auf `https://mitte.de/` um und aktualisiert die Statistik.
 

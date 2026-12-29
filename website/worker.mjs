@@ -314,7 +314,7 @@ const website = {
           e.setInnerContent(liste, {html: true})
         }}).transform(inhalt)
       }
-      if (url.pathname === '/impressum/' && umgebung.MITTE_ANSCHRIFT) {
+      if (['/impressum/', '/datenschutz/'].includes(url.pathname) && umgebung.MITTE_ANSCHRIFT) {
         inhalt = new HTMLRewriter().on('[data-anschrift]', {element(e) {
           for (const zeile of umgebung.MITTE_ANSCHRIFT.split('\n')) {
             e.append(zeile).append('<br>', {html: true})

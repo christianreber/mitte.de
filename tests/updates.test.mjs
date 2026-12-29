@@ -98,7 +98,8 @@ test('Die Reservefassung enthält die freigegebenen Versionen ohne interne Links
   assert.match(seite,/id="v0-4"[\s\S]*Aktuelle Version[\s\S]*1PHm21A-qi4[\s\S]*film-04\.jpg[\s\S]*MITTE Video[\s\S]*id="v0-3"[\s\S]*Vm3iKtfdOWU[\s\S]*film-03\.png[\s\S]*id="v0-2"[\s\S]*id="v0-1"/)
   assert.doesNotMatch(seite,/<iframe|\/api\/bilder|\/os\/konto|Zugriff verwalten|\/os\/verbindungen/)
   const personen=[...seite.matchAll(/class="person" href="https:\/\/github.com\/([^"]+)"([^]*?)<\/a>/g)]
-  assert.equal(personen.length,51)
+  assert.equal(personen.length,54)
+  for (const nummer of [83,94,96]) assert.ok(seite.includes('mitte-os/pull/'+nummer+'"'))
   for (const [,konto,inhalt] of personen) {
     assert.ok(inhalt.includes('<img src="/updates/mitwirkende/'+konto.toLowerCase()+'.webp"'))
   }
