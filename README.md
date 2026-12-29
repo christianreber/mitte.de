@@ -6,6 +6,8 @@ Das Internet hat Milliarden Menschen ermöglicht, Wissen zu teilen. Quelloffene 
 
 Für die Mitwirkung gelten unsere [Teilnahmeregeln](website/teilnahme/index.html). Hinweise zu Inhalten und Code kannst du auch ohne Konto über den [Meldeweg](https://mitte.de/teilnahme/#melden) einreichen. Teile keine Zugangsdaten und stelle vertrauliche Funde nicht in öffentliche Issues.
 
+Für Diskussionen und Beiträge auf GitHub gelten der [Verhaltenskodex](CODE_OF_CONDUCT.md) und die [Hinweise für sichere Codebeiträge](SECURITY.md).
+
 ## Die Ausgangsfrage
 
 **Wie würden wir Deutschland heute organisieren, wenn wir die technischen Möglichkeiten der kommenden Jahrzehnte mitdenken könnten?**
