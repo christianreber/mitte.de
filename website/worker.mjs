@@ -130,6 +130,21 @@ export async function updatesLaden(kontext, speicher = globalThis.caches?.defaul
     return null
   }
 }
+// Anmeldung und Rücksprung sind Browserseiten. Die App hat einen eigenen
+// Namensraum ohne Sitzungscookies. Unbekannte Methoden bleiben gesperrt.
+const appWege = {
+  GET: /^(?:app-config\/ios|auth\/devices|me|home|tasks|discussions|messages|members|projects|teams|documents|decisions|search|polls|events|calls|media\/[a-f0-9]{16}|events\/[\da-f-]{36}\/calendar|(?:tasks|discussions|polls|events|calls)\/[\da-f-]{36})$/,
+  PUT: /^(?:home\/read|tasks\/[\da-f-]{36}(?:\/status)?|discussions\/[\da-f-]{36}\/(?:preferences|vote)|messages\/[\da-f-]{36}\/read|(?:polls|events)\/[\da-f-]{36})$/,
+  POST: /^(?:auth\/(?:token|revoke|devices\/[\da-f-]{36}\/revoke)|tasks|messages|discussions|events|calls|tasks\/[\da-f-]{36}\/comments|discussions\/[\da-f-]{36}\/replies|events\/[\da-f-]{36}\/join|calls\/[\da-f-]{36}\/(?:join|end))$/
+}
+function appAnfrage(url, method) {
+  if (!url.pathname.startsWith('/api/v1/')) return false
+  const pfad = url.pathname.slice(8)
+  if (pfad === 'auth/authorize' || pfad === 'auth/callback') return false
+  return Object.hasOwn(appWege, method) && appWege[method].test(pfad) ? true : null
+}
+const appHeader = ['Accept','Content-Type','Authorization','X-Mitte-Build','Idempotency-Key','Range']
+
 // Der MCP und die OAuth-Schnittstellen nutzen eigene Zugangsbelege, nie Browser-Cookies.
 const mcpWege = new Set(['/mcp', '/oauth/register', '/oauth/token', '/oauth/revoke',
   '/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp', '/.well-known/oauth-authorization-server'])
@@ -152,13 +167,19 @@ async function arbeitsbereich(anfrage, url, umgebung) {
   const {method, body} = anfrage
   const schreiben = method === 'POST' || method === 'PUT'
   const mcp = mcpWege.has(url.pathname)
+  const app = appAnfrage(url, method)
+  if (app === null) return new Response(null, {status: 404, headers: privat})
+  // Fetch fasst mehrfache Angaben desselben Headers mit Komma zusammen.
+  if (app && ['Authorization','Content-Type','X-Mitte-Build','Idempotency-Key'].some(name => anfrage.headers.get(name)?.includes(','))) {
+    return Response.json({code: 'INVALID_REQUEST'}, {status: 400, headers: privat})
+  }
   const herkunft = anfrage.headers.get('Origin')
-  if (url.origin !== 'https://mitte.de' || (mcp ? herkunft !== null && herkunft !== url.origin : schreiben && herkunft !== url.origin) ||
+  if (url.origin !== 'https://mitte.de' || (mcp || app ? herkunft !== null && herkunft !== url.origin : schreiben && herkunft !== url.origin) ||
       (!schreiben && method !== 'GET' && method !== 'HEAD')) {
     return new Response('Zugriff verweigert.', {status: 403, headers: privat})
   }
   const headers = new Headers(weiterleitungskopf(umgebung, anfrage))
-  for (const name of mcp ? ['Accept','Content-Type','Authorization','MCP-Protocol-Version','Mcp-Method','Mcp-Name'] : ['Content-Type', 'Range', 'X-Mitte-Profil']) {
+  for (const name of app ? appHeader : mcp ? ['Accept','Content-Type','Authorization','MCP-Protocol-Version','Mcp-Method','Mcp-Name'] : ['Content-Type', 'Range', 'X-Mitte-Profil']) {
     if (anfrage.headers.has(name)) headers.set(name, anfrage.headers.get(name))
   }
   if (url.pathname === '/api/bewerben/einreichen' && anfrage.headers.has('X-Mitte-Bewerbung')) {
@@ -171,7 +192,7 @@ async function arbeitsbereich(anfrage, url, umgebung) {
     headers.set('User-Agent', anfrage.headers.get('User-Agent'))
   }
   const keks = cookies(anfrage)
-  if (keks && !statisch && !mcp) headers.set('Cookie', keks)
+  if (keks && !statisch && !mcp && !app) headers.set('Cookie', keks)
   try {
     const r = await fetch(dienst + url.pathname + url.search, {
       method, headers, body, redirect: 'manual', cache: 'no-store'
@@ -179,6 +200,7 @@ async function arbeitsbereich(anfrage, url, umgebung) {
     const ziel = r.headers.get('Location')
     if (ziel && !ruecksprung(url, method, ziel) && (!ziel.startsWith('/') || new URL(ziel, dienst).origin !== dienst)) throw new Error()
     const antwort = new Response(r.body, r)
+    if (app) antwort.headers.delete('Set-Cookie')
     for (const [name, wert] of Object.entries(privat)) antwort.headers.set(name, wert)
     const cache = 'private, max-age=31536000, immutable'
     if (statisch && r.status === 200 && !r.headers.has('Set-Cookie') && r.headers.get('Cache-Control') === cache) {
