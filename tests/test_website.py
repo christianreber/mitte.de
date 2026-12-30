@@ -96,6 +96,26 @@ class WebsiteTest(unittest.TestCase):
         self.assertIn('href="/api/bewerben"', bewerbung)
         self.assertIn('href="mailto:christian@mitte.de?subject=Bewerbung', bewerbung)
         self.assertNotIn("issues/new", bewerbung)
+        self.assertIn('href="/datenschutz/#meinungen"', bewerbung)
+
+    def test_einwilligung_und_zugang_zum_arbeitsbereich(self):
+        regeln = (WEBSITE / "teilnahme/index.html").read_text(encoding="utf-8")
+        datenschutz = (WEBSITE / "datenschutz/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="/datenschutz/#meinungen"', regeln)
+        self.assertIn('href="/teilnahme/#zugang"', datenschutz)
+        self.assertIn('href="#konto-loeschen"', datenschutz)
+        for anker in ("meinungen", "meldungen", "konto-loeschen"):
+            self.assertIn(anker, self.seiten[WEBSITE / "datenschutz/index.html"].anker)
+        for seite, anker in ((regeln, "zugang"), (datenschutz, "meinungen")):
+            with self.subTest(abschnitt=anker):
+                abschnitt = seite.split(f'id="{anker}"', 1)[1].split("<h", 1)[0]
+                self.assertIn('href="/os/konto/sicherheit"', abschnitt)
+                self.assertIn('href="mailto:christian@mitte.de"', abschnitt)
+                self.assertIn("keine Weitergabe an externe KI-Anbieter", abschnitt)
+                self.assertIn("Ohne Einwilligung hast du keinen Zugang zum Arbeitsbereich", abschnitt)
+                self.assertIn("für die Zukunft widerrufen", abschnitt)
+                self.assertIn("dein Konto löschen", abschnitt)
+        self.assertNotIn("Du kannst MITTE OS ohne Zustimmung nutzen", datenschutz)
 
     def test_auslieferung(self):
         ausschluss = (WEBSITE / ".assetsignore").read_text().splitlines()
