@@ -37,6 +37,8 @@ python3 -B -m unittest bibliothek.test_bibliothek auswertung.test_aufrufe redakt
 
 [Teilnahmeregeln](../website/teilnahme/index.html), [Datenschutzhinweise](../website/datenschutz/index.html) und die Formulierung in MITTE OS gemeinsam prüfen. Die Fassung der Teilnahmeregeln muss mit der Bestätigung bei der Registrierung übereinstimmen. Änderungen daran erhalten eine neue Fassung. Vor der ersten Freigabe den tatsächlichen Meldeweg einschließlich des Postfachs, den Widerruf, die Aufbewahrung und die Zuständigkeit für Einsprüche prüfen. Die Texte zur Moderation erst mit der passenden App veröffentlichen.
 
+Der Entwurf zu MIT-154 knüpft den Zugang zum Arbeitsbereich an eine ausdrückliche Einwilligung. Vor der Veröffentlichung rechtlich prüfen lassen, ob die Verarbeitung für den gesamten Arbeitsbereich erforderlich ist und die Einwilligung unter dieser Bedingung freiwillig erteilt werden kann. Mit erfundenen Konten die Registrierung, ein bestehendes Konto ohne aktuelle Einwilligung und den Widerruf im zweiten Fenster prüfen. Ohne Einwilligung müssen Kontosicherheit, Abmeldung und die vorgesehene Kontolöschung erreichbar bleiben. Die Bewerbung und die öffentliche Website bleiben unabhängig davon zugänglich.
+
 ## Betrieb auf Cloudflare
 
 Wir verwenden dauerhaft `main` für mitte.de und `staging` für die Prüfung mit MITTE OS. Weitere Zweige gibt es nur für laufende Arbeiten. Benenne sie kurz nach der Änderung und entferne sie nach der Übernahme in `main`.
